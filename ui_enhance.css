@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════
+   ui_enhance.css — لمسات أناقة إضافية للواجهة الرئيسية
+   (نفس الألوان تماماً — يعتمد على متغيّرات :root الموجودة)
+   تحسينات بصرية خفيفة لا تؤثر على الأداء (GPU-friendly).
+   ═══════════════════════════════════════════════════════ */
+
+/* تمرير أنعم وتحديد نص بلون الهوية */
+html { scroll-behavior: smooth; }
+:root { accent-color: var(--primary); }
+::selection { background: rgba(0, 151, 178, 0.35); color: #fff; }
+
+/* شريط تمرير أرشق بلمسة لون الهوية عند التمرير فوقه */
+.chat-messages::-webkit-scrollbar-thumb,
+#online-users-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0,151,178,0.25), rgba(255,255,255,0.06));
+    transition: background 0.2s ease;
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+}
+
+/* حلقة لطيفة حول الصورة الرمزية عند المرور */
+.message-avatar { box-shadow: 0 0 0 0 rgba(0,151,178,0); }
+.message-avatar:hover {
+    border-color: rgba(0,151,178,0.55);
+    box-shadow: 0 0 0 3px rgba(0,151,178,0.18);
+    transform: translateY(-1px);
+}
+
+/* إبراز حافة فقاعة الرسالة عند المرور (إحساس أكثر احترافية) */
+.message-content { transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.chat-message:not(.my-message):hover .message-content {
+    border-color: rgba(0,151,178,0.22);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+}
+
+/* عنصر المستخدم المتصل: انتقال أنعم عند المرور */
+#online-users-list > * { transition: background 0.18s ease, transform 0.18s ease; }
+#online-users-list > *:hover { transform: translateY(-1px); }
+
+/* زر الإرسال: لمعان زجاجي خفيف يعزّز الفخامة دون تغيير اللون */
+#send-button { position: relative; overflow: hidden; }
+#send-button::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 55%);
+    opacity: 0.65; pointer-events: none;
+}
+
+/* حقل البحث: حلقة تركيز أنعم */
+.header-search-container:focus-within { transform: translateY(-1px); }
+
+/* احترام تفضيل تقليل الحركة (وصولية) */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

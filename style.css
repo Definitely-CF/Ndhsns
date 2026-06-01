@@ -1,0 +1,408 @@
+/*
+  ==============================================
+  ===           Main CSS Stylesheet          ===
+  ==============================================
+*/
+
+/* --- Variables and Root Styles --- */
+:root {
+    --primary-color: #005674;
+    --accent-color: #4080FF;
+    --dark-bg: #272B36;
+    --card-bg: #2A2E39;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #D4D8DF;
+    --text-secondary: #B0B6BF;
+    --text-muted: #8A919F;
+    --success-color: #4caf50;
+    --error-color: #ff5252;
+    --warn-color: #ffc107;
+    --info-color: #2196f3;
+
+    /* Admin Rank Colors */
+    --rank-owner-color: #ff4d4d;
+    --rank-admin-color: #ffd700;
+    --rank-advanced-color: #d1d1d1;
+    --rank-moderator-color: #81c784;
+    --rank-user-color: #b0b0c0;
+}
+
+/* --- Global and Reset Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    padding: 20px;
+}
+
+/* --- Layout and Container --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--accent-color);
+}
+
+/* --- Tabs Navigation --- */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.tab-button {
+    padding: 12px 20px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+}
+
+.tab-button:hover {
+    color: var(--accent-color);
+}
+
+.tab-button.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+.tab-button .badge {
+    position: absolute;
+    top: 5px;
+    right: 0px;
+    background-color: var(--error-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 0.8em;
+    line-height: 20px;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+}
+
+/* --- Tab Content --- */
+.tab-content {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --- Search and Table Styles --- */
+.search-bar input {
+    width: 100%;
+    padding: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    background-color: var(--card-bg);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px;
+    text-align: right;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.data-table th {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Buttons --- */
+.action-button {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+    transition: transform 0.2s, background-color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-button:disabled {
+    background-color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-manage {
+    background-color: var(--primary-color);
+}
+
+.btn-delete,
+.btn-reject {
+    background-color: var(--error-color);
+}
+
+.btn-approve {
+    background-color: var(--success-color);
+}
+
+.btn-send-msg {
+    background-color: var(--info-color);
+}
+
+.action-button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+
+/* --- Rank and Badge Styles --- */
+.user-rank-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.user-rank-badge[data-rank="4"] {
+    background-color: var(--rank-owner-color);
+    color: #272B36;
+}
+.user-rank-badge[data-rank="3"] {
+    background-color: var(--rank-admin-color);
+    color: #272B36;
+}
+.user-rank-badge[data-rank="2"] {
+    background-color: var(--rank-advanced-color);
+    color: #272B36;
+}
+.user-rank-badge[data-rank="1"] {
+    background-color: var(--rank-moderator-color);
+    color: #272B36;
+}
+.user-rank-badge[data-rank="0"] {
+    background-color: var(--text-muted);
+    color: var(--text-primary);
+}
+
+
+/* --- Cards and Notifications --- */
+.settings-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--primary-color);
+}
+
+#notification-area {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification {
+    padding: 12px 20px;
+    border-radius: 10px;
+    color: white;
+    font-weight: 500;
+    min-width: 300px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification.error { background: var(--error-color); }
+.notification.success { background: var(--success-color); }
+
+
+/* --- Modal Styles --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    width: 90%;
+    max-width: 500px;
+    text-align: right;
+    position: relative;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body-scrollable {
+    overflow-y: auto;
+    padding-right: 15px; /* for scrollbar spacing */
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Form Styles --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+}
+
+/* --- Confirmation Modal Specifics --- */
+.confirm-modal-content .modal-body {
+    padding: 20px;
+}
+
+.confirm-modal-content .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.confirm-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#confirm-ok-btn {
+    background-color: var(--error-color);
+    color: white;
+}
+
+#confirm-cancel-btn {
+    background-color: var(--text-muted);
+    color: white;
+}
+
+
+/* تحسين عرض الصورة الرمزية للمستخدم في لوحة التحكم */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* مسافة بين الصورة والاسم */
+}
+
+.user-avatar {
+    width: 48px; /* حجم صغير للصورة الرمزية */
+    height: 48px;
+    border-radius: 50%; /* لجعل الصورة دائرية */
+    object-fit: cover; /* لضمان ملء الصورة للمساحة المخصصة */
+    border: 2px solid var(--glass-border);
+}
+
+

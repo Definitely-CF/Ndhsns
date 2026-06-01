@@ -1,0 +1,258 @@
+/**
+ * performance_styles.css
+ * 
+ * تحسينات CSS للأداء:
+ * - تحسين الرسوم المتحركة
+ * - تقليل عمليات repaint و reflow
+ * - تحسين GPU acceleration
+ * - تحسين الخطوط والصور
+ */
+
+/* تحسين: تسريع الرسوم المتحركة بـ GPU */
+.chat-message,
+.online-user,
+.notification-item,
+.message-avatar,
+.status-dot {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* تحسين: تحسين الانتقالات */
+.chat-message {
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.chat-message:hover {
+    transform: translateY(-1px) translateZ(0);
+}
+
+/* تحسين: تحسين الصور */
+.message-image,
+.message-avatar,
+.online-user img {
+    image-rendering: optimizeQuality;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: optimize-contrast;
+}
+
+/* تحسين: تحسين التمرير */
+.chat-messages {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overflow-anchor: auto;
+}
+
+/* تحسين: تحسين الخطوط */
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-display: swap;
+}
+
+/* تحسين: تحسين الظلال */
+.chat-message,
+.forum-card,
+.modal-content {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    filter: drop-shadow(0 1px 3px rgba(0,0,0,0.1));
+}
+
+/* تحسين: تحسين الحدود المدورة */
+.chat-message,
+.message-avatar,
+.online-user img {
+    border-radius: 12px;
+    -webkit-border-radius: 12px;
+}
+
+/* تحسين: تحسين التدرجات */
+.user-rank-badge {
+    background-attachment: fixed;
+    background-size: 200% 200%;
+}
+
+/* تحسين: تحسين الرسوم المتحركة للحالة */
+.status-dot {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-dot.online {
+    animation: pulse-online 2s infinite;
+}
+
+@keyframes pulse-online {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 4px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+/* تحسين: تحسين مؤشر الكتابة */
+.typing-indicator {
+    transform: translateZ(0);
+    will-change: opacity;
+}
+
+.typing-dots {
+    animation: typing-dots 1.4s infinite ease-in-out;
+}
+
+@keyframes typing-dots {
+    0%, 80%, 100% { opacity: 0; }
+    40% { opacity: 1; }
+}
+
+/* تحسين: تحسين الإشعارات */
+.notification-item {
+    transition: all 0.2s ease-out;
+    transform: translateX(0) translateZ(0);
+}
+
+.notification-item:hover {
+    transform: translateX(-5px) translateZ(0);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* تحسين: تحسين الأزرار */
+.message-action-btn,
+.user-action-btn,
+.action-button {
+    transition: all 0.2s ease-out;
+    transform: translateZ(0);
+}
+
+.message-action-btn:hover,
+.user-action-btn:hover,
+.action-button:hover {
+    transform: translateY(-1px) translateZ(0);
+}
+
+/* تحسين: تحسين النماذج */
+.modal {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+}
+
+/* تحسين: تحسين الشريط الجانبي */
+.online-users-container {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.app-layout.sidebar-hidden .online-users-container {
+    transform: translateX(100%) translateZ(0);
+}
+
+/* تحسين: تحسين البحث */
+.header-search-container input {
+    transition: all 0.2s ease-out;
+}
+
+.header-search-container input:focus {
+    transform: scale(1.02) translateZ(0);
+}
+
+/* تحسين: تحسين ردود الفعل */
+.reaction-count {
+    transition: all 0.2s ease-out;
+    transform: translateZ(0);
+}
+
+.reaction-count:hover {
+    transform: scale(1.1) translateZ(0);
+}
+
+/* تحسين: تحسين المداليات */
+.user-medal {
+    transition: transform 0.2s ease-out;
+    transform: translateZ(0);
+}
+
+.user-medal:hover {
+    transform: scale(1.2) translateZ(0);
+}
+
+/* تحسين: تحسين الأداء للأجهزة المحمولة */
+@media (max-width: 768px) {
+    .chat-message,
+    .online-user,
+    .notification-item {
+        will-change: auto;
+    }
+    
+    .chat-messages {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* تقليل الرسوم المتحركة على الأجهزة المحمولة */
+    .chat-message:hover {
+        transform: none;
+    }
+    
+    .message-action-btn:hover,
+    .user-action-btn:hover {
+        transform: none;
+    }
+}
+
+/* تحسين: تحسين الطباعة */
+@media print {
+    .chat-message,
+    .online-user,
+    .notification-item {
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* تحسين: تحسين الوضع المظلم */
+@media (prefers-color-scheme: dark) {
+    body {
+        color-scheme: dark;
+    }
+}
+
+/* تحسين: تحسين الحركة المخفضة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* تحسين: تحسين التباين العالي */
+@media (prefers-contrast: high) {
+    .chat-message {
+        border: 1px solid var(--text-primary);
+    }
+    
+    .status-dot.online {
+        border: 2px solid var(--online-color);
+    }
+}
+
+/* تحسين: تحسين الشفافية المخفضة */
+@media (prefers-reduced-transparency: reduce) {
+    .modal {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(0, 0, 0, 0.9);
+    }
+    
+    .card-bg,
+    .input-bg {
+        background: var(--card-bg) !important;
+    }
+}

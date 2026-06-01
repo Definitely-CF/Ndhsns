@@ -1,0 +1,657 @@
+/*
+  ==============================================
+  ===   FINLINE-RP (Dark) XenForo Theme      ===
+  ===   Comprehensive Style Override          ===
+  ==============================================
+  
+  Based on XenForo UI.X FINLINE-RP (dark) style
+  Primary: rgb(0, 86, 116) / #0097b2
+  Page BG: #272B36
+  Content BG: #2A2E39
+  Card BG: #313742
+*/
+
+/* ===== GLOBAL OVERRIDES ===== */
+:root {
+    /* FINLINE-RP Core Colors */
+    --finline-primary: #0097b2;
+    --finline-primary-dark: #005f73;
+    --finline-primary-light: #007a9e;
+    --finline-accent: #5b8fff;
+    --finline-page-bg: #272B36;
+    --finline-content-bg: #2A2E39;
+    --finline-card-bg: #313742;
+    --finline-card-alt: #353c48;
+    --finline-border: rgba(255, 255, 255, 0.06);
+    --finline-border-highlight: #0097b2;
+    --finline-text: #D4D8DF;
+    --finline-text-dim: #B0B6BF;
+    --finline-text-muted: #8A919F;
+    --finline-nav-height: 65px;
+    --finline-radius: 4px;
+    --finline-radius-medium: 8px;
+    --finline-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    --finline-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.35);
+    
+    /* Override existing variables */
+    --primary-gradient: linear-gradient(135deg, #005f73 0%, #0097b2 100%) !important;
+    --accent-gradient: linear-gradient(135deg, #5b8fff 0%, #0097b2 100%) !important;
+    --dark-bg: #272B36 !important;
+    --card-bg: #2A2E39 !important;
+    --glass-border: rgba(255, 255, 255, 0.06) !important;
+    --text-primary: #D4D8DF !important;
+    --text-secondary: #B0B6BF !important;
+    --text-muted: #8A919F !important;
+}
+
+/* ===== XenForo-style Navigation Bar ===== */
+.header,
+.forum-header,
+.page-header {
+    background-color: var(--finline-content-bg) !important;
+    border-bottom: 3px solid var(--finline-primary) !important;
+    border-radius: 0 0 var(--finline-radius) var(--finline-radius) !important;
+    padding: 12px 20px !important;
+    margin-bottom: 20px !important;
+    box-shadow: var(--finline-shadow) !important;
+    position: relative;
+}
+
+.header::after,
+.forum-header::after,
+.page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--finline-primary), var(--finline-accent), var(--finline-primary));
+}
+
+/* ===== XenForo-style Header Title ===== */
+.header h1,
+.forum-header h1,
+.page-header h1 {
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--finline-text) !important;
+    font-weight: 700 !important;
+    font-size: 1.6rem !important;
+    letter-spacing: 0.5px;
+    text-transform: none;
+}
+
+/* ===== XenForo-style Section Headers ===== */
+.section-title {
+    background-color: var(--finline-primary) !important;
+    color: #ffffff !important;
+    padding: 10px 16px !important;
+    border-radius: var(--finline-radius) !important;
+    border: none !important;
+    border-image: none !important;
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    margin-top: 25px !important;
+    margin-bottom: 12px !important;
+    box-shadow: var(--finline-shadow) !important;
+}
+
+/* ===== XenForo-style Forum Cards (Node List) ===== */
+.forum-card {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    border-left: 4px solid var(--finline-primary) !important;
+    padding: 18px 20px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    text-align: right !important;
+    gap: 16px !important;
+    transition: all 0.2s ease !important;
+}
+
+.forum-card:hover {
+    background: var(--finline-card-bg) !important;
+    border-left-color: var(--finline-accent) !important;
+    transform: translateX(-3px) !important;
+    box-shadow: var(--finline-shadow-hover) !important;
+}
+
+.forum-card i {
+    font-size: 2rem !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--finline-primary-light) !important;
+    margin-bottom: 0 !important;
+    width: 50px;
+    height: 50px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 151, 178, 0.15) !important;
+    border-radius: 50% !important;
+    flex-shrink: 0;
+}
+
+.forum-card h2 {
+    font-size: 1.15rem !important;
+    margin-bottom: 4px !important;
+    color: var(--finline-text) !important;
+}
+
+.forum-card p {
+    color: var(--finline-text-muted) !important;
+    font-size: 0.85rem !important;
+}
+
+/* ===== XenForo-style Forum Grid ===== */
+.forum-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    background: var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    overflow: hidden;
+    border: 1px solid var(--finline-border) !important;
+}
+
+.forum-grid .forum-card {
+    border-radius: 0 !important;
+    border: none !important;
+    border-left: 4px solid var(--finline-primary) !important;
+    margin: 0 !important;
+}
+
+.forum-grid .forum-card:first-child {
+    border-radius: var(--finline-radius-medium) var(--finline-radius-medium) 0 0 !important;
+}
+
+.forum-grid .forum-card:last-child {
+    border-radius: 0 0 var(--finline-radius-medium) var(--finline-radius-medium) !important;
+}
+
+/* ===== XenForo-style Buttons ===== */
+.action-button,
+.btn-confirm,
+.btn-delete,
+.btn-cancel,
+.back-to-chat,
+.back-link {
+    border-radius: var(--finline-radius) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px !important;
+    transition: all 0.15s ease !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn-confirm,
+.action-button[style*="primary"],
+.back-to-chat,
+.back-link {
+    background: var(--finline-primary) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--finline-primary-dark) !important;
+}
+
+.btn-confirm:hover,
+.back-to-chat:hover,
+.back-link:hover {
+    background: var(--finline-primary-light) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 6px rgba(0, 151, 178, 0.4) !important;
+}
+
+/* ===== XenForo-style Search Bar ===== */
+.search-container,
+.header-search-container {
+    background: var(--finline-card-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+.search-container:focus-within,
+.header-search-container:focus-within {
+    border-color: var(--finline-primary) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(0, 151, 178, 0.3) !important;
+}
+
+/* ===== XenForo-style Chat Container ===== */
+.chat-container {
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    box-shadow: var(--finline-shadow) !important;
+    backdrop-filter: none !important;
+}
+
+/* ===== XenForo-style Messages ===== */
+.chat-message .message-content {
+    background: var(--finline-card-bg) !important;
+    border-radius: var(--finline-radius) var(--finline-radius-medium) var(--finline-radius-medium) var(--finline-radius-medium) !important;
+    border-left: 3px solid var(--finline-primary) !important;
+    backdrop-filter: none !important;
+}
+
+.chat-message .message-content::before {
+    display: none !important;
+}
+
+.chat-message.my-message .message-content {
+    background: rgba(0, 151, 178, 0.15) !important;
+    border-left: none !important;
+    border-right: 3px solid var(--finline-primary) !important;
+    box-shadow: 0 2px 8px rgba(0, 151, 178, 0.15) !important;
+}
+
+/* ===== XenForo-style User Area ===== */
+#user-area {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    box-shadow: var(--finline-shadow) !important;
+}
+
+/* ===== XenForo-style Sidebar ===== */
+.online-users-container {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    box-shadow: var(--finline-shadow) !important;
+    backdrop-filter: none !important;
+}
+
+.sidebar-header {
+    background: var(--finline-primary) !important;
+    border-bottom: none !important;
+    color: #ffffff !important;
+    padding: 12px 16px !important;
+    border-radius: var(--finline-radius-medium) var(--finline-radius-medium) 0 0 !important;
+}
+
+.sidebar-header h3 {
+    color: #ffffff !important;
+}
+
+.sidebar-header h3 i {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.online-user:hover {
+    background-color: rgba(0, 151, 178, 0.12) !important;
+    transform: translateX(3px) !important;
+    box-shadow: none !important;
+}
+
+.online-user::before {
+    display: none !important;
+}
+
+.online-user:hover .username {
+    color: var(--finline-primary-light) !important;
+}
+
+.online-user:hover img {
+    border-color: var(--finline-primary-light) !important;
+    box-shadow: 0 0 8px rgba(0, 151, 178, 0.3) !important;
+}
+
+/* ===== XenForo-style Modals ===== */
+.modal-content {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+    border-top: 3px solid var(--finline-primary) !important;
+}
+
+/* ===== XenForo-style Form Elements ===== */
+.form-group input,
+.form-group select,
+.form-group textarea,
+.auth-form input[type="text"],
+.auth-form input[type="password"],
+#message-input,
+#create-post-form input,
+#create-post-form textarea {
+    background-color: var(--finline-card-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius) !important;
+    color: var(--finline-text) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.auth-form input:focus,
+#message-input:focus,
+#create-post-form input:focus,
+#create-post-form textarea:focus {
+    border-color: var(--finline-primary) !important;
+    box-shadow: 0 0 0 2px rgba(0, 151, 178, 0.3) !important;
+    outline: none !important;
+}
+
+/* ===== XenForo-style Dropdown Menu ===== */
+#user-dropdown-menu {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    border-top: 3px solid var(--finline-primary) !important;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(0, 151, 178, 0.15) !important;
+}
+
+/* ===== XenForo-style Cards (Settings, News, etc.) ===== */
+.settings-card {
+    background: var(--finline-content-bg) !important;
+    border-left: 4px solid var(--finline-primary) !important;
+    border-radius: var(--finline-radius) !important;
+}
+
+/* ===== XenForo-style Tables ===== */
+.table-wrapper {
+    background-color: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius) !important;
+}
+
+.data-table th {
+    background-color: var(--finline-primary) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px !important;
+}
+
+.data-table td {
+    border-bottom: 1px solid var(--finline-border) !important;
+}
+
+.data-table tr:hover td {
+    background-color: rgba(0, 151, 178, 0.08) !important;
+}
+
+/* ===== XenForo-style Tabs ===== */
+.tab-button {
+    border-bottom: 3px solid transparent !important;
+    color: var(--finline-text-muted) !important;
+    font-weight: 500 !important;
+    text-transform: uppercase !important;
+    font-size: 0.9rem !important;
+    letter-spacing: 0.5px !important;
+    transition: all 0.15s ease !important;
+}
+
+.tab-button:hover {
+    color: var(--finline-text) !important;
+}
+
+.tab-button.active {
+    color: var(--finline-primary-light) !important;
+    border-bottom-color: var(--finline-primary) !important;
+}
+
+/* ===== XenForo-style Notifications ===== */
+.notification.error {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c) !important;
+}
+
+.notification.success {
+    background: linear-gradient(135deg, #388e3c, #2e7d32) !important;
+}
+
+.notification.warn {
+    background: linear-gradient(135deg, #f57c00, #e65100) !important;
+}
+
+/* ===== XenForo-style Like/Reaction Buttons ===== */
+.like-button,
+.reaction-button {
+    background: rgba(0, 151, 178, 0.1) !important;
+    color: var(--finline-primary-light) !important;
+    border-color: rgba(0, 151, 178, 0.2) !important;
+}
+
+.like-button:hover,
+.reaction-button:hover {
+    background: rgba(0, 151, 178, 0.2) !important;
+    box-shadow: 0 2px 8px rgba(0, 151, 178, 0.3) !important;
+}
+
+.like-button.reacted,
+.reaction-button.reacted {
+    background: rgba(0, 151, 178, 0.25) !important;
+    box-shadow: 0 0 12px rgba(0, 151, 178, 0.3) !important;
+}
+
+/* ===== XenForo-style Send Button ===== */
+#send-button {
+    background: var(--finline-primary) !important;
+    border-radius: var(--finline-radius) !important;
+}
+
+#send-button:hover {
+    background: var(--finline-primary-light) !important;
+    box-shadow: 0 4px 12px rgba(0, 151, 178, 0.4) !important;
+}
+
+/* ===== XenForo-style Show Sidebar Button ===== */
+.show-sidebar-btn {
+    background: var(--finline-primary) !important;
+    box-shadow: 0 4px 16px rgba(0, 151, 178, 0.4) !important;
+}
+
+.show-sidebar-btn:hover {
+    box-shadow: 0 6px 20px rgba(0, 151, 178, 0.6) !important;
+}
+
+/* ===== XenForo-style Breadcrumb ===== */
+.breadcrumb {
+    background: var(--finline-card-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius) !important;
+    padding: 8px 16px !important;
+}
+
+.breadcrumb a {
+    color: var(--finline-primary-light) !important;
+}
+
+.breadcrumb a:hover {
+    color: var(--finline-accent) !important;
+}
+
+/* ===== XenForo-style Post Cards (News, etc.) ===== */
+.post-card,
+.news-card,
+.complaint-card {
+    background: var(--finline-content-bg) !important;
+    border: 1px solid var(--finline-border) !important;
+    border-radius: var(--finline-radius-medium) !important;
+    border-top: 3px solid var(--finline-primary) !important;
+    box-shadow: var(--finline-shadow) !important;
+}
+
+.post-card:hover,
+.news-card:hover,
+.complaint-card:hover {
+    box-shadow: var(--finline-shadow-hover) !important;
+    border-top-color: var(--finline-accent) !important;
+}
+
+/* ===== XenForo-style Organization Cards ===== */
+.org-card {
+    border-left: 4px solid var(--finline-primary) !important;
+}
+
+.org-card:hover {
+    border-left-color: var(--finline-accent) !important;
+}
+
+/* ===== XenForo-style Scrollbar ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--finline-page-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--finline-card-bg);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--finline-primary);
+}
+
+/* ===== XenForo-style Selection ===== */
+::selection {
+    background: rgba(0, 151, 178, 0.4);
+    color: #ffffff;
+}
+
+/* ===== XenForo-style Footer ===== */
+.footer,
+.page-footer {
+    background: var(--finline-content-bg) !important;
+    border-top: 1px solid var(--finline-border) !important;
+    color: var(--finline-text-dim) !important;
+}
+
+/* ===== XenForo-style Status Badges ===== */
+.status-badge {
+    border-radius: var(--finline-radius) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ===== XenForo-style New Post Indicator ===== */
+.new-post-indicator {
+    background-color: var(--finline-primary) !important;
+    box-shadow: 0 0 8px rgba(0, 151, 178, 0.5) !important;
+    border-radius: var(--finline-radius) !important;
+    font-size: 0.7rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ===== XenForo-style Private Messages ===== */
+.conversation-item {
+    border-left: 3px solid transparent !important;
+    transition: all 0.15s ease !important;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+    background: rgba(0, 151, 178, 0.1) !important;
+    border-left-color: var(--finline-primary) !important;
+}
+
+/* ===== XenForo-style Profile Page ===== */
+.profile-header {
+    border-bottom: 3px solid var(--finline-primary) !important;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+    .forum-grid {
+        flex-direction: column !important;
+    }
+    
+    .forum-card {
+        flex-direction: row !important;
+    }
+    
+    .section-title {
+        font-size: 0.95rem !important;
+        padding: 8px 12px !important;
+    }
+    
+    .sidebar-header {
+        border-radius: 0 !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   تحسينات الأداء للأجهزة الضعيفة (سلاسة الدردشة) + أناقة صندوق الرسالة
+   ملاحظة: لا تغيير في الألوان — فقط إزالة التأثيرات المكلفة وتخطّي
+   الرسائل خارج الشاشة، وتلميع شكل صندوق الكتابة.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* 1) صندوق الكتابة: إزالة الـ blur الدائم (يُعيد التركيب كل إطار عند التمرير) */
+.chat-form-container {
+    background: #0b1120 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* 2) عدم إجبار كل رسالة على طبقة GPU دائمة (يستنزف ذاكرة الجوال) */
+.chat-message {
+    will-change: auto !important;
+    /* تخطّي رسم الرسائل خارج الشاشة → تمرير أسلس بكثير على الأجهزة الضعيفة */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 80px;
+}
+
+/* 3) إيقاف الأنيميشن اللانهائي للزر العائم (إعادة رسم مستمرة) */
+.show-sidebar-btn {
+    animation: none !important;
+}
+
+/* 4) تمرير الدردشة بسلاسة على اللمس */
+.chat-messages {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+}
+
+/* 5) أناقة صندوق الرسالة (نفس الألوان) */
+.chat-form {
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 26px !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+}
+.chat-form:focus-within {
+    border-color: rgba(0, 151, 178, 0.55) !important;
+    box-shadow: 0 0 0 3px rgba(0, 151, 178, 0.12), 0 6px 22px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* 6) زر الإعجاب: استجابة أنيقة وسريعة */
+.like-btn, .message-action-btn[title="إعجاب"] {
+    transition: transform 0.12s ease, color 0.15s ease !important;
+}
+.like-btn:active, .message-action-btn[title="إعجاب"]:active {
+    transform: scale(0.82) !important;
+}
+.like-btn.liked, .message-action-btn.liked {
+    color: #ff4d6d !important;
+}
+@keyframes likePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+.like-pop { animation: likePop 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* احترام تفضيل تقليل الحركة على الأجهزة الضعيفة */
+@media (prefers-reduced-motion: reduce) {
+    .chat-message { animation: none !important; }
+    .like-pop { animation: none !important; }
+}

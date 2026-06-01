@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link href="rank_glow_styles.css" rel="stylesheet">
+  <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div id="notification-area" aria-live="polite" aria-atomic="true"></div>
+
+<div id="page-loader" class="page-loader">
+  <div class="loader-card">
+    <span class="loader-spinner"></span>
+    <strong>جاري تحميل الإعدادات</strong>
+    <small>يتم التحقق من بيانات حسابك...</small>
+  </div>
+</div>
+
+<div class="container" id="settings-page" hidden>
+  <header class="settings-header">
+    <div class="header-title-group">
+      <span class="header-badge"><i class="fas fa-sliders-h"></i></span>
+      <div>
+        <h1>الإعدادات</h1>
+        <p>إدارة حسابك وخصوصيتك ومظهر ملفك الشخصي</p>
+      </div>
+    </div>
+    <a href="index.html" id="back-to-chat" class="back-link">
+      <i class="fas fa-arrow-right"></i>
+      العودة للدردشة
+    </a>
+  </header>
+
+  <section class="account-hero">
+    <div class="hero-cover" id="hero-cover"></div>
+    <div class="hero-content">
+      <img src="uploads/avatars/default.png" id="hero-avatar" class="hero-avatar" alt="صورة المستخدم" onerror="this.onerror=null;this.src='uploads/avatars/default.png';">
+      <div class="hero-info">
+        <span class="eyebrow">الحساب الحالي</span>
+        <h2 id="display-username">مستخدم</h2>
+        <p id="display-bio">لم تتم إضافة نبذة بعد.</p>
+      </div>
+      <div class="hero-meta">
+        <span class="status-pill"><i class="fas fa-circle"></i> متصل</span>
+        <a href="profile.html" id="view-profile-link" class="outline-link"><i class="fas fa-user"></i> عرض الملف</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="settings-layout">
+    <nav class="nav-sidebar" aria-label="قائمة الإعدادات">
+      <div class="nav-sidebar-title">الأقسام</div>
+      <button type="button" class="nav-link active" data-tab="profile" aria-controls="tab-profile" aria-selected="true">
+        <span class="nav-icon"><i class="fas fa-user-edit fa-fw"></i></span>
+        <span class="nav-text">الملف الشخصي</span>
+        <small>الصور والنبذة</small>
+      </button>
+      <button type="button" class="nav-link" data-tab="account" aria-controls="tab-account" aria-selected="false">
+        <span class="nav-icon"><i class="fas fa-shield-alt fa-fw"></i></span>
+        <span class="nav-text">الحساب والأمان</span>
+        <small>الاسم وكلمة المرور</small>
+      </button>
+      <button type="button" class="nav-link" data-tab="privacy" aria-controls="tab-privacy" aria-selected="false">
+        <span class="nav-icon"><i class="fas fa-user-secret fa-fw"></i></span>
+        <span class="nav-text">الخصوصية</span>
+        <small>الرؤية والتواصل</small>
+      </button>
+    </nav>
+
+    <div class="settings-content">
+      <div id="tab-profile" class="tab-content active" role="tabpanel">
+        <div class="section-header">
+          <span class="section-kicker">المظهر العام</span>
+          <h2>تعديل الملف الشخصي</h2>
+          <p>حدّث صورتك وغلافك ونبذتك لتظهر بشكل أفضل للمستخدمين.</p>
+        </div>
+
+        <div class="cards-grid two-columns">
+          <div class="settings-card media-card">
+            <div class="card-title"><i class="fas fa-portrait"></i> صورة البروفايل</div>
+            <div class="img-upload-row">
+              <div class="image-preview-wrapper avatar-ring">
+                <img src="uploads/avatars/default.png" id="avatar-preview" class="image-preview" alt="الصورة الشخصية" onerror="this.onerror=null;this.src='uploads/avatars/default.png';">
+              </div>
+              <div class="img-info">
+                <div class="img-label">الصورة الشخصية</div>
+                <div class="img-hint">PNG أو JPG أو GIF أو WEBP بحد أقصى 5MB.</div>
+                <div class="image-controls">
+                  <label class="btn-upload" for="avatar-upload-input"><i class="fas fa-upload"></i> رفع صورة</label>
+                  <input type="file" id="avatar-upload-input" name="avatar" accept="image/png,image/jpeg,image/gif,image/webp">
+                  <button type="button" class="action-button btn-secondary" id="remove-avatar-btn"><i class="fas fa-trash-alt"></i> إزالة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card media-card">
+            <div class="card-title"><i class="fas fa-image"></i> صورة الغلاف</div>
+            <div class="cover-preview-wrap">
+              <img src="uploads/covers/default.png" id="cover-preview" class="cover-preview" alt="صورة الغلاف" onerror="this.onerror=null;this.src='uploads/covers/default.png';">
+              <div class="cover-overlay"><i class="fas fa-panorama"></i></div>
+            </div>
+            <div class="img-hint">يفضل استخدام صورة عريضة وواضحة لنتيجة أفضل.</div>
+            <div class="image-controls">
+              <label class="btn-upload" for="cover-upload-input"><i class="fas fa-upload"></i> رفع غلاف</label>
+              <input type="file" id="cover-upload-input" name="cover" accept="image/png,image/jpeg,image/gif,image/webp">
+              <button type="button" class="action-button btn-secondary" id="remove-cover-btn"><i class="fas fa-trash-alt"></i> إزالة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-title"><i class="fas fa-pen-nib"></i> النبذة التعريفية</div>
+          <form id="bio-form">
+            <div class="form-group">
+              <label for="bio-input">نبذة مختصرة تظهر في ملفك</label>
+              <textarea id="bio-input" name="bio" rows="4" maxlength="100" placeholder="اكتب نبذة قصيرة عن شخصيتك داخل السيرفر..."></textarea>
+              <div class="field-footer">
+                <span class="form-note">اجعلها واضحة ومختصرة.</span>
+                <span class="char-counter"><span id="bio-char-count">0</span>/100 حرف</span>
+              </div>
+            </div>
+            <button type="submit" class="action-button primary-action"><i class="fas fa-save"></i> حفظ النبذة</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="tab-account" class="tab-content" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">الأمان</span>
+          <h2>الحساب وكلمة المرور</h2>
+          <p>أرسل طلب تغيير اسم أو حدّث كلمة المرور مع التحقق من قوة الحماية.</p>
+        </div>
+
+        <div class="cards-grid two-columns">
+          <div class="settings-card">
+            <div class="card-title"><i class="fas fa-id-badge"></i> طلب تغيير الاسم</div>
+            <form id="name-change-form">
+              <div class="form-group">
+                <label for="new-name-input">الاسم الجديد المقترح</label>
+                <input type="text" id="new-name-input" name="new_name" placeholder="مثال: Havana_Player" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="off">
+                <span class="form-note">الحروف الإنجليزية والأرقام والشرطة السفلية فقط.</span>
+              </div>
+              <div class="form-group">
+                <label for="name-change-reason">سبب التغيير <span class="muted-label">اختياري</span></label>
+                <textarea id="name-change-reason" name="reason" placeholder="اشرح سبب رغبتك في تغيير الاسم..." rows="3"></textarea>
+              </div>
+              <div class="info-box"><i class="fas fa-info-circle"></i> يسمح بطلب واحد كل 7 أيام وستتم مراجعته من الإدارة.</div>
+              <button type="submit" class="action-button primary-action"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+            </form>
+          </div>
+
+          <div class="settings-card">
+            <div class="card-title"><i class="fas fa-key"></i> تغيير كلمة المرور</div>
+            <form id="password-change-form">
+              <div class="form-group password-field">
+                <label for="current-password">كلمة المرور الحالية</label>
+                <div class="input-with-action">
+                  <input type="password" id="current-password" name="current_password" placeholder="••••••••" required autocomplete="current-password">
+                  <button type="button" class="input-action" data-toggle-password="current-password" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <div class="form-group password-field">
+                <label for="new-password">كلمة المرور الجديدة</label>
+                <div class="input-with-action">
+                  <input type="password" id="new-password" name="new_password" placeholder="••••••••" required minlength="6" autocomplete="new-password">
+                  <button type="button" class="input-action" data-toggle-password="new-password" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>
+                </div>
+                <div class="password-meter" aria-hidden="true"><span id="password-meter-bar"></span></div>
+                <span class="form-note" id="password-strength-text">استخدم 6 أحرف على الأقل مع أرقام ورموز إن أمكن.</span>
+              </div>
+              <div class="form-group password-field">
+                <label for="confirm-password">تأكيد كلمة المرور الجديدة</label>
+                <div class="input-with-action">
+                  <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••" required autocomplete="new-password">
+                  <button type="button" class="input-action" data-toggle-password="confirm-password" aria-label="إظهار كلمة المرور"><i class="fas fa-eye"></i></button>
+                </div>
+              </div>
+              <button type="submit" class="action-button primary-action"><i class="fas fa-lock"></i> تغيير كلمة المرور</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-title"><i class="fas fa-desktop"></i> الجلسة الحالية</div>
+          <div class="session-card">
+            <div class="session-info">
+              <strong><span class="session-dot"></span> متصل حالياً</strong>
+              <span>جلستك النشطة على هذا الجهاز. سجّل الخروج إذا كنت تستخدم جهازاً عاماً.</span>
+            </div>
+            <button type="button" id="logout-btn" class="action-button btn-secondary no-margin"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-privacy" class="tab-content" role="tabpanel" hidden>
+        <div class="section-header">
+          <span class="section-kicker">التحكم</span>
+          <h2>إعدادات الخصوصية</h2>
+          <p>اختر من يستطيع رؤية نشاطك والتواصل معك داخل الموقع.</p>
+        </div>
+
+        <div class="settings-card privacy-card">
+          <form id="privacy-form">
+            <div class="privacy-list">
+              <label class="privacy-toggle" for="show-online-status">
+                <span class="pt-icon"><i class="fas fa-signal"></i></span>
+                <span class="pt-info"><span class="pt-label">إظهار حالة الاتصال</span><span class="pt-desc">يرى الآخرون متى تكون متصلاً.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="show-online-status" name="show_online_status"><span class="slider"></span></span>
+              </label>
+
+              <label class="privacy-toggle" for="show-profile-visitors">
+                <span class="pt-icon"><i class="fas fa-eye"></i></span>
+                <span class="pt-info"><span class="pt-label">إظهار زوار الملف الشخصي</span><span class="pt-desc">يمكن للآخرين رؤية قائمة زوار ملفك.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="show-profile-visitors" name="show_profile_visitors"><span class="slider"></span></span>
+              </label>
+
+              <label class="privacy-toggle" for="profile-locked">
+                <span class="pt-icon"><i class="fas fa-user-lock"></i></span>
+                <span class="pt-info"><span class="pt-label">قفل الملف الشخصي</span><span class="pt-desc">منع غير المصرح لهم من رؤية ملفك.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="profile-locked" name="profile_locked"><span class="slider"></span></span>
+              </label>
+
+              <label class="privacy-toggle" for="comments-locked">
+                <span class="pt-icon"><i class="fas fa-comment-slash"></i></span>
+                <span class="pt-info"><span class="pt-label">قفل التعليقات على الحائط</span><span class="pt-desc">منع الآخرين من إضافة تعليقات على ملفك.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="comments-locked" name="comments_locked"><span class="slider"></span></span>
+              </label>
+
+              <label class="privacy-toggle" for="show-online-users">
+                <span class="pt-icon"><i class="fas fa-users"></i></span>
+                <span class="pt-info"><span class="pt-label">إظهار المتصلين في الدردشة</span><span class="pt-desc">عرض قائمة المستخدمين المتصلين في الدردشة.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="show-online-users" name="show_online_users"><span class="slider"></span></span>
+              </label>
+
+              <label class="privacy-toggle" for="block-private-messages">
+                <span class="pt-icon"><i class="fas fa-envelope-circle-check"></i></span>
+                <span class="pt-info"><span class="pt-label">منع الرسائل الخاصة</span><span class="pt-desc">إيقاف استقبال الرسائل الخاصة من المستخدمين.</span></span>
+                <span class="toggle-switch"><input type="checkbox" id="block-private-messages" name="block_private_messages"><span class="slider"></span></span>
+              </label>
+            </div>
+          </form>
+        </div>
+
+        <div class="settings-card danger-card">
+          <div class="card-title danger-title"><i class="fas fa-exclamation-triangle"></i> منطقة الخطر</div>
+          <div class="danger-zone">
+            <div class="danger-zone-text">
+              <h4>حذف الحساب نهائياً</h4>
+              <p>سيتم حذف حسابك وبياناتك المرتبطة به بشكل دائم. لا يمكن التراجع عن هذا الإجراء بعد التأكيد.</p>
+            </div>
+            <button type="button" id="delete-account-btn" class="action-button btn-delete no-margin"><i class="fas fa-trash-alt"></i> حذف الحساب</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirmation-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title" id="confirmation-title"></h3>
+      <button type="button" class="modal-close" data-confirm-action="cancel" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="confirmation-body"></div>
+    <div class="modal-footer">
+      <button type="button" class="action-button btn-secondary" data-confirm-action="cancel">إلغاء</button>
+      <button type="button" class="action-button btn-delete" data-confirm-action="confirm">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const getEl = (id) => document.getElementById(id);
+  const settingsPage = getEl('settings-page');
+  const pageLoader = getEl('page-loader');
+  if (!settingsPage) return;
+
+  let loggedInUser = null;
+  const maxImageSize = 5 * 1024 * 1024;
+  const allowedImageTypes = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+
+  async function apiCall(endpoint, formData, button = null) {
+    const originalHTML = button ? button.innerHTML : '';
+    if (button) {
+      button.disabled = true;
+      button.classList.add('is-loading');
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التنفيذ...';
+    }
+    try {
+      const url = endpoint.startsWith('./') ? endpoint : './' + endpoint;
+      const response = await fetch(url, { method: 'POST', body: formData, credentials: 'same-origin' });
+      const text = await response.text();
+      let data = null;
+      try {
+        data = text ? JSON.parse(text) : null;
+      } catch (error) {
+        console.error('Invalid JSON response:', text);
+        return { success: false, message: 'استجابة الخادم غير صالحة.' };
+      }
+      if (!response.ok) {
+        return { success: false, message: (data && data.message) || 'حدث خطأ من الخادم.' };
+      }
+      return data || { success: false, message: 'لم تصل بيانات من الخادم.' };
+    } catch (error) {
+      console.error('API Call Error:', error);
+      return { success: false, message: 'تعذر الاتصال بالخادم. تحقق من الاتصال وحاول مرة أخرى.' };
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.classList.remove('is-loading');
+        button.innerHTML = originalHTML;
+      }
+    }
+  }
+
+  function showNotification(message, type = 'success', duration = 4200) {
+    const area = getEl('notification-area');
+    if (!area) return;
+    const notif = document.createElement('div');
+    notif.className = `notification ${type}`;
+    notif.innerHTML = `<i class="fas ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check'}"></i><span>${message}</span>`;
+    area.appendChild(notif);
+    setTimeout(() => notif.classList.add('show'), 10);
+    setTimeout(() => {
+      notif.classList.remove('show');
+      notif.addEventListener('transitionend', () => notif.remove(), { once: true });
+    }, duration);
+  }
+
+  const confirmationModal = getEl('confirmation-modal');
+  let confirmationCallback = null;
+
+  function showConfirmationModal(title, body, callback) {
+    getEl('confirmation-title').textContent = title;
+    getEl('confirmation-body').innerHTML = body;
+    confirmationCallback = callback;
+    confirmationModal.classList.add('active');
+    const focusTarget = confirmationModal.querySelector('input, button');
+    if (focusTarget) setTimeout(() => focusTarget.focus(), 60);
+  }
+
+  function closeConfirmation(confirmed) {
+    confirmationModal.classList.remove('active');
+    if (confirmationCallback) {
+      const callback = confirmationCallback;
+      confirmationCallback = null;
+      callback(confirmed);
+    }
+  }
+
+  confirmationModal.addEventListener('click', (e) => {
+    if (e.target.matches('.modal') || e.target.closest('[data-confirm-action="cancel"]')) {
+      e.preventDefault();
+      closeConfirmation(false);
+    } else if (e.target.closest('[data-confirm-action="confirm"]')) {
+      e.preventDefault();
+      closeConfirmation(true);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && confirmationModal.classList.contains('active')) closeConfirmation(false);
+  });
+
+  function safeImage(url, fallback) {
+    return url && typeof url === 'string' ? url : fallback;
+  }
+
+  function updateHero() {
+    if (!loggedInUser) return;
+    const timestamp = Date.now();
+    const avatar = safeImage(loggedInUser.profile_picture, 'uploads/avatars/default.png');
+    const cover = safeImage(loggedInUser.profile_cover, 'uploads/covers/default.png');
+    const username = loggedInUser.username || 'مستخدم';
+    const bio = loggedInUser.bio || 'لم تتم إضافة نبذة بعد.';
+    getEl('display-username').textContent = username;
+    getEl('display-bio').textContent = bio;
+    getEl('hero-avatar').src = `${avatar}?t=${timestamp}`;
+    getEl('hero-cover').style.backgroundImage = `linear-gradient(90deg, rgba(13,15,20,.92), rgba(13,15,20,.45)), url('${cover}?t=${timestamp}')`;
+    getEl('view-profile-link').href = `profile.html?user=${encodeURIComponent(username)}`;
+  }
+
+  async function loadSettings() {
+    const formData = new FormData();
+    formData.append('action', 'check_session');
+    const result = await apiCall('auth.php', formData);
+
+    if (result.success && result.data) {
+      loggedInUser = result.data;
+      const timestamp = Date.now();
+      const avatar = safeImage(loggedInUser.profile_picture, 'uploads/avatars/default.png');
+      const cover = safeImage(loggedInUser.profile_cover, 'uploads/covers/default.png');
+      getEl('avatar-preview').src = `${avatar}?t=${timestamp}`;
+      getEl('cover-preview').src = `${cover}?t=${timestamp}`;
+      getEl('bio-input').value = loggedInUser.bio || '';
+      getEl('bio-char-count').textContent = (loggedInUser.bio || '').length;
+
+      const privacy = loggedInUser.privacy_settings || {};
+      getEl('show-online-status').checked = privacy.show_online_status !== false;
+      getEl('show-profile-visitors').checked = privacy.show_profile_visitors !== false;
+      getEl('profile-locked').checked = privacy.profile_locked === true;
+      getEl('comments-locked').checked = privacy.comments_locked === true;
+      getEl('show-online-users').checked = privacy.show_online_users !== false;
+      getEl('block-private-messages').checked = privacy.block_private_messages === true;
+
+      updateHero();
+      pageLoader.classList.add('hidden');
+      settingsPage.hidden = false;
+      applyInitialTab();
+    } else {
+      pageLoader.classList.add('hidden');
+      showNotification('يرجى تسجيل الدخول لعرض الإعدادات.', 'error');
+      setTimeout(() => window.location.href = 'index.html', 1800);
+    }
+  }
+
+  function setActiveTab(tabName, updateHash = true) {
+    const tabId = `tab-${tabName}`;
+    const tab = getEl(tabId);
+    if (!tab) return;
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      const active = link.dataset.tab === tabName;
+      link.classList.toggle('active', active);
+      link.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-content').forEach((content) => {
+      const active = content.id === tabId;
+      content.classList.toggle('active', active);
+      content.hidden = !active;
+    });
+    localStorage.setItem('settings_active_tab', tabName);
+    if (updateHash) history.replaceState(null, '', `#${tabName}`);
+  }
+
+  function applyInitialTab() {
+    const hashTab = window.location.hash.replace('#', '');
+    const savedTab = localStorage.getItem('settings_active_tab');
+    const requested = hashTab || savedTab || 'profile';
+    setActiveTab(['profile', 'account', 'privacy'].includes(requested) ? requested : 'profile', false);
+  }
+
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => setActiveTab(link.dataset.tab));
+  });
+
+  function validateImage(file) {
+    if (!file) return 'لم يتم اختيار أي صورة.';
+    if (!allowedImageTypes.includes(file.type)) return 'نوع الصورة غير مدعوم. استخدم PNG أو JPG أو GIF أو WEBP.';
+    if (file.size > maxImageSize) return 'حجم الصورة أكبر من 5MB.';
+    return '';
+  }
+
+  async function handleFileUpload(file, endpoint, previewElementId, buttonSource) {
+    const validationError = validateImage(file);
+    if (validationError) {
+      showNotification(validationError, 'error');
+      return;
+    }
+    const preview = getEl(previewElementId);
+    const oldSrc = preview.src;
+    preview.src = URL.createObjectURL(file);
+    const formData = new FormData();
+    const fieldName = endpoint === 'upload_avatar.php' ? 'avatar' : 'cover';
+    formData.append(fieldName, file);
+    const result = await apiCall(endpoint, formData, buttonSource);
+    showNotification(result.message, result.success ? 'success' : 'error');
+    if (result.success && result.data && result.data.new_url) {
+      const nextSrc = `${result.data.new_url}?t=${Date.now()}`;
+      preview.src = nextSrc;
+      if (fieldName === 'avatar') loggedInUser.profile_picture = result.data.new_url;
+      if (fieldName === 'cover') loggedInUser.profile_cover = result.data.new_url;
+      updateHero();
+    } else {
+      preview.src = oldSrc;
+    }
+  }
+
+  async function handleRemoveImage(type, button) {
+    showConfirmationModal(
+      `إزالة صورة ${type === 'avatar' ? 'البروفايل' : 'الغلاف'}`,
+      '<p>سيتم استبدال الصورة الحالية بالصورة الافتراضية. هل تريد المتابعة؟</p>',
+      async (confirmed) => {
+        if (!confirmed) return;
+        const formData = new FormData();
+        formData.append('action', 'remove_image');
+        formData.append('type', type);
+        const result = await apiCall('profile_api.php', formData, button);
+        showNotification(result.message, result.success ? 'success' : 'error');
+        if (result.success && result.data && result.data.default_url) {
+          const src = `${result.data.default_url}?t=${Date.now()}`;
+          getEl(`${type}-preview`).src = src;
+          if (type === 'avatar') loggedInUser.profile_picture = result.data.default_url;
+          if (type === 'cover') loggedInUser.profile_cover = result.data.default_url;
+          updateHero();
+        }
+      }
+    );
+  }
+
+  getEl('avatar-upload-input').addEventListener('change', (e) => {
+    const button = document.querySelector('label[for="avatar-upload-input"]');
+    handleFileUpload(e.target.files[0], 'upload_avatar.php', 'avatar-preview', button);
+    e.target.value = '';
+  });
+
+  getEl('cover-upload-input').addEventListener('change', (e) => {
+    const button = document.querySelector('label[for="cover-upload-input"]');
+    handleFileUpload(e.target.files[0], 'upload_cover.php', 'cover-preview', button);
+    e.target.value = '';
+  });
+
+  getEl('remove-avatar-btn').addEventListener('click', (e) => handleRemoveImage('avatar', e.currentTarget));
+  getEl('remove-cover-btn').addEventListener('click', (e) => handleRemoveImage('cover', e.currentTarget));
+
+  getEl('bio-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = e.target.querySelector('button[type="submit"]');
+    const formData = new FormData(e.target);
+    formData.append('action', 'update_bio');
+    const result = await apiCall('profile_api.php', formData, button);
+    showNotification(result.message, result.success ? 'success' : 'error');
+    if (result.success) {
+      loggedInUser.bio = getEl('bio-input').value.trim();
+      updateHero();
+    }
+  });
+
+  getEl('name-change-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const button = e.target.querySelector('button[type="submit"]');
+    const formData = new FormData(e.target);
+    formData.append('action', 'request_name_change');
+    const result = await apiCall('profile_api.php', formData, button);
+    showNotification(result.message, result.success ? 'success' : 'error');
+    if (result.success) e.target.reset();
+  });
+
+  function getPasswordScore(value) {
+    let score = 0;
+    if (value.length >= 6) score += 1;
+    if (value.length >= 10) score += 1;
+    if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score += 1;
+    if (/\d/.test(value)) score += 1;
+    if (/[^A-Za-z0-9]/.test(value)) score += 1;
+    return Math.min(score, 5);
+  }
+
+  function updatePasswordMeter() {
+    const value = getEl('new-password').value;
+    const score = getPasswordScore(value);
+    const bar = getEl('password-meter-bar');
+    const text = getEl('password-strength-text');
+    const labels = ['اكتب كلمة مرور جديدة.', 'ضعيفة، حاول تقويتها.', 'مقبولة.', 'جيدة.', 'قوية.', 'قوية جداً.'];
+    bar.style.width = `${score * 20}%`;
+    bar.className = `score-${score}`;
+    text.textContent = labels[score];
+  }
+
+  getEl('new-password').addEventListener('input', updatePasswordMeter);
+
+  document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = getEl(button.dataset.togglePassword);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      button.innerHTML = `<i class="fas ${isPassword ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+    });
+  });
+
+  getEl('password-change-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const button = form.querySelector('button[type="submit"]');
+    const newPassword = form.elements.new_password.value;
+    const confirmPassword = form.elements.confirm_password.value;
+    if (newPassword !== confirmPassword) {
+      showNotification('كلمتا المرور الجديدتان غير متطابقتين.', 'error');
+      form.elements.confirm_password.focus();
+      return;
+    }
+    if (newPassword.length < 6) {
+      showNotification('كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل.', 'error');
+      form.elements.new_password.focus();
+      return;
+    }
+    const formData = new FormData(form);
+    formData.append('action', 'change_password');
+    const result = await apiCall('profile_api.php', formData, button);
+    showNotification(result.message, result.success ? 'success' : 'error');
+    if (result.success) {
+      form.reset();
+      updatePasswordMeter();
+    }
+  });
+
+  document.querySelectorAll('#privacy-form .toggle-switch input').forEach((toggle) => {
+    toggle.addEventListener('change', async (e) => {
+      const input = e.target;
+      const row = input.closest('.privacy-toggle');
+      row.classList.add('saving');
+      input.disabled = true;
+      const formData = new FormData();
+      formData.append('action', 'update_privacy');
+      formData.append('setting', input.name);
+      formData.append('value', input.checked ? '1' : '0');
+      const result = await apiCall('profile_api.php', formData);
+      if (!result.success) {
+        input.checked = !input.checked;
+        showNotification(result.message, 'error');
+      } else {
+        showNotification(result.message, 'success');
+      }
+      input.disabled = false;
+      row.classList.remove('saving');
+    });
+  });
+
+  getEl('logout-btn').addEventListener('click', async (e) => {
+    showConfirmationModal('تسجيل الخروج', '<p>هل تريد إنهاء جلستك الحالية والعودة إلى الصفحة الرئيسية؟</p>', async (confirmed) => {
+      if (!confirmed) return;
+      const formData = new FormData();
+      formData.append('action', 'logout');
+      const result = await apiCall('auth.php', formData, e.currentTarget);
+      if (result.success) {
+        showNotification(result.message, 'success');
+        setTimeout(() => window.location.href = 'index.html', 1200);
+      } else {
+        showNotification(result.message, 'error');
+      }
+    });
+  });
+
+  getEl('bio-input').addEventListener('input', (e) => {
+    getEl('bio-char-count').textContent = e.target.value.length;
+  });
+
+  getEl('delete-account-btn').addEventListener('click', (e) => {
+    const triggerButton = e.currentTarget;
+    const passwordInputHTML = `
+      <p>هذا الإجراء سيحذف حسابك وجميع بياناتك بشكل دائم ولا يمكن التراجع عنه.</p>
+      <div class="form-group modal-form-group">
+        <label for="delete-confirm-password">للتأكيد، أدخل كلمة مرورك:</label>
+        <input type="password" id="delete-confirm-password" autocomplete="current-password" placeholder="كلمة المرور">
+      </div>`;
+    showConfirmationModal('حذف الحساب نهائياً', passwordInputHTML, async (confirmed) => {
+      if (!confirmed) return;
+      const passwordField = getEl('delete-confirm-password');
+      const password = passwordField ? passwordField.value : '';
+      if (!password) {
+        showNotification('كلمة المرور مطلوبة.', 'error');
+        return;
+      }
+      const formData = new FormData();
+      formData.append('action', 'delete_my_account');
+      formData.append('password', password);
+      const result = await apiCall('profile_api.php', formData, triggerButton);
+      if (result.success) {
+        showNotification(result.message, 'success');
+        setTimeout(() => window.location.href = 'index.html', 1600);
+      } else {
+        showNotification(result.message, 'error');
+      }
+    });
+  });
+
+  loadSettings();
+});
+</script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>

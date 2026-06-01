@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القيادة والتقديم - منتدى Havana Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6a1b9a 0%, #4a148c 100%);
+            --accent-gradient:  linear-gradient(135deg, #9c27b0 0%, #6a1b9a 100%);
+            --dark-bg:   #1a1525;
+            --card-bg:   #221a30;
+            --card-bg-hover: #2a2138;
+            --input-bg:  rgba(0,0,0,0.32);
+            --glass-border: rgba(255,255,255,0.06);
+            --glass-border-hover: rgba(156,39,176,0.34);
+            --text-primary:   #EDE5F5;
+            --text-secondary: #B8AECC;
+            --text-muted:     #847995;
+            --accent: #ce93d8;
+            --gold:   #ffd54f;
+            --success:#6dbf6d;
+            --danger: #ff5e6c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(156,39,176,0.12) 0%, transparent 60%),
+                radial-gradient(circle at 88% 82%, rgba(74,20,140,0.18) 0%, transparent 60%);
+            color: var(--text-primary);
+            padding: 24px 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1280px; margin: 0 auto; }
+
+        .topbar {
+            background: linear-gradient(135deg, rgba(156,39,176,0.18) 0%, rgba(74,20,140,0.10) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex; justify-content: space-between; align-items: center; gap: 14px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.32);
+        }
+        .topbar h1 {
+            font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ce93d8 0%, #9c27b0 100%);
+            -webkit-background-clip: text; color: transparent;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .topbar h1 .ic {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: grid; place-items: center;
+            color: #fff; font-size: 1.05rem;
+            -webkit-text-fill-color: #fff;
+        }
+        .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .breadcrumb .sep { opacity: 0.5; }
+        .breadcrumb .current { color: var(--accent); font-weight: 600; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 14px; border-radius: 10px;
+            font-size: 0.92rem; font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: var(--glass-border-hover); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-primary { background: var(--accent-gradient); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(156,39,176,0.32); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(156,39,176,0.45); }
+        .btn-success { background: linear-gradient(135deg,#43a047,#1b5e20); border-color: transparent; color: #fff; }
+        .btn-danger  { color: #ffbcbc; border-color: rgba(255,82,82,0.32); }
+        .btn-danger:hover:not(:disabled)  { background: rgba(255,82,82,0.12); }
+        .btn-soft    { background: rgba(255,255,255,0.04); }
+        .btn-icon    { padding: 7px 9px; border-radius: 9px; font-size: 0.86rem; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+                linear-gradient(135deg, rgba(156,39,176,0.18) 0%, rgba(74,20,140,0.06) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 18px 18px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .hero .hero-ic {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: var(--accent-gradient);
+            display: grid; place-items: center;
+            color: #fff; font-size: 1.6rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(156,39,176,0.35);
+        }
+        .hero h2 { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .hero p  { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+        /* Stats — admin only */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .stat-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .stat-pill i  { color: var(--accent); font-size: 1.15rem; width: 32px; text-align: center; }
+        .stat-pill .val { font-size: 1.3rem; font-weight: 800; line-height: 1; }
+        .stat-pill .lbl { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 16px;
+            margin-bottom: 16px;
+        }
+        .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .section-head h3 { font-size: 1.05rem; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+        .section-head h3 i { color: var(--accent); }
+
+        /* Openings feed */
+        .openings-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+        .opening-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 16px 16px 14px;
+            display: flex; flex-direction: column;
+            transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+            content-visibility: auto;
+            contain-intrinsic-size: 280px;
+            contain: layout paint style;
+        }
+        .opening-card:hover { transform: translateY(-2px); border-color: var(--glass-border-hover); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+        .opening-card.closed { opacity: 0.6; }
+        .opening-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .opening-ic {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: grid; place-items: center;
+            color: #fff; font-size: 1.1rem;
+            background: var(--accent-gradient);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+        .opening-title { font-size: 1.02rem; font-weight: 800; color: #fff; line-height: 1.4; }
+        .opening-meta  { font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+        .badge {
+            font-size: 0.74rem; font-weight: 700;
+            padding: 3px 9px; border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .badge.open    { background: rgba(46,204,113,0.18); color: #6ddc8e; border: 1px solid rgba(46,204,113,0.32); }
+        .badge.closed  { background: rgba(255,255,255,0.06); color: var(--text-secondary); border: 1px solid var(--glass-border); }
+        .badge.count   { background: rgba(156,39,176,0.18); color: #d8a6e6; border: 1px solid rgba(156,39,176,0.32); }
+        .badge.urgent  { background: rgba(255,82,82,0.18); color: #ff8a8a; border: 1px solid rgba(255,82,82,0.32); }
+        .opening-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.65; flex: 1; margin-bottom: 10px; white-space: pre-wrap; }
+        .opening-questions {
+            margin: 0 0 10px;
+            padding: 10px 12px;
+            background: rgba(0,0,0,0.22);
+            border-radius: 10px;
+            border: 1px dashed var(--glass-border);
+            font-size: 0.86rem; color: var(--text-secondary); line-height: 1.7;
+        }
+        .opening-questions ol { padding-inline-start: 20px; }
+        .opening-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid var(--glass-border); }
+
+        /* Submissions list */
+        .subs-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .sub-card {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0));
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex; flex-direction: column; gap: 10px;
+            content-visibility: auto;
+            contain-intrinsic-size: 200px;
+        }
+        .sub-card.pending  { border-color: rgba(255,193,7,0.30); }
+        .sub-card.approved { border-color: rgba(46,204,113,0.30); }
+        .sub-card.rejected { border-color: rgba(255,82,82,0.30); }
+
+        .sub-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .sub-author { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .sub-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+        .sub-author .name { font-weight: 800; }
+        .sub-author .when { font-size: 0.78rem; color: var(--text-muted); }
+        .sub-status {
+            margin-inline-start: auto;
+            font-size: 0.78rem; font-weight: 700;
+            padding: 4px 10px; border-radius: 999px;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .sub-status.pending  { background: rgba(255,193,7,0.18);  color: #f7d870; border: 1px solid rgba(255,193,7,0.30); }
+        .sub-status.approved { background: rgba(46,204,113,0.18); color: #6ddc8e; border: 1px solid rgba(46,204,113,0.30); }
+        .sub-status.rejected { background: rgba(255,82,82,0.18);  color: #ff8a8a; border: 1px solid rgba(255,82,82,0.30); }
+
+        .sub-opening {
+            font-size: 0.78rem; color: var(--accent);
+            padding: 3px 9px; border-radius: 999px;
+            background: rgba(156,39,176,0.10);
+            border: 1px solid rgba(156,39,176,0.26);
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .sub-answers { display: flex; flex-direction: column; gap: 8px; }
+        .qa { background: rgba(0,0,0,0.22); border: 1px solid var(--glass-border); border-radius: 10px; padding: 10px 12px; }
+        .qa .q { font-size: 0.84rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+        .qa .a { font-size: 0.92rem; color: var(--text-primary); white-space: pre-wrap; line-height: 1.7; }
+        .review-note { background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.30); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
+        .review-note.rejected { background: rgba(255,82,82,0.08); border-color: rgba(255,82,82,0.30); }
+        .review-note .rev-meta { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 4px; display: flex; gap: 6px; align-items: center; }
+        .sub-actions { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 6px; border-top: 1px dashed var(--glass-border); }
+
+        /* Filters */
+        .filter-bar {
+            display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .filter-bar select, .filter-bar input {
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-family: inherit; font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+        .filter-bar select:focus, .filter-bar input:focus { outline: none; border-color: var(--accent); }
+
+        /* Empty */
+        .empty-state {
+            text-align: center; padding: 48px 18px;
+            background: rgba(0,0,0,0.18);
+            border: 1px dashed var(--glass-border);
+            border-radius: 16px;
+            color: var(--text-muted);
+        }
+        .empty-state i { font-size: 2.4rem; color: var(--accent); margin-bottom: 8px; display: block; }
+
+        /* Modal */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9000; display: flex; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+        .modal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 100%; max-width: 720px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+        .modal-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px; }
+        .modal-card h3 i { color: var(--accent); }
+        .modal-foot { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--glass-border); }
+
+        /* Form */
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 640px) { .form-grid.two-cols { grid-template-columns: 1fr 1fr; } }
+        .field label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+        .field input, .field textarea, .field select {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-family: inherit; font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+        .field textarea { min-height: 100px; resize: vertical; }
+        .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+        .field .hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* Question editor */
+        .q-editor { display: flex; flex-direction: column; gap: 8px; }
+        .q-row { display: flex; gap: 6px; align-items: stretch; }
+        .q-row input { flex: 1; }
+        .q-row .num {
+            min-width: 36px;
+            display: grid; place-items: center;
+            background: rgba(156,39,176,0.18);
+            border: 1px solid rgba(156,39,176,0.32);
+            border-radius: 10px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        /* Icon picker chips */
+        .icon-grid { display: flex; gap: 6px; flex-wrap: wrap; }
+        .icon-pick {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: grid; place-items: center;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all .18s;
+            font-family: inherit;
+        }
+        .icon-pick:hover { color: var(--text-primary); border-color: var(--glass-border-hover); }
+        .icon-pick.active { background: var(--accent-gradient); color: #fff; border-color: transparent; box-shadow: 0 4px 10px rgba(156,39,176,0.4); }
+
+        /* Notification banner — recent decisions on this page */
+        .recent-decisions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+        .recent-banner {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 12px 14px; border-radius: 12px;
+            background: rgba(156,39,176,0.10);
+            border: 1px solid rgba(156,39,176,0.30);
+            font-size: 0.9rem;
+        }
+        .recent-banner.approved { background: rgba(46,204,113,0.10); border-color: rgba(46,204,113,0.30); }
+        .recent-banner.rejected { background: rgba(255,82,82,0.10);  border-color: rgba(255,82,82,0.30); }
+        .recent-banner i { font-size: 1.2rem; padding-top: 2px; }
+
+        /* Toast */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto;
+            min-width: 240px; max-width: 360px;
+            padding: 11px 14px; border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.92rem;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .toast.success { border-color: rgba(109,191,109,0.4); color: #c0e9c1; }
+        .toast.error   { border-color: rgba(255,94,108,0.4); color: #ffc4c8; }
+        .toast.info    { border-color: rgba(156,39,176,0.4); color: #ddb5e6; }
+        .toast.warn    { border-color: rgba(232,166,74,0.4); color: #ffd9a8; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .opening-card { transition: none; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="container">
+        <header class="topbar">
+            <h1><span class="ic"><i class="fas fa-user-tie"></i></span> القيادة والتقديم</h1>
+            <div>
+                <button id="btn-new-opening" class="btn btn-primary" style="display:none">
+                    <i class="fas fa-plus"></i> فتحة تقديم جديدة
+                </button>
+                <a href="forum.html" class="btn"><i class="fas fa-arrow-right"></i> العودة للمنتدى</a>
+            </div>
+        </header>
+
+        <nav class="breadcrumb" aria-label="فتات الخبز">
+            <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+            <span class="sep">/</span>
+            <span class="current">القيادة والتقديم</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-ic"><i class="fas fa-user-tie"></i></div>
+            <div>
+                <h2>طلبات قيادة المنظمات</h2>
+                <p>هنا تجد الفتحات الرسمية للتقديم على القيادة. يقوم الإدارة بنشر الفتحة، وتختار أنت ما يناسبك للتقديم عليه. سيصلك إشعار بمجرد البت في طلبك.</p>
+            </div>
+        </section>
+
+        <!-- Recent decisions banner (shown to all who have submissions reviewed) -->
+        <div id="recent-decisions" class="recent-decisions"></div>
+
+        <!-- Stats — admin only -->
+        <section id="stats-strip" class="stats-strip" style="display:none">
+            <div class="stat-pill"><i class="fas fa-clipboard-list"></i><div><div class="val" id="stat-total">0</div><div class="lbl">إجمالي الطلبات</div></div></div>
+            <div class="stat-pill"><i class="fas fa-hourglass-half" style="color:#ffd54f"></i><div><div class="val" id="stat-pending">0</div><div class="lbl">قيد المراجعة</div></div></div>
+            <div class="stat-pill"><i class="fas fa-check-circle" style="color:#6dbf6d"></i><div><div class="val" id="stat-approved">0</div><div class="lbl">مقبول</div></div></div>
+            <div class="stat-pill"><i class="fas fa-circle-xmark" style="color:#ff8a8a"></i><div><div class="val" id="stat-rejected">0</div><div class="lbl">مرفوض</div></div></div>
+        </section>
+
+        <!-- Openings feed -->
+        <section class="section">
+            <div class="section-head">
+                <h3><i class="fas fa-bullhorn"></i> فتحات التقديم المتاحة</h3>
+                <div class="filter-bar" style="margin:0">
+                    <select id="opening-status-filter">
+                        <option value="open">المفتوحة</option>
+                        <option value="all">الكل</option>
+                        <option value="closed">المغلقة</option>
+                    </select>
+                </div>
+            </div>
+            <div id="openings-feed" class="openings-feed"></div>
+            <div id="openings-empty" class="empty-state" style="display:none">
+                <i class="fas fa-bullhorn"></i>
+                <strong>لا توجد فتحات تقديم حالياً</strong>
+                <p>سيتم نشر الفتحات هنا فور توفر شواغر قيادية.</p>
+            </div>
+        </section>
+
+        <!-- Submissions list -->
+        <section class="section" id="subs-section">
+            <div class="section-head">
+                <h3><i class="fas fa-inbox"></i> <span id="subs-section-title">طلباتي</span></h3>
+                <div class="filter-bar" style="margin:0">
+                    <select id="status-filter">
+                        <option value="all">كل الحالات</option>
+                        <option value="pending">قيد المراجعة</option>
+                        <option value="approved">مقبول</option>
+                        <option value="rejected">مرفوض</option>
+                    </select>
+                    <select id="opening-filter">
+                        <option value="all">كل الفتحات</option>
+                    </select>
+                </div>
+            </div>
+            <div id="subs-list" class="subs-list"></div>
+            <div id="subs-empty" class="empty-state" style="display:none">
+                <i class="fas fa-folder-open"></i>
+                <strong>لا توجد طلبات</strong>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal: Apply to opening -->
+    <div id="apply-modal" class="modal-backdrop" style="display:none">
+        <div class="modal-card">
+            <h3 id="apply-title"><i class="fas fa-paper-plane"></i> تقديم على فتحة</h3>
+            <form id="apply-form" autocomplete="off">
+                <input type="hidden" id="apply-opening-id">
+                <div id="apply-questions" class="form-grid"></div>
+                <div class="modal-foot">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+                    <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Create / edit opening (admin) -->
+    <div id="opening-modal" class="modal-backdrop" style="display:none">
+        <div class="modal-card">
+            <h3 id="opening-modal-title"><i class="fas fa-plus-circle"></i> فتحة تقديم جديدة</h3>
+            <form id="opening-form" autocomplete="off">
+                <input type="hidden" id="opening-id">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="op-title">عنوان الفتحة *</label>
+                        <input type="text" id="op-title" required maxlength="140" placeholder="مثال: تقديم لقائد عصابة فاجوس">
+                    </div>
+                    <div class="field">
+                        <label>الأيقونة</label>
+                        <div class="icon-grid" id="icon-grid"></div>
+                        <input type="hidden" id="op-icon" value="fa-user-tie">
+                    </div>
+                    <div class="field">
+                        <label for="op-color">اللون</label>
+                        <input type="color" id="op-color" value="#9c27b0" style="height:42px;padding:4px">
+                    </div>
+                    <div class="field">
+                        <label for="op-desc">الوصف</label>
+                        <textarea id="op-desc" maxlength="3000" placeholder="ما هي مسؤوليات هذا المنصب؟ متطلبات التقديم..."></textarea>
+                    </div>
+                    <div class="field">
+                        <label>الأسئلة *</label>
+                        <div class="q-editor" id="q-editor"></div>
+                        <div style="display:flex;gap:8px;margin-top:8px">
+                            <button type="button" id="add-question-btn" class="btn btn-soft btn-icon">
+                                <i class="fas fa-plus"></i> إضافة سؤال
+                            </button>
+                        </div>
+                        <div class="hint">يجب إضافة سؤال واحد على الأقل. الأسئلة تظهر للمتقدم وعليه الإجابة عليها كلها.</div>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ الفتحة</button>
+                    <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Review submission -->
+    <div id="review-modal" class="modal-backdrop" style="display:none">
+        <div class="modal-card">
+            <h3 id="review-title"><i class="fas fa-gavel"></i> مراجعة الطلب</h3>
+            <input type="hidden" id="review-id">
+            <input type="hidden" id="review-action">
+            <div class="field">
+                <label for="review-note" id="review-note-label">ملاحظة (تظهر للمتقدم)</label>
+                <textarea id="review-note" maxlength="1500" placeholder="اكتب رسالة موجزة (اختياري عند القبول، مهم عند الرفض)..."></textarea>
+            </div>
+            <div class="modal-foot">
+                <button type="button" id="review-submit" class="btn btn-primary"><i class="fas fa-check"></i> تأكيد</button>
+                <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Confirm -->
+    <div id="confirm-modal" class="modal-backdrop" style="display:none">
+        <div class="modal-card" style="max-width:440px">
+            <h3 id="confirm-title"><i class="fas fa-circle-question"></i> تأكيد</h3>
+            <p id="confirm-text" style="color:var(--text-secondary);line-height:1.7"></p>
+            <div class="modal-foot">
+                <button type="button" id="confirm-ok" class="btn btn-danger"><i class="fas fa-check"></i> تأكيد</button>
+                <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="rank_glow_system.js"></script>
+    <script>
+    (() => {
+        'use strict';
+        const $  = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const escapeHTML = (s) => String(s ?? '')
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+        const ICONS = [
+            'fa-user-tie','fa-shield-halved','fa-user-secret','fa-skull-crossbones','fa-building-shield',
+            'fa-headset','fa-gavel','fa-bullhorn','fa-crown','fa-star','fa-fire','fa-handshake',
+            'fa-flag','fa-key','fa-id-badge','fa-briefcase'
+        ];
+
+        const STATE = {
+            isAdmin: false,
+            currentUser: null,
+            openings: [],
+            submissions: [],
+            totals: { total:0, pending:0, approved:0, rejected:0 },
+            filterStatus: 'all',
+            filterOpening: 'all',
+            openingStatusFilter: 'open',
+            seenDecisions: new Set(),
+        };
+
+        const toast = (msg, type='info') => {
+            const c = $('#toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', info:'circle-info', warn:'triangle-exclamation', error:'circle-xmark' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 3200);
+            setTimeout(() => el.remove(), 3600);
+        };
+
+        const api = async (action, params = {}) => {
+            const fd = new FormData();
+            fd.append('action', action);
+            Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+            const isList = action === 'list';
+            try {
+                const r = await fetch('applications_api.php' + (isList ? `?action=list` : ''), {
+                    method: isList ? 'GET' : 'POST',
+                    body:   isList ? null : fd,
+                    credentials: 'same-origin',
+                });
+                if (!r.ok) return { success:false, message:'خطأ في الخادم' };
+                return await r.json();
+            } catch (e) {
+                return { success:false, message:'خطأ في الاتصال' };
+            }
+        };
+
+        const fmtTime = (ts) => {
+            if (!ts) return '';
+            const d = Date.now() - ts*1000;
+            if (d < 60_000) return 'الآن';
+            if (d < 3600_000) return `منذ ${Math.floor(d/60_000)}د`;
+            if (d < 86400_000) return `منذ ${Math.floor(d/3600_000)}س`;
+            if (d < 7*86400_000) return `منذ ${Math.floor(d/86400_000)} يوم`;
+            try { return new Date(ts*1000).toLocaleDateString('ar-EG'); } catch (_) { return ''; }
+        };
+
+        const rankBadge = (rank) => {
+            if (!rank || typeof getRankGlowInfo !== 'function') return '';
+            try {
+                const info = getRankGlowInfo(rank);
+                if (!info || !info.name) return '';
+                return `<span class="rank-glow rank-${rank}" style="${info.badgeStyle || ''};font-size:0.72rem;padding:2px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;font-weight:700">
+                    <i class="fas ${info.icon || 'fa-shield'}"></i> ${escapeHTML(info.name)}</span>`;
+            } catch (e) { return ''; }
+        };
+
+        const openModal = (id) => { $('#'+id).style.display = 'flex'; document.body.style.overflow = 'hidden'; };
+        const closeModal = (id) => { $('#'+id).style.display = 'none'; document.body.style.overflow = ''; };
+
+        // ==================== Render ====================
+        const renderStats = () => {
+            $('#stats-strip').style.display = STATE.isAdmin ? 'grid' : 'none';
+            $('#stat-total').textContent    = STATE.totals.total    || 0;
+            $('#stat-pending').textContent  = STATE.totals.pending  || 0;
+            $('#stat-approved').textContent = STATE.totals.approved || 0;
+            $('#stat-rejected').textContent = STATE.totals.rejected || 0;
+        };
+
+        const renderOpeningsFilterOptions = () => {
+            const sel = $('#opening-filter');
+            const cur = sel.value;
+            sel.innerHTML = '<option value="all">كل الفتحات</option>' + STATE.openings.map(o =>
+                `<option value="${escapeHTML(o.id)}">${escapeHTML(stripTags(o.title))}</option>`
+            ).join('');
+            sel.value = cur || 'all';
+        };
+
+        const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
+
+        const renderOpenings = () => {
+            const sf = STATE.openingStatusFilter;
+            const list = STATE.openings.filter(o => {
+                if (sf === 'open' || sf === 'closed') return (o.status || 'open') === sf;
+                return true;
+            });
+            const wrap = $('#openings-feed');
+            $('#openings-empty').style.display = list.length === 0 ? 'block' : 'none';
+            if (list.length === 0) { wrap.innerHTML = ''; return; }
+
+            wrap.innerHTML = list.map(o => {
+                const isOpen = (o.status || 'open') === 'open';
+                const color = o.color || '#9c27b0';
+                const adminBtns = STATE.isAdmin ? `
+                    <button class="btn btn-icon" data-edit-opening="${escapeHTML(o.id)}" title="تعديل"><i class="fas fa-pen"></i></button>
+                    <button class="btn btn-icon ${isOpen ? '' : 'btn-success'}" data-toggle-opening="${escapeHTML(o.id)}" title="${isOpen ? 'إغلاق الفتحة' : 'إعادة الفتح'}"><i class="fas ${isOpen ? 'fa-lock' : 'fa-lock-open'}"></i></button>
+                    <button class="btn btn-icon btn-danger" data-delete-opening="${escapeHTML(o.id)}" title="حذف"><i class="fas fa-trash"></i></button>
+                ` : '';
+                const applyBtn = isOpen ? `
+                    <button class="btn btn-primary" data-apply-to="${escapeHTML(o.id)}">
+                        <i class="fas fa-paper-plane"></i> قدّم الآن
+                    </button>` : `<span class="btn btn-soft" style="opacity:.7;cursor:default"><i class="fas fa-lock"></i> مغلقة</span>`;
+
+                const questionsList = (o.questions || []).slice(0, 4).map((q, i) =>
+                    `<li>${escapeHTML(q)}</li>`).join('');
+                const moreQ = (o.questions || []).length > 4 ? `<div style="font-size:0.78rem;color:var(--text-muted)">+ ${o.questions.length - 4} أسئلة أخرى</div>` : '';
+
+                const adminCounter = STATE.isAdmin && (o.pending_count > 0)
+                    ? `<span class="badge urgent"><i class="fas fa-hourglass-half"></i> ${o.pending_count} قيد المراجعة</span>`
+                    : '';
+
+                return `
+                    <article class="opening-card ${isOpen ? '' : 'closed'}">
+                        <div class="opening-head">
+                            <div class="opening-ic" style="background: linear-gradient(135deg, ${color}, ${color}aa)"><i class="fas ${escapeHTML(o.icon || 'fa-user-tie')}"></i></div>
+                            <div style="flex:1;min-width:0">
+                                <div class="opening-title">${escapeHTML(stripTags(o.title))}</div>
+                                <div class="opening-meta">
+                                    <span class="badge ${isOpen ? 'open' : 'closed'}"><i class="fas ${isOpen ? 'fa-circle-check' : 'fa-lock'}"></i> ${isOpen ? 'مفتوحة' : 'مغلقة'}</span>
+                                    <span class="badge count"><i class="fas fa-users"></i> ${Number(o.submission_count || 0)} متقدم</span>
+                                    ${adminCounter}
+                                    <span style="color:var(--text-muted)">${escapeHTML(fmtTime(o.created_at))}</span>
+                                </div>
+                            </div>
+                        </div>
+                        ${o.description ? `<div class="opening-desc">${escapeHTML(o.description)}</div>` : ''}
+                        ${questionsList ? `<div class="opening-questions"><div style="font-weight:700;color:var(--accent);margin-bottom:6px"><i class="fas fa-clipboard-question"></i> الأسئلة</div><ol>${questionsList}</ol>${moreQ}</div>` : ''}
+                        <div class="opening-actions">
+                            ${applyBtn}
+                            ${adminBtns}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        const renderSubmissions = () => {
+            const list = STATE.submissions.filter(s => {
+                if (STATE.filterStatus  !== 'all' && s.status      !== STATE.filterStatus)  return false;
+                if (STATE.filterOpening !== 'all' && s.opening_id  !== STATE.filterOpening) return false;
+                return true;
+            });
+            const wrap = $('#subs-list');
+            $('#subs-empty').style.display = list.length === 0 ? 'block' : 'none';
+            $('#subs-section-title').textContent = STATE.isAdmin ? 'كل الطلبات' : 'طلباتي';
+            if (list.length === 0) { wrap.innerHTML = ''; return; }
+
+            wrap.innerHTML = list.map(s => {
+                const status = s.status || 'pending';
+                const openTitle = s.opening_title || '—';
+                const opening = STATE.openings.find(o => o.id === s.opening_id);
+                const questions = opening ? (opening.questions || []) : [];
+                const answers = s.answers || [];
+                const qaHTML = answers.map((a, i) => {
+                    const q = questions[i] || `سؤال #${i+1}`;
+                    return `<div class="qa"><div class="q"><i class="fas fa-circle-question"></i> ${escapeHTML(q)}</div><div class="a">${escapeHTML(a)}</div></div>`;
+                }).join('');
+
+                const reviewHTML = (status !== 'pending') ? `
+                    <div class="review-note ${status === 'rejected' ? 'rejected' : ''}">
+                        <div class="rev-meta">
+                            <i class="fas ${status === 'approved' ? 'fa-check' : 'fa-xmark'}"></i>
+                            ${status === 'approved' ? 'تم القبول' : 'تم الرفض'}
+                            ${s.reviewer ? `بواسطة ${escapeHTML(s.reviewer)}` : ''}
+                            ${s.reviewed_at ? `· ${escapeHTML(fmtTime(s.reviewed_at))}` : ''}
+                        </div>
+                        <div>${escapeHTML(s.review_note || (status === 'approved' ? 'تم قبول طلبك. سيتم التواصل معك قريباً.' : 'تم رفض طلبك.'))}</div>
+                    </div>` : '';
+
+                const isOwner = STATE.currentUser && (s.author || '').toLowerCase() === (STATE.currentUser.username || '').toLowerCase();
+                const adminActions = STATE.isAdmin && status === 'pending' ? `
+                    <button class="btn btn-success" data-review="${escapeHTML(s.id)}" data-action="approve"><i class="fas fa-check"></i> قبول</button>
+                    <button class="btn btn-danger" data-review="${escapeHTML(s.id)}" data-action="reject"><i class="fas fa-xmark"></i> رفض</button>` : '';
+                const deleteBtn = (STATE.isAdmin || (isOwner && status === 'pending')) ? `
+                    <button class="btn btn-icon" data-delete-sub="${escapeHTML(s.id)}" title="حذف"><i class="fas fa-trash"></i></button>` : '';
+
+                return `
+                    <article class="sub-card ${status}">
+                        <div class="sub-head">
+                            <div class="sub-author">
+                                <img src="${escapeHTML(s.author_avatar || 'uploads/avatars/default_new.jpeg')}" onerror="this.src='uploads/avatars/default_new.jpeg'" alt="">
+                                <div>
+                                    <div class="name">${escapeHTML(s.author || '')} ${rankBadge(s.author_rank)}</div>
+                                    <div class="when">${escapeHTML(fmtTime(s.created_at))}</div>
+                                </div>
+                            </div>
+                            <span class="sub-opening"><i class="fas fa-bullhorn"></i> ${escapeHTML(stripTags(openTitle))}</span>
+                            <span class="sub-status ${status}"><i class="fas ${status==='approved'?'fa-check':status==='rejected'?'fa-xmark':'fa-hourglass-half'}"></i>
+                                ${status === 'pending' ? 'قيد المراجعة' : status === 'approved' ? 'مقبول' : 'مرفوض'}
+                            </span>
+                        </div>
+                        <div class="sub-answers">${qaHTML}</div>
+                        ${reviewHTML}
+                        ${(adminActions || deleteBtn) ? `<div class="sub-actions">${adminActions}${deleteBtn}</div>` : ''}
+                    </article>
+                `;
+            }).join('');
+        };
+
+        const renderRecentDecisions = () => {
+            const wrap = $('#recent-decisions');
+            if (!STATE.currentUser) { wrap.innerHTML = ''; return; }
+            const cu = (STATE.currentUser.username || '').toLowerCase();
+            const seenKey = `havana_apps_seen_${cu}`;
+            let seen = [];
+            try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch(_){}
+            const seenSet = new Set(seen);
+
+            const mine = STATE.submissions.filter(s =>
+                (s.author || '').toLowerCase() === cu &&
+                (s.status === 'approved' || s.status === 'rejected') &&
+                !seenSet.has(s.id)
+            );
+
+            if (mine.length === 0) { wrap.innerHTML = ''; return; }
+            wrap.innerHTML = mine.slice(0, 4).map(s => `
+                <div class="recent-banner ${s.status}">
+                    <i class="fas ${s.status === 'approved' ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                    <div style="flex:1">
+                        <strong>${s.status === 'approved' ? 'تم قبول طلبك' : 'تم رفض طلبك'}</strong>
+                        — ${escapeHTML(stripTags(s.opening_title || ''))}
+                        ${s.review_note ? `<div style="margin-top:4px;color:var(--text-secondary)">${escapeHTML(s.review_note)}</div>` : ''}
+                    </div>
+                    <button class="btn btn-icon" data-dismiss-decision="${escapeHTML(s.id)}" title="إخفاء"><i class="fas fa-xmark"></i></button>
+                </div>
+            `).join('');
+        };
+
+        // ==================== Data load ====================
+        const loadAll = async () => {
+            const r = await api('list');
+            if (!r.success) { toast(r.message || 'فشل في الجلب', 'error'); return; }
+            STATE.isAdmin     = !!r.data.is_admin;
+            STATE.currentUser = r.data.current_user;
+            STATE.openings    = r.data.openings    || [];
+            STATE.submissions = r.data.submissions || [];
+            STATE.totals      = r.data.totals      || STATE.totals;
+
+            $('#btn-new-opening').style.display = STATE.isAdmin ? 'inline-flex' : 'none';
+            renderStats();
+            renderOpenings();
+            renderOpeningsFilterOptions();
+            renderSubmissions();
+            renderRecentDecisions();
+        };
+
+        // ==================== Apply (user) ====================
+        const openApplyModal = (opening) => {
+            if (!STATE.currentUser) { toast('سجّل الدخول أولاً للتقديم', 'warn'); setTimeout(() => location.href = 'login.html', 500); return; }
+            $('#apply-opening-id').value = opening.id;
+            $('#apply-title').innerHTML = `<i class="fas fa-paper-plane"></i> تقديم على: ${escapeHTML(stripTags(opening.title))}`;
+            const qWrap = $('#apply-questions');
+            qWrap.innerHTML = (opening.questions || []).map((q, i) => `
+                <div class="field">
+                    <label for="apply-q-${i}">${i+1}. ${escapeHTML(q)} *</label>
+                    <textarea id="apply-q-${i}" data-q-idx="${i}" required minlength="5" maxlength="4000" placeholder="اكتب إجابتك هنا..."></textarea>
+                </div>
+            `).join('');
+            openModal('apply-modal');
+        };
+
+        $('#apply-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = $('#apply-opening-id').value;
+            const fields = $$('#apply-questions textarea');
+            const answers = {};
+            for (const f of fields) {
+                const val = f.value.trim();
+                if (val.length < 5) { toast('كل سؤال يحتاج إجابة لا تقل عن 5 أحرف', 'warn'); f.focus(); return; }
+                answers[f.dataset.qIdx] = val;
+            }
+            const r = await api('submit', { opening_id: id, answers: JSON.stringify(answers) });
+            if (r.success) {
+                toast(r.message || 'تم الإرسال', 'success');
+                closeModal('apply-modal');
+                await loadAll();
+            } else {
+                toast(r.message || 'فشل في الإرسال', 'error');
+            }
+        });
+
+        // ==================== Opening editor (admin) ====================
+        const renderQuestionEditor = (questions) => {
+            const wrap = $('#q-editor');
+            wrap.innerHTML = (questions.length ? questions : ['']).map((q, i) => `
+                <div class="q-row">
+                    <div class="num">${i+1}</div>
+                    <input type="text" data-q-idx="${i}" value="${escapeHTML(q)}" placeholder="مثال: لماذا تعتقد أنك مناسب لهذا المنصب؟" maxlength="300">
+                    <button type="button" class="btn btn-icon btn-danger" data-remove-q="${i}" title="حذف السؤال"><i class="fas fa-xmark"></i></button>
+                </div>
+            `).join('');
+        };
+
+        const collectQuestions = () => $$('#q-editor input').map(i => i.value.trim()).filter(v => v.length > 0);
+
+        const renderIconGrid = (current) => {
+            $('#icon-grid').innerHTML = ICONS.map(ic => `
+                <button type="button" class="icon-pick ${ic === current ? 'active' : ''}" data-icon="${ic}"><i class="fas ${ic}"></i></button>
+            `).join('');
+        };
+
+        const openOpeningModal = (opening = null) => {
+            if (opening) {
+                $('#opening-modal-title').innerHTML = `<i class="fas fa-pen"></i> تعديل فتحة التقديم`;
+                $('#opening-id').value = opening.id;
+                $('#op-title').value   = stripTags(opening.title || '');
+                $('#op-desc').value    = opening.description || '';
+                $('#op-color').value   = opening.color || '#9c27b0';
+                $('#op-icon').value    = opening.icon || 'fa-user-tie';
+                renderIconGrid(opening.icon || 'fa-user-tie');
+                renderQuestionEditor(opening.questions || []);
+            } else {
+                $('#opening-modal-title').innerHTML = `<i class="fas fa-plus-circle"></i> فتحة تقديم جديدة`;
+                $('#opening-id').value = '';
+                $('#op-title').value   = '';
+                $('#op-desc').value    = '';
+                $('#op-color').value   = '#9c27b0';
+                $('#op-icon').value    = 'fa-user-tie';
+                renderIconGrid('fa-user-tie');
+                renderQuestionEditor(['']);
+            }
+            openModal('opening-modal');
+        };
+
+        $('#opening-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id    = $('#opening-id').value;
+            const title = $('#op-title').value.trim();
+            const desc  = $('#op-desc').value.trim();
+            const icon  = $('#op-icon').value || 'fa-user-tie';
+            const color = $('#op-color').value || '#9c27b0';
+            const qs    = collectQuestions();
+            if (title.length < 3) { toast('العنوان قصير جداً', 'warn'); return; }
+            if (qs.length === 0)  { toast('أضف سؤالاً واحداً على الأقل', 'warn'); return; }
+            const params = {
+                title, description: desc, icon, color,
+                questions: JSON.stringify(qs),
+            };
+            const action = id ? 'update_opening' : 'create_opening';
+            if (id) params.id = id;
+            const r = await api(action, params);
+            if (r.success) {
+                toast(r.message || 'تم الحفظ', 'success');
+                closeModal('opening-modal');
+                await loadAll();
+            } else {
+                toast(r.message || 'فشل', 'error');
+            }
+        });
+
+        $('#add-question-btn').addEventListener('click', () => {
+            const cur = collectQuestions();
+            cur.push('');
+            renderQuestionEditor(cur);
+        });
+        $('#q-editor').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-remove-q]');
+            if (!btn) return;
+            const idx = Number(btn.getAttribute('data-remove-q'));
+            const cur = collectQuestions();
+            cur.splice(idx, 1);
+            if (cur.length === 0) cur.push('');
+            renderQuestionEditor(cur);
+        });
+        $('#icon-grid').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-icon]');
+            if (!btn) return;
+            const ic = btn.getAttribute('data-icon');
+            $('#op-icon').value = ic;
+            renderIconGrid(ic);
+        });
+
+        // ==================== Review ====================
+        const openReviewModal = (id, action) => {
+            $('#review-id').value = id;
+            $('#review-action').value = action;
+            $('#review-title').innerHTML = action === 'approve'
+                ? `<i class="fas fa-check"></i> الموافقة على الطلب`
+                : `<i class="fas fa-xmark"></i> رفض الطلب`;
+            $('#review-note-label').textContent = action === 'approve'
+                ? 'ملاحظة (تظهر للمتقدم) — اختياري'
+                : 'سبب الرفض (يظهر للمتقدم) *';
+            $('#review-note').value = '';
+            $('#review-submit').className = action === 'approve' ? 'btn btn-success' : 'btn btn-danger';
+            openModal('review-modal');
+        };
+        $('#review-submit').addEventListener('click', async () => {
+            const id     = $('#review-id').value;
+            const action = $('#review-action').value;
+            const note   = $('#review-note').value.trim();
+            if (action === 'reject' && note.length < 5) {
+                toast('يرجى ذكر سبب الرفض (5 أحرف على الأقل)', 'warn');
+                return;
+            }
+            const r = await api(action, { id, note });
+            if (r.success) {
+                toast(r.message || 'تم', 'success');
+                closeModal('review-modal');
+                await loadAll();
+            } else {
+                toast(r.message || 'فشل', 'error');
+            }
+        });
+
+        // ==================== Confirm helper ====================
+        const confirmAsync = (text, okText='تأكيد') => new Promise((resolve) => {
+            $('#confirm-text').textContent = text;
+            $('#confirm-ok').innerHTML = `<i class="fas fa-check"></i> ${escapeHTML(okText)}`;
+            const onOk = () => { cleanup(); resolve(true); };
+            const onCancel = () => { cleanup(); resolve(false); };
+            const cleanup = () => {
+                $('#confirm-ok').removeEventListener('click', onOk);
+                $$('#confirm-modal [data-close-modal]').forEach(b => b.removeEventListener('click', onCancel));
+                closeModal('confirm-modal');
+            };
+            $('#confirm-ok').addEventListener('click', onOk, { once: true });
+            $$('#confirm-modal [data-close-modal]').forEach(b => b.addEventListener('click', onCancel, { once: true }));
+            openModal('confirm-modal');
+        });
+
+        // ==================== Event delegation ====================
+        document.body.addEventListener('click', async (e) => {
+            const closeBtn = e.target.closest('[data-close-modal]');
+            if (closeBtn) {
+                const card = closeBtn.closest('.modal-backdrop');
+                if (card) card.style.display = 'none';
+                document.body.style.overflow = '';
+                return;
+            }
+
+            // Apply
+            const applyBtn = e.target.closest('[data-apply-to]');
+            if (applyBtn) {
+                const id = applyBtn.getAttribute('data-apply-to');
+                const op = STATE.openings.find(o => o.id === id);
+                if (op) openApplyModal(op);
+                return;
+            }
+
+            // Edit opening
+            const editBtn = e.target.closest('[data-edit-opening]');
+            if (editBtn) {
+                const id = editBtn.getAttribute('data-edit-opening');
+                const op = STATE.openings.find(o => o.id === id);
+                if (op) openOpeningModal(op);
+                return;
+            }
+            // Toggle opening
+            const togBtn = e.target.closest('[data-toggle-opening]');
+            if (togBtn) {
+                const id = togBtn.getAttribute('data-toggle-opening');
+                const r  = await api('toggle_opening', { id });
+                toast(r.message || (r.success ? 'تم' : 'فشل'), r.success ? 'success' : 'error');
+                await loadAll();
+                return;
+            }
+            // Delete opening
+            const delBtn = e.target.closest('[data-delete-opening]');
+            if (delBtn) {
+                const id = delBtn.getAttribute('data-delete-opening');
+                const ok = await confirmAsync('هل تريد حذف هذه الفتحة وكل الطلبات المرتبطة بها؟', 'حذف نهائي');
+                if (!ok) return;
+                const r = await api('delete_opening', { id });
+                toast(r.message || (r.success ? 'تم' : 'فشل'), r.success ? 'success' : 'error');
+                await loadAll();
+                return;
+            }
+            // Review
+            const revBtn = e.target.closest('[data-review]');
+            if (revBtn) {
+                openReviewModal(revBtn.getAttribute('data-review'), revBtn.getAttribute('data-action'));
+                return;
+            }
+            // Delete submission
+            const delSub = e.target.closest('[data-delete-sub]');
+            if (delSub) {
+                const id = delSub.getAttribute('data-delete-sub');
+                const ok = await confirmAsync('هل تريد حذف هذا الطلب نهائياً؟', 'حذف');
+                if (!ok) return;
+                const r = await api('delete_submission', { id });
+                toast(r.message || (r.success ? 'تم' : 'فشل'), r.success ? 'success' : 'error');
+                await loadAll();
+                return;
+            }
+            // Dismiss decision banner
+            const dis = e.target.closest('[data-dismiss-decision]');
+            if (dis && STATE.currentUser) {
+                const id = dis.getAttribute('data-dismiss-decision');
+                const cu = (STATE.currentUser.username || '').toLowerCase();
+                const seenKey = `havana_apps_seen_${cu}`;
+                let seen = [];
+                try { seen = JSON.parse(localStorage.getItem(seenKey) || '[]'); } catch(_){}
+                if (!seen.includes(id)) seen.push(id);
+                localStorage.setItem(seenKey, JSON.stringify(seen));
+                renderRecentDecisions();
+                return;
+            }
+        });
+
+        $('#btn-new-opening').addEventListener('click', () => openOpeningModal(null));
+        $('#status-filter').addEventListener('change', (e) => { STATE.filterStatus = e.target.value; renderSubmissions(); });
+        $('#opening-filter').addEventListener('change', (e) => { STATE.filterOpening = e.target.value; renderSubmissions(); });
+        $('#opening-status-filter').addEventListener('change', (e) => { STATE.openingStatusFilter = e.target.value; renderOpenings(); });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', loadAll);
+        // If DOMContentLoaded already fired (script at end), trigger immediately
+        if (document.readyState !== 'loading') loadAll();
+    })();
+    </script>
+</body>
+</html>

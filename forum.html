@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منتدى Havana Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #272B36;
+            --darker-bg: #1e2129;
+            --card-bg: #2A2E39;
+            --card-bg-hover: #303540;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF;
+            --text-muted: #8A919F;
+            --error-color: #ff5252;
+            --success-color: #04d182;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 86, 116, 0.12) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(64, 128, 255, 0.08) 0%, transparent 50%);
+            color: var(--text-primary);
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* Header */
+        .forum-header { text-align: center; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 20px; flex-wrap: wrap; gap: 15px; }
+        .forum-header h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; background: var(--primary-gradient); -webkit-background-clip: text; color: transparent; }
+        .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .search-container {
+            display: flex; align-items: center; gap: 10px; width: 350px; max-width: 100%;
+            background: var(--card-bg); border-radius: 12px; border: 1px solid var(--glass-border);
+            padding: 8px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .search-container input { flex-grow: 1; border: none; background: transparent; color: var(--text-primary); font-size: 1rem; padding: 5px 0; outline: none; font-family: inherit; }
+        .search-container input::placeholder { color: var(--text-secondary); }
+        .search-container button { background: transparent; border: none; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; transition: color 0.2s; }
+        .search-container button:hover { color: var(--text-primary); }
+        .back-to-chat { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); color: var(--text-primary); text-decoration: none; font-size: 1rem; font-weight: 500; transition: all 0.3s ease; border: 1px solid var(--glass-border); }
+        .back-to-chat:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        /* Admin Management Button */
+        .admin-manage-btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
+            border-radius: 12px; background: var(--primary-gradient); color: white;
+            text-decoration: none; font-size: 0.95rem; font-weight: 600;
+            transition: all 0.3s ease; border: none; cursor: pointer; font-family: inherit;
+        }
+        .admin-manage-btn:hover { filter: brightness(1.2); transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0, 86, 116, 0.4); }
+
+        /* Forum Sections */
+        .forum-section { margin-bottom: 30px; }
+        .section-header {
+            display: flex; align-items: center; gap: 12px; padding: 16px 20px;
+            background: var(--card-bg); border-radius: 14px 14px 0 0;
+            border: 1px solid var(--glass-border); border-bottom: 2px solid;
+            margin-bottom: 0;
+        }
+        .section-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: white; flex-shrink: 0;
+        }
+        .section-title-text { font-size: 1.2rem; font-weight: 700; flex: 1; }
+        .section-desc { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+        .forum-rooms {
+            display: flex; flex-direction: column;
+            border: 1px solid var(--glass-border); border-top: none;
+            border-radius: 0 0 14px 14px; overflow: hidden;
+        }
+        .room-item {
+            display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+            text-decoration: none; color: var(--text-primary);
+            transition: all 0.2s ease; border-bottom: 1px solid rgba(255,255,255,0.03);
+            background: rgba(42, 46, 57, 0.6);
+        }
+        .room-item:last-child { border-bottom: none; }
+        .room-item:hover { background: var(--card-bg-hover); padding-right: 24px; }
+        .room-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: white; flex-shrink: 0;
+        }
+        .room-info { flex: 1; min-width: 0; }
+        .room-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 3px; }
+        .room-desc { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .room-arrow { color: var(--text-muted); font-size: 0.9rem; flex-shrink: 0; transition: transform 0.2s; }
+        .room-item:hover .room-arrow { transform: translateX(-4px); color: var(--text-primary); }
+
+        .new-post-indicator {
+            background-color: var(--error-color); color: white;
+            padding: 2px 8px; border-radius: 20px; font-size: 0.72rem; font-weight: bold;
+            box-shadow: 0 0 10px var(--error-color); animation: pulse-indicator 1.5s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulse-indicator { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
+
+        /* Loading */
+        .loading-container { text-align: center; padding: 60px 20px; }
+        .loading-spinner { width: 40px; height: 40px; border: 3px solid var(--glass-border); border-top: 3px solid #005674; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Admin Panel Modal ===== */
+        .admin-modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .admin-modal-overlay.active { display: flex; }
+        .admin-modal {
+            background: var(--darker-bg); border-radius: 16px; width: 95%; max-width: 900px;
+            max-height: 90vh; overflow: hidden; border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); display: flex; flex-direction: column;
+        }
+        .admin-modal-header {
+            padding: 20px 24px; background: var(--primary-gradient); color: white;
+            display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+        }
+        .admin-modal-header h2 { font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+        .admin-modal-close {
+            width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.15);
+            border: none; color: white; font-size: 1.2rem; cursor: pointer; display: flex;
+            align-items: center; justify-content: center; transition: background 0.2s;
+        }
+        .admin-modal-close:hover { background: rgba(255,255,255,0.3); }
+        .admin-modal-body { flex: 1; overflow-y: auto; padding: 24px; }
+
+        /* Admin Tabs */
+        .admin-tabs {
+            display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 12px; flex-wrap: wrap;
+        }
+        .admin-tab {
+            padding: 10px 20px; border-radius: 10px 10px 0 0; background: transparent;
+            border: 1px solid transparent; color: var(--text-muted); cursor: pointer;
+            font-family: inherit; font-size: 0.92rem; font-weight: 500; transition: all 0.2s;
+        }
+        .admin-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+        .admin-tab.active { color: white; background: rgba(0, 86, 116, 0.3); border-color: var(--glass-border); border-bottom-color: transparent; }
+        .admin-tab-content { display: none; }
+        .admin-tab-content.active { display: block; }
+
+        /* Admin Category/Room List */
+        .admin-item {
+            display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+            background: var(--card-bg); border-radius: 10px; margin-bottom: 8px;
+            border: 1px solid var(--glass-border); transition: all 0.2s;
+        }
+        .admin-item:hover { border-color: rgba(0, 86, 116, 0.3); }
+        .admin-item-icon {
+            width: 36px; height: 36px; border-radius: 8px; display: flex;
+            align-items: center; justify-content: center; color: white; font-size: 0.95rem; flex-shrink: 0;
+        }
+        .admin-item-info { flex: 1; min-width: 0; }
+        .admin-item-title { font-weight: 600; font-size: 0.95rem; }
+        .admin-item-desc { font-size: 0.78rem; color: var(--text-muted); }
+        .admin-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .admin-action-btn {
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--glass-border);
+            background: transparent; color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 0.82rem;
+            transition: all 0.2s;
+        }
+        .admin-action-btn:hover { color: white; background: rgba(255,255,255,0.1); }
+        .admin-action-btn.move-up:hover { color: var(--success-color); border-color: var(--success-color); }
+        .admin-action-btn.move-down:hover { color: #4080FF; border-color: #4080FF; }
+        .admin-action-btn.edit-btn:hover { color: #ffc107; border-color: #ffc107; }
+        .admin-action-btn.delete-btn:hover { color: var(--error-color); border-color: var(--error-color); }
+
+        .admin-rooms-container {
+            margin-right: 20px; padding-right: 16px;
+            border-right: 2px solid var(--glass-border); margin-top: 4px;
+        }
+
+        /* Admin Forms */
+        .admin-form { margin-top: 20px; }
+        .admin-form-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+        .form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 200px; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 14px; background: rgba(0,0,0,0.3);
+            border: 1px solid var(--glass-border); border-radius: 10px;
+            color: var(--text-primary); font-size: 0.92rem; outline: none;
+            font-family: inherit; transition: border-color 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(0, 86, 116, 0.5); }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        .form-group select { cursor: pointer; }
+        .form-group select option { background: var(--card-bg); color: var(--text-primary); }
+
+        .form-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .btn-primary {
+            padding: 10px 24px; border-radius: 10px; background: var(--primary-gradient);
+            color: white; border: none; cursor: pointer; font-family: inherit;
+            font-size: 0.92rem; font-weight: 600; transition: all 0.2s;
+        }
+        .btn-primary:hover { filter: brightness(1.2); }
+        .btn-secondary {
+            padding: 10px 24px; border-radius: 10px; background: rgba(255,255,255,0.08);
+            color: var(--text-primary); border: 1px solid var(--glass-border); cursor: pointer;
+            font-family: inherit; font-size: 0.92rem; transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+        .btn-danger {
+            padding: 10px 24px; border-radius: 10px; background: rgba(255, 82, 82, 0.15);
+            color: var(--error-color); border: 1px solid rgba(255, 82, 82, 0.3); cursor: pointer;
+            font-family: inherit; font-size: 0.92rem; transition: all 0.2s;
+        }
+        .btn-danger:hover { background: rgba(255, 82, 82, 0.25); }
+
+        /* Color Preview */
+        .color-preview-row { display: flex; align-items: center; gap: 8px; }
+        .color-preview-row input[type="color"] {
+            width: 40px; height: 36px; padding: 2px; border-radius: 8px;
+            cursor: pointer; border: 1px solid var(--glass-border); background: transparent;
+        }
+        .color-preview-row input[type="text"] { flex: 1; }
+
+        /* Icon Selector */
+        .icon-selector { display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto; padding: 8px; background: rgba(0,0,0,0.2); border-radius: 8px; margin-top: 4px; }
+        .icon-option {
+            width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--glass-border);
+            background: transparent; color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .icon-option:hover, .icon-option.selected { color: white; background: rgba(0, 86, 116, 0.4); border-color: rgba(0, 86, 116, 0.6); }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+            padding: 12px 24px; border-radius: 12px; color: white; font-weight: 500;
+            z-index: 2000; font-size: 0.9rem; transition: transform 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: var(--success-color); }
+        .toast.error { background: var(--error-color); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 15px 10px; }
+            .forum-header { flex-direction: column; gap: 12px; }
+            .forum-header h1 { font-size: 1.8rem; }
+            .search-container { width: 100%; }
+            .header-actions { width: 100%; justify-content: center; }
+            .back-to-chat, .admin-manage-btn { width: 100%; justify-content: center; padding: 10px 20px; }
+            .section-header { padding: 12px 14px; }
+            .room-item { padding: 12px 14px; gap: 10px; }
+            .room-icon { width: 38px; height: 38px; }
+            .admin-modal { width: 100%; max-width: 100%; max-height: 100vh; border-radius: 0; }
+            .admin-modal-body { padding: 16px; }
+            .form-row { flex-direction: column; }
+            .form-group { min-width: 100%; }
+            .admin-rooms-container { margin-right: 10px; padding-right: 10px; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+    <link href="guest_auth_styles.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="forum-header">
+            <h1>منتدى Havana Roleplay</h1>
+            <div class="search-container">
+                <input type="text" id="global-search-input" placeholder="البحث في المنتدى..." autocomplete="off">
+                <button id="global-search-button"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <button class="admin-manage-btn" id="adminManageBtn" style="display:none;">
+                    <i class="fas fa-cogs"></i> إدارة المنتدى
+                </button>
+                <a href="index.html" class="back-to-chat"><i class="fas fa-arrow-left"></i><span> العودة للشات</span></a>
+            </div>
+        </header>
+
+        <main id="forumContent">
+            <div class="loading-container">
+                <div class="loading-spinner"></div>
+                <p style="color: var(--text-muted);">جاري تحميل المنتدى...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Management Modal -->
+    <div class="admin-modal-overlay" id="adminModalOverlay">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h2><i class="fas fa-cogs"></i> إدارة المنتدى</h2>
+                <button class="admin-modal-close" id="adminModalClose">&times;</button>
+            </div>
+            <div class="admin-modal-body" id="adminModalBody">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="structure"><i class="fas fa-sitemap"></i> هيكل المنتدى</button>
+                    <button class="admin-tab" data-tab="add-category"><i class="fas fa-plus-circle"></i> إضافة فئة</button>
+                    <button class="admin-tab" data-tab="add-room"><i class="fas fa-plus-square"></i> إضافة غرفة</button>
+                </div>
+
+                <!-- Tab: Structure -->
+                <div class="admin-tab-content active" id="tab-structure">
+                    <div id="adminStructureList">
+                        <div class="loading-container"><div class="loading-spinner"></div></div>
+                    </div>
+                </div>
+
+                <!-- Tab: Add Category -->
+                <div class="admin-tab-content" id="tab-add-category">
+                    <div class="admin-form">
+                        <div class="admin-form-title"><i class="fas fa-folder-plus"></i> إنشاء فئة جديدة</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>عنوان الفئة *</label>
+                                <input type="text" id="catTitle" placeholder="مثال: الأقسام العامة">
+                            </div>
+                            <div class="form-group">
+                                <label>الوصف</label>
+                                <input type="text" id="catDesc" placeholder="وصف مختصر للفئة">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اللون</label>
+                                <div class="color-preview-row">
+                                    <input type="color" id="catColor" value="#005674">
+                                    <input type="text" id="catColorText" value="#005674" placeholder="#005674">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>الأيقونة</label>
+                            <div class="icon-selector" id="catIconSelector"></div>
+                            <input type="hidden" id="catIcon" value="fa-folder">
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-primary" id="createCategoryBtn"><i class="fas fa-plus"></i> إنشاء الفئة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Add Room -->
+                <div class="admin-tab-content" id="tab-add-room">
+                    <div class="admin-form">
+                        <div class="admin-form-title"><i class="fas fa-door-open"></i> إنشاء غرفة جديدة</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الفئة الأم *</label>
+                                <select id="roomCategorySelect"></select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>عنوان الغرفة *</label>
+                                <input type="text" id="roomTitle" placeholder="مثال: الأخبار">
+                            </div>
+                            <div class="form-group">
+                                <label>الوصف</label>
+                                <input type="text" id="roomDesc" placeholder="وصف مختصر للغرفة">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>الرابط (الصفحة)</label>
+                                <input type="text" id="roomLink" placeholder="مثال: news.html">
+                            </div>
+                            <div class="form-group">
+                                <label>اللون</label>
+                                <div class="color-preview-row">
+                                    <input type="color" id="roomColor" value="#4080FF">
+                                    <input type="text" id="roomColorText" value="#4080FF" placeholder="#4080FF">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>الأيقونة</label>
+                            <div class="icon-selector" id="roomIconSelector"></div>
+                            <input type="hidden" id="roomIcon" value="fa-comments">
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-primary" id="createRoomBtn"><i class="fas fa-plus"></i> إنشاء الغرفة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="admin-modal-overlay" id="editModalOverlay">
+        <div class="admin-modal" style="max-width:600px;">
+            <div class="admin-modal-header">
+                <h2 id="editModalTitle"><i class="fas fa-edit"></i> تعديل</h2>
+                <button class="admin-modal-close" id="editModalClose">&times;</button>
+            </div>
+            <div class="admin-modal-body" id="editModalBody"></div>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // ===== State =====
+    let currentUser = null;
+    let userRank = 0;
+    let permissionLevel = 0;
+    let isGuest = false;
+    let forumData = { categories: [] };
+
+    const ICONS = [
+        'fa-folder','fa-globe','fa-newspaper','fa-gavel','fa-flag','fa-sitemap','fa-skull-crossbones',
+        'fa-user-tie','fa-shopping-cart','fa-bullseye','fa-gem','fa-comments','fa-user-shield',
+        'fa-star','fa-trophy','fa-crown','fa-fire','fa-bolt','fa-heart','fa-shield-alt',
+        'fa-book','fa-graduation-cap','fa-briefcase','fa-code','fa-paint-brush','fa-music',
+        'fa-gamepad','fa-car','fa-plane','fa-home','fa-building','fa-university',
+        'fa-handshake','fa-users','fa-user-friends','fa-door-open','fa-key','fa-lock',
+        'fa-cog','fa-tools','fa-wrench','fa-hammer','fa-clipboard','fa-file-alt',
+        'fa-chart-bar','fa-chart-line','fa-bell','fa-envelope','fa-camera','fa-video',
+        'fa-microphone','fa-headphones','fa-gift','fa-money-bill','fa-coins','fa-wallet'
+    ];
+
+    const getPermissionLevel = (rank) => {
+        const r = parseInt(rank, 10);
+        switch (r) {
+            case 4: return 6;
+            case 7: return 5;
+            case 14: return 4;
+            case 13: return 3;
+            case 12: case 15: case 16: return 2;
+            case 6: case 5: case 8: case 10: case 11: case 9: return 1;
+            default: return 0;
+        }
+    };
+
+    // ===== Auth Check =====
+    try {
+        const res = await fetch('./auth.php', { method: 'GET', headers: { 'Accept': 'application/json' }});
+        const data = await res.json();
+        if (data.success && data.data) {
+            if (!data.data.is_active) { window.location.href = 'pending_approval.html'; return; }
+            currentUser = data.data.username;
+            userRank = parseInt(data.data.admin_rank, 10);
+            permissionLevel = getPermissionLevel(userRank);
+        } else {
+            isGuest = true;
+        }
+    } catch (e) {
+        console.error('Auth error:', e);
+        isGuest = true;
+    }
+
+    // Show admin button for high-rank users (Owner, Programmer, Upper Admin, General Admin)
+    if (permissionLevel >= 3) {
+        document.getElementById('adminManageBtn').style.display = 'inline-flex';
+    }
+
+    // ===== Load Forum Structure =====
+    async function loadForumStructure() {
+        try {
+            const res = await fetch('forum_api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'get_forum_structure' })
+            });
+            const data = await res.json();
+            if (data.success) {
+                forumData = data.data;
+                renderForum();
+            } else {
+                document.getElementById('forumContent').innerHTML = '<p style="text-align:center;color:var(--error-color);">خطأ في تحميل المنتدى</p>';
+            }
+        } catch (e) {
+            console.error('Forum load error:', e);
+            document.getElementById('forumContent').innerHTML = '<p style="text-align:center;color:var(--error-color);">خطأ في الاتصال بالسيرفر</p>';
+        }
+    }
+
+    // ===== Render Forum =====
+    function renderForum() {
+        const container = document.getElementById('forumContent');
+        const categories = forumData.categories || [];
+
+        if (categories.length === 0) {
+            container.innerHTML = '<p style="text-align:center;padding:60px;color:var(--text-muted);">لا توجد أقسام بعد</p>';
+            return;
+        }
+
+        let html = '';
+        categories.forEach(cat => {
+            // Skip admin-only categories for non-admins
+            if (cat.admin_only && permissionLevel < 1) return;
+
+            const rooms = cat.rooms || [];
+            html += `
+                <div class="forum-section" data-cat-id="${cat.id}">
+                    <div class="section-header" style="border-bottom-color: ${cat.color || '#005674'};">
+                        <div class="section-icon" style="background: ${cat.color || '#005674'};">
+                            <i class="fas ${cat.icon || 'fa-folder'}"></i>
+                        </div>
+                        <div>
+                            <div class="section-title-text">${cat.title}</div>
+                            ${cat.description ? `<div class="section-desc">${cat.description}</div>` : ''}
+                        </div>
+                    </div>
+                    <div class="forum-rooms">`;
+
+            if (rooms.length === 0) {
+                html += '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:0.9rem;">لا توجد غرف في هذه الفئة</div>';
+            } else {
+                rooms.forEach(room => {
+                    const link = room.link || '#';
+                    const isNews = link.includes('news.html');
+                    html += `
+                        <a href="${link}" class="room-item" data-room-id="${room.id}">
+                            <div class="room-icon" style="background: ${room.color || '#4080FF'};">
+                                <i class="fas ${room.icon || 'fa-comments'}"></i>
+                            </div>
+                            <div class="room-info">
+                                <div class="room-title">${room.title}</div>
+                                ${room.description ? `<div class="room-desc">${room.description}</div>` : ''}
+                            </div>
+                            ${isNews ? '<span class="new-post-indicator" id="newsIndicator" style="display:none;">جديد</span>' : ''}
+                            <div class="room-arrow"><i class="fas fa-chevron-left"></i></div>
+                        </a>`;
+                });
+            }
+
+            html += `</div></div>`;
+        });
+
+        container.innerHTML = html;
+
+        // Check for new news
+        checkNewsPosts();
+
+        // Setup guest mode if needed
+        if (isGuest) setupGuestMode();
+    }
+
+    // ===== Check News =====
+    async function checkNewsPosts() {
+        try {
+            const lastRead = localStorage.getItem('news_last_read') || 0;
+            const fd = new FormData();
+            fd.append('action', 'get_unread_status');
+            fd.append('last_read_timestamp', lastRead);
+            const res = await fetch('news_api.php', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.success && data.data.has_new) {
+                const ind = document.getElementById('newsIndicator');
+                if (ind) ind.style.display = 'inline-block';
+            }
+        } catch (e) { console.error('News check error:', e); }
+    }
+
+    // ===== Guest Mode =====
+    function setupGuestMode() {
+        const container = document.querySelector('.container');
+        const banner = document.createElement('div');
+        banner.className = 'guest-banner visible';
+        banner.innerHTML = `
+            <div class="guest-banner-info">
+                <div class="guest-banner-icon"><i class="fas fa-user-clock"></i></div>
+                <div class="guest-banner-text">
+                    <strong>أنت تتصفح كزائر</strong> — سجّل دخولك للمشاركة في المنتدى والتفاعل مع المجتمع.
+                </div>
+            </div>
+            <button class="guest-banner-btn" onclick="window.location.href='index.html'"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+        `;
+        container.insertBefore(banner, container.firstChild);
+
+        // Create guest login modal
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.id = 'forum-guest-modal';
+        modal.innerHTML = `
+            <div class="modal-content guest-login-modal-content">
+                <button class="modal-close" onclick="this.closest('.modal').classList.remove('active')">\u00d7</button>
+                <div class="guest-modal-icon"><div class="guest-modal-icon-circle"><i class="fas fa-lock"></i></div></div>
+                <h2 class="guest-modal-title">تسجيل الدخول مطلوب</h2>
+                <p class="guest-modal-desc">للتفاعل مع هذا القسم، يرجى تسجيل الدخول أو إنشاء حساب جديد.</p>
+                <div class="guest-modal-features">
+                    <div class="guest-feature-item"><i class="fas fa-edit"></i><span>كتابة المواضيع والمشاركات</span></div>
+                    <div class="guest-feature-item"><i class="fas fa-flag"></i><span>تقديم الشكاوي والطلبات</span></div>
+                    <div class="guest-feature-item"><i class="fas fa-shopping-cart"></i><span>الوصول للمتجر والعروض</span></div>
+                </div>
+                <div class="guest-modal-actions">
+                    <button type="button" class="auth-submit-btn" onclick="window.location.href='index.html'"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        // Block interactive pages for guests
+        const publicPages = ['news.html', 'rules.html', 'laws.html', 'organizations.html'];
+        document.querySelectorAll('.room-item').forEach(card => {
+            const href = card.getAttribute('href');
+            const isPublic = publicPages.some(p => href && href.includes(p));
+            if (!isPublic) {
+                card.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('forum-guest-modal').classList.add('active');
+                });
+                const lockIcon = document.createElement('div');
+                lockIcon.innerHTML = '<i class="fas fa-lock" style="font-size:0.75rem;"></i>';
+                lockIcon.style.cssText = 'width:26px;height:26px;border-radius:50%;background:rgba(0,86,116,0.3);color:rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+                card.insertBefore(lockIcon, card.querySelector('.room-arrow'));
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.modal')) e.target.classList.remove('active');
+        });
+    }
+
+    // ===== Search =====
+    const searchInput = document.getElementById('global-search-input');
+    const searchButton = document.getElementById('global-search-button');
+    function performSearch() {
+        const q = searchInput.value.trim();
+        if (q) window.location.href = `search_results.html?q=${encodeURIComponent(q)}`;
+    }
+    searchButton.addEventListener('click', performSearch);
+    searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+    // ===== Toast =====
+    function showToast(message, type = 'success') {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        document.body.appendChild(el);
+        requestAnimationFrame(() => el.classList.add('show'));
+        setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 300); }, 3000);
+    }
+
+    // ===== Admin Panel =====
+    const adminModalOverlay = document.getElementById('adminModalOverlay');
+    const editModalOverlay = document.getElementById('editModalOverlay');
+
+    document.getElementById('adminManageBtn').addEventListener('click', () => {
+        adminModalOverlay.classList.add('active');
+        loadAdminStructure();
+        populateCategorySelect();
+    });
+    document.getElementById('adminModalClose').addEventListener('click', () => adminModalOverlay.classList.remove('active'));
+    document.getElementById('editModalClose').addEventListener('click', () => editModalOverlay.classList.remove('active'));
+    adminModalOverlay.addEventListener('click', (e) => { if (e.target === adminModalOverlay) adminModalOverlay.classList.remove('active'); });
+    editModalOverlay.addEventListener('click', (e) => { if (e.target === editModalOverlay) editModalOverlay.classList.remove('active'); });
+
+    // Admin Tabs
+    document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        });
+    });
+
+    // Icon Selectors
+    function setupIconSelector(containerId, hiddenInputId) {
+        const container = document.getElementById(containerId);
+        const input = document.getElementById(hiddenInputId);
+        container.innerHTML = ICONS.map(icon =>
+            `<button type="button" class="icon-option${icon === input.value ? ' selected' : ''}" data-icon="${icon}" title="${icon}"><i class="fas ${icon}"></i></button>`
+        ).join('');
+        container.addEventListener('click', (e) => {
+            const btn = e.target.closest('.icon-option');
+            if (!btn) return;
+            container.querySelectorAll('.icon-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            input.value = btn.dataset.icon;
+        });
+    }
+    setupIconSelector('catIconSelector', 'catIcon');
+    setupIconSelector('roomIconSelector', 'roomIcon');
+
+    // Color sync
+    document.getElementById('catColor').addEventListener('input', (e) => document.getElementById('catColorText').value = e.target.value);
+    document.getElementById('catColorText').addEventListener('input', (e) => document.getElementById('catColor').value = e.target.value);
+    document.getElementById('roomColor').addEventListener('input', (e) => document.getElementById('roomColorText').value = e.target.value);
+    document.getElementById('roomColorText').addEventListener('input', (e) => document.getElementById('roomColor').value = e.target.value);
+
+    // ===== API Helper =====
+    async function forumAPI(payload) {
+        try {
+            const res = await fetch('forum_api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            return await res.json();
+        } catch (e) {
+            console.error('API error:', e);
+            return { success: false, message: 'خطأ في الاتصال' };
+        }
+    }
+
+    // ===== Load Admin Structure =====
+    async function loadAdminStructure() {
+        const container = document.getElementById('adminStructureList');
+        container.innerHTML = '<div class="loading-container"><div class="loading-spinner"></div></div>';
+
+        const result = await forumAPI({ action: 'get_forum_structure' });
+        if (!result.success) {
+            container.innerHTML = '<p style="color:var(--error-color);">خطأ في التحميل</p>';
+            return;
+        }
+
+        forumData = result.data;
+        const categories = forumData.categories || [];
+
+        if (categories.length === 0) {
+            container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:30px;">لا توجد فئات بعد. أنشئ فئة جديدة من التبويب أعلاه.</p>';
+            return;
+        }
+
+        let html = '';
+        categories.forEach((cat, catIndex) => {
+            html += `
+                <div class="admin-item" data-cat-id="${cat.id}">
+                    <div class="admin-item-icon" style="background:${cat.color || '#005674'};">
+                        <i class="fas ${cat.icon || 'fa-folder'}"></i>
+                    </div>
+                    <div class="admin-item-info">
+                        <div class="admin-item-title">${cat.title}</div>
+                        <div class="admin-item-desc">${cat.description || 'بدون وصف'} · ${(cat.rooms || []).length} غرفة</div>
+                    </div>
+                    <div class="admin-item-actions">
+                        <button class="admin-action-btn move-up" title="تحريك للأعلى" onclick="moveCat('${cat.id}','up')" ${catIndex === 0 ? 'disabled style="opacity:0.3"' : ''}>
+                            <i class="fas fa-chevron-up"></i>
+                        </button>
+                        <button class="admin-action-btn move-down" title="تحريك للأسفل" onclick="moveCat('${cat.id}','down')" ${catIndex === categories.length - 1 ? 'disabled style="opacity:0.3"' : ''}>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <button class="admin-action-btn edit-btn" title="تعديل" onclick="editCat('${cat.id}')">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="admin-action-btn delete-btn" title="حذف" onclick="deleteCat('${cat.id}','${cat.title}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>`;
+
+            // Rooms
+            const rooms = cat.rooms || [];
+            if (rooms.length > 0) {
+                html += '<div class="admin-rooms-container">';
+                rooms.forEach((room, roomIndex) => {
+                    html += `
+                        <div class="admin-item" data-room-id="${room.id}" style="background:rgba(0,0,0,0.15);">
+                            <div class="admin-item-icon" style="background:${room.color || '#4080FF'};width:30px;height:30px;border-radius:6px;font-size:0.8rem;">
+                                <i class="fas ${room.icon || 'fa-comments'}"></i>
+                            </div>
+                            <div class="admin-item-info">
+                                <div class="admin-item-title" style="font-size:0.88rem;">${room.title}</div>
+                                <div class="admin-item-desc">${room.link || 'بدون رابط'}</div>
+                            </div>
+                            <div class="admin-item-actions">
+                                <button class="admin-action-btn move-up" title="تحريك للأعلى" onclick="moveRoom('${cat.id}','${room.id}','up')" ${roomIndex === 0 ? 'disabled style="opacity:0.3"' : ''} style="width:28px;height:28px;">
+                                    <i class="fas fa-chevron-up" style="font-size:0.7rem;"></i>
+                                </button>
+                                <button class="admin-action-btn move-down" title="تحريك للأسفل" onclick="moveRoom('${cat.id}','${room.id}','down')" ${roomIndex === rooms.length - 1 ? 'disabled style="opacity:0.3"' : ''} style="width:28px;height:28px;">
+                                    <i class="fas fa-chevron-down" style="font-size:0.7rem;"></i>
+                                </button>
+                                <button class="admin-action-btn edit-btn" title="تعديل" onclick="editRoom('${cat.id}','${room.id}')" style="width:28px;height:28px;">
+                                    <i class="fas fa-pen" style="font-size:0.7rem;"></i>
+                                </button>
+                                <button class="admin-action-btn delete-btn" title="حذف" onclick="deleteRoom('${cat.id}','${room.id}','${room.title}')" style="width:28px;height:28px;">
+                                    <i class="fas fa-trash" style="font-size:0.7rem;"></i>
+                                </button>
+                            </div>
+                        </div>`;
+                });
+                html += '</div>';
+            }
+        });
+
+        container.innerHTML = html;
+    }
+
+    function populateCategorySelect() {
+        const select = document.getElementById('roomCategorySelect');
+        const cats = forumData.categories || [];
+        select.innerHTML = cats.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+    }
+
+    // ===== Create Category =====
+    document.getElementById('createCategoryBtn').addEventListener('click', async () => {
+        const title = document.getElementById('catTitle').value.trim();
+        const desc = document.getElementById('catDesc').value.trim();
+        const color = document.getElementById('catColorText').value.trim();
+        const icon = document.getElementById('catIcon').value;
+
+        if (!title) { showToast('عنوان الفئة مطلوب', 'error'); return; }
+
+        const result = await forumAPI({ action: 'create_category', title, description: desc, color, icon });
+        if (result.success) {
+            showToast('تم إنشاء الفئة بنجاح');
+            document.getElementById('catTitle').value = '';
+            document.getElementById('catDesc').value = '';
+            await loadForumStructure();
+            loadAdminStructure();
+            populateCategorySelect();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    });
+
+    // ===== Create Room =====
+    document.getElementById('createRoomBtn').addEventListener('click', async () => {
+        const catId = document.getElementById('roomCategorySelect').value;
+        const title = document.getElementById('roomTitle').value.trim();
+        const desc = document.getElementById('roomDesc').value.trim();
+        const link = document.getElementById('roomLink').value.trim();
+        const color = document.getElementById('roomColorText').value.trim();
+        const icon = document.getElementById('roomIcon').value;
+
+        if (!catId || !title) { showToast('الفئة والعنوان مطلوبان', 'error'); return; }
+
+        const result = await forumAPI({ action: 'create_room', category_id: catId, title, description: desc, link, color, icon });
+        if (result.success) {
+            showToast('تم إنشاء الغرفة بنجاح');
+            document.getElementById('roomTitle').value = '';
+            document.getElementById('roomDesc').value = '';
+            document.getElementById('roomLink').value = '';
+            await loadForumStructure();
+            loadAdminStructure();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    });
+
+    // ===== Move Category =====
+    window.moveCat = async (catId, direction) => {
+        const result = await forumAPI({ action: 'move_category', category_id: catId, direction });
+        if (result.success) {
+            await loadForumStructure();
+            loadAdminStructure();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    };
+
+    // ===== Move Room =====
+    window.moveRoom = async (catId, roomId, direction) => {
+        const result = await forumAPI({ action: 'move_room', category_id: catId, room_id: roomId, direction });
+        if (result.success) {
+            await loadForumStructure();
+            loadAdminStructure();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    };
+
+    // ===== Delete Category =====
+    window.deleteCat = async (catId, title) => {
+        if (!confirm(`هل أنت متأكد من حذف الفئة "${title}" وجميع غرفها؟`)) return;
+        const result = await forumAPI({ action: 'delete_category', category_id: catId });
+        if (result.success) {
+            showToast('تم حذف الفئة');
+            await loadForumStructure();
+            loadAdminStructure();
+            populateCategorySelect();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    };
+
+    // ===== Delete Room =====
+    window.deleteRoom = async (catId, roomId, title) => {
+        if (!confirm(`هل أنت متأكد من حذف الغرفة "${title}"؟`)) return;
+        const result = await forumAPI({ action: 'delete_room', category_id: catId, room_id: roomId });
+        if (result.success) {
+            showToast('تم حذف الغرفة');
+            await loadForumStructure();
+            loadAdminStructure();
+        } else {
+            showToast(result.message || 'خطأ', 'error');
+        }
+    };
+
+    // ===== Edit Category =====
+    window.editCat = (catId) => {
+        const cat = (forumData.categories || []).find(c => c.id === catId);
+        if (!cat) return;
+
+        const body = document.getElementById('editModalBody');
+        document.getElementById('editModalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل الفئة';
+
+        body.innerHTML = `
+            <div class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عنوان الفئة *</label>
+                        <input type="text" id="editCatTitle" value="${cat.title}">
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <input type="text" id="editCatDesc" value="${cat.description || ''}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>اللون</label>
+                        <div class="color-preview-row">
+                            <input type="color" id="editCatColor" value="${cat.color || '#005674'}">
+                            <input type="text" id="editCatColorText" value="${cat.color || '#005674'}">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الأيقونة</label>
+                    <div class="icon-selector" id="editCatIconSelector"></div>
+                    <input type="hidden" id="editCatIcon" value="${cat.icon || 'fa-folder'}">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="saveEditCatBtn"><i class="fas fa-save"></i> حفظ التعديلات</button>
+                    <button class="btn-secondary" onclick="document.getElementById('editModalOverlay').classList.remove('active')">إلغاء</button>
+                </div>
+            </div>`;
+
+        // Setup icon selector
+        const iconContainer = document.getElementById('editCatIconSelector');
+        const iconInput = document.getElementById('editCatIcon');
+        iconContainer.innerHTML = ICONS.map(icon =>
+            `<button type="button" class="icon-option${icon === iconInput.value ? ' selected' : ''}" data-icon="${icon}"><i class="fas ${icon}"></i></button>`
+        ).join('');
+        iconContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.icon-option');
+            if (!btn) return;
+            iconContainer.querySelectorAll('.icon-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            iconInput.value = btn.dataset.icon;
+        });
+
+        // Color sync
+        document.getElementById('editCatColor').addEventListener('input', (e) => document.getElementById('editCatColorText').value = e.target.value);
+        document.getElementById('editCatColorText').addEventListener('input', (e) => document.getElementById('editCatColor').value = e.target.value);
+
+        // Save
+        document.getElementById('saveEditCatBtn').addEventListener('click', async () => {
+            const title = document.getElementById('editCatTitle').value.trim();
+            if (!title) { showToast('العنوان مطلوب', 'error'); return; }
+            const result = await forumAPI({
+                action: 'update_category',
+                category_id: catId,
+                title,
+                description: document.getElementById('editCatDesc').value.trim(),
+                color: document.getElementById('editCatColorText').value.trim(),
+                icon: document.getElementById('editCatIcon').value
+            });
+            if (result.success) {
+                showToast('تم تعديل الفئة');
+                editModalOverlay.classList.remove('active');
+                await loadForumStructure();
+                loadAdminStructure();
+                populateCategorySelect();
+            } else {
+                showToast(result.message || 'خطأ', 'error');
+            }
+        });
+
+        editModalOverlay.classList.add('active');
+    };
+
+    // ===== Edit Room =====
+    window.editRoom = (catId, roomId) => {
+        const cat = (forumData.categories || []).find(c => c.id === catId);
+        if (!cat) return;
+        const room = (cat.rooms || []).find(r => r.id === roomId);
+        if (!room) return;
+
+        const body = document.getElementById('editModalBody');
+        document.getElementById('editModalTitle').innerHTML = '<i class="fas fa-edit"></i> تعديل الغرفة';
+
+        body.innerHTML = `
+            <div class="admin-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>عنوان الغرفة *</label>
+                        <input type="text" id="editRoomTitle" value="${room.title}">
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <input type="text" id="editRoomDesc" value="${room.description || ''}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الرابط</label>
+                        <input type="text" id="editRoomLink" value="${room.link || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>اللون</label>
+                        <div class="color-preview-row">
+                            <input type="color" id="editRoomColor" value="${room.color || '#4080FF'}">
+                            <input type="text" id="editRoomColorText" value="${room.color || '#4080FF'}">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الأيقونة</label>
+                    <div class="icon-selector" id="editRoomIconSelector"></div>
+                    <input type="hidden" id="editRoomIcon" value="${room.icon || 'fa-comments'}">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="saveEditRoomBtn"><i class="fas fa-save"></i> حفظ التعديلات</button>
+                    <button class="btn-secondary" onclick="document.getElementById('editModalOverlay').classList.remove('active')">إلغاء</button>
+                </div>
+            </div>`;
+
+        // Setup icon selector
+        const iconContainer = document.getElementById('editRoomIconSelector');
+        const iconInput = document.getElementById('editRoomIcon');
+        iconContainer.innerHTML = ICONS.map(icon =>
+            `<button type="button" class="icon-option${icon === iconInput.value ? ' selected' : ''}" data-icon="${icon}"><i class="fas ${icon}"></i></button>`
+        ).join('');
+        iconContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.icon-option');
+            if (!btn) return;
+            iconContainer.querySelectorAll('.icon-option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            iconInput.value = btn.dataset.icon;
+        });
+
+        // Color sync
+        document.getElementById('editRoomColor').addEventListener('input', (e) => document.getElementById('editRoomColorText').value = e.target.value);
+        document.getElementById('editRoomColorText').addEventListener('input', (e) => document.getElementById('editRoomColor').value = e.target.value);
+
+        // Save
+        document.getElementById('saveEditRoomBtn').addEventListener('click', async () => {
+            const title = document.getElementById('editRoomTitle').value.trim();
+            if (!title) { showToast('العنوان مطلوب', 'error'); return; }
+            const result = await forumAPI({
+                action: 'update_room',
+                category_id: catId,
+                room_id: roomId,
+                title,
+                description: document.getElementById('editRoomDesc').value.trim(),
+                link: document.getElementById('editRoomLink').value.trim(),
+                color: document.getElementById('editRoomColorText').value.trim(),
+                icon: document.getElementById('editRoomIcon').value
+            });
+            if (result.success) {
+                showToast('تم تعديل الغرفة');
+                editModalOverlay.classList.remove('active');
+                await loadForumStructure();
+                loadAdminStructure();
+            } else {
+                showToast(result.message || 'خطأ', 'error');
+            }
+        });
+
+        editModalOverlay.classList.add('active');
+    };
+
+    // ===== Initial Load =====
+    await loadForumStructure();
+});
+</script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+/* تنسيقات نظام ردود الفعل المحسن */
+
+.reaction-menu {
+    position: fixed;
+    z-index: 10000;
+    background: var(--card-bg, #2A2E39);
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    display: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    left: 50%;
+    top: 50%;
+}
+
+.reaction-menu.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.reaction-options {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+
+.reaction-option {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    font-size: 36px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    min-width: 70px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+}
+
+.reaction-option:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.25) translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.4));
+}
+
+.reaction-option:active,
+.reaction-option.selected {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* تأثير الموجة عند النقر */
+.reaction-option::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+.reaction-option:active::before {
+    width: 120px;
+    height: 120px;
+    opacity: 1;
+}
+
+/* عرض ردود الفعل */
+.reactions-display {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.reaction-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+    border-radius: 16px;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text-secondary, #B0B6BF);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.reaction-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.reaction-item.user-reacted {
+    background: var(--like-color, #005674);
+    color: white;
+    border-color: var(--like-color, #005674);
+}
+
+/* تحديث أزرار الإعجاب */
+.like-button, .reaction-button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.like-button.reacted, .reaction-button.reacted {
+    color: var(--like-color, #005674) !important;
+    background: rgba(0, 86, 116, 0.15) !important;
+    border-color: rgba(0, 86, 116, 0.3) !important;
+    box-shadow: 0 0 10px rgba(0, 86, 116, 0.3);
+}
+
+.like-button.heart-reacted, .reaction-button.heart-reacted {
+    color: #e91e63 !important;
+    background: rgba(233, 30, 99, 0.15) !important;
+    border-color: rgba(233, 30, 99, 0.3) !important;
+}
+
+.like-button.laugh-reacted, .reaction-button.laugh-reacted {
+    color: #ff9800 !important;
+    background: rgba(255, 152, 0, 0.15) !important;
+    border-color: rgba(255, 152, 0, 0.3) !important;
+}
+
+.like-button.clap-reacted, .reaction-button.clap-reacted {
+    color: #4caf50 !important;
+    background: rgba(76, 175, 80, 0.15) !important;
+    border-color: rgba(76, 175, 80, 0.3) !important;
+}
+
+.like-button:active, .reaction-button:active {
+    transform: scale(0.95);
+}
+
+/* عرض ردود الفعل */
+.reactions-display {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 5px;
+    flex-wrap: wrap;
+}
+
+.reaction-count {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    color: var(--text-secondary, #B0B6BF);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.reaction-count:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--text-primary, #D4D8DF);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.reaction-count.user-reacted {
+    background: rgba(0, 86, 116, 0.2);
+    border-color: rgba(0, 86, 116, 0.4);
+    color: var(--like-color, #005674);
+}
+
+/* تحسين عرض الرسائل مع ردود الفعل */
+.message-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.message-footer .message-time {
+    font-size: 0.75rem;
+    color: var(--text-muted, #8A919F);
+    flex-shrink: 0;
+}
+
+.message-footer .message-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.message-footer .reactions-display {
+    flex: 1;
+    justify-content: flex-start;
+    margin-top: 0;
+}
+
+/* تأثير الضغط المطول المحسن */
+.like-button.long-pressing, .reaction-button.long-pressing {
+    animation: longPressAnimation 0.5s ease-in-out;
+    background: rgba(0, 86, 116, 0.2) !important;
+}
+
+@keyframes longPressAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1.1); }
+}
+
+/* ردود الفعل السريعة */
+.reaction-feedback {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    z-index: 10001;
+    pointer-events: none;
+    animation: reactionFeedback 1s ease-out forwards;
+}
+
+@keyframes reactionFeedback {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+    25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.3);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1) translateY(-80px);
+    }
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .reaction-menu {
+        padding: 14px 16px;
+        border-radius: 14px;
+    }
+    
+    .reaction-option {
+        font-size: 32px;
+        padding: 12px 14px;
+        min-width: 60px;
+        min-height: 60px;
+    }
+    
+    .reaction-options {
+        gap: 6px;
+    }
+    
+    .reactions-display {
+        gap: 4px;
+    }
+    
+    .reaction-item {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+}
+
+/* تأثيرات إضافية للتفاعل */
+.message-actions .like-button:hover,
+.message-actions .reaction-button:hover {
+    background: rgba(0, 86, 116, 0.1);
+    color: var(--like-color, #005674);
+}
+
+/* عداد ردود الفعل المحدث */
+.reaction-count {
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    font-size: 12px;
+    color: var(--text-secondary, #B0B6BF);
+}
+
+.reaction-count:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary, #D4D8DF);
+}
+
+/* تحديث تنسيق الرسائل لدعم ردود الفعل */
+.message-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.message-footer .message-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* تحسين عرض ردود الفعل في الرسائل */
+.chat-message .reactions-display {
+    margin-top: 6px;
+    margin-bottom: 4px;
+}
+
+.chat-message .reaction-item {
+    background: rgba(0, 86, 116, 0.1);
+    border-color: rgba(0, 86, 116, 0.3);
+}
+
+.chat-message .reaction-item.user-reacted {
+    background: var(--like-color, #005674);
+    box-shadow: 0 0 8px rgba(0, 86, 116, 0.4);
+}
+
+/* خلفية معتمة عند ظهور القائمة */
+.reaction-menu::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.reaction-menu.active::after {
+    opacity: 1;
+}

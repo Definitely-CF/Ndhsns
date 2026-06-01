@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسائل المستخدم</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --dark-bg: #272B36; --card-bg: #2A2E39; --input-bg: rgba(0,0,0,0.3);
+            --glass-border: rgba(255, 255, 255, 0.08); --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF; --text-muted: #8A919F;
+        }
+        body {
+            font-family: 'Tajawal', sans-serif; background-color: var(--dark-bg);
+            color: var(--text-primary); padding: 20px; margin: 0;
+        }
+        .container { max-width: 800px; margin: auto; }
+        .page-header { text-align: center; margin-bottom: 30px; }
+        .page-header h1 { font-size: 2rem; background: var(--primary-gradient); -webkit-background-clip: text; color: transparent; }
+        .page-header p { color: var(--text-muted); }
+        .messages-list { display: flex; flex-direction: column; gap: 15px; }
+        .message-item { 
+            background: var(--card-bg); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 15px; 
+            padding: 15px; 
+            display: flex; 
+            gap: 15px; 
+            align-items: flex-start; 
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.5s ease forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .message-item img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--glass-border); }
+        .message-content { flex: 1; }
+        .message-content p { margin: 0; word-break: break-word; line-height: 1.6; }
+        .message-footer { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; }
+        .centered-message { text-align: center; padding: 50px; font-size: 1.2rem; color: var(--text-primary); background: var(--card-bg); border-radius: 20px;}
+        .back-link { display: inline-block; text-align: center; margin-top: 30px; color: var(--text-secondary); text-decoration: none; padding: 10px 20px; border: 1px solid var(--glass-border); border-radius: 10px; transition: all 0.3s ease; }
+        .back-link:hover { background-color: var(--glass-border); color: var(--text-primary); }
+        .main-container { display: flex; flex-direction: column; align-items: center; }
+    </style>
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1 id="page-title">رسائل المستخدم</h1>
+            <p id="message-count"></p>
+        </header>
+        <main id="messages-list-container" class="messages-list"></main>
+        <div id="loading-message" class="centered-message">
+            <i class="fas fa-spinner fa-spin"></i> جارٍ التحميل...
+        </div>
+        <div class="main-container">
+             <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> العودة للدردشة</a>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const params = new URLSearchParams(window.location.search);
+    const username = params.get('user');
+
+    const titleEl = document.getElementById('page-title');
+    const countEl = document.getElementById('message-count');
+    const listContainer = document.getElementById('messages-list-container');
+    const loadingEl = document.getElementById('loading-message');
+
+    if (!username) {
+        loadingEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> اسم المستخدم غير محدد في الرابط.';
+        return;
+    }
+
+    titleEl.textContent = `رسائل ${username}`;
+    document.title = `رسائل ${username}`;
+
+    try {
+        // تم تعديل الرابط لاستدعاء الملف الصحيح
+        const response = await fetch(`get_user_messages.php?user=${encodeURIComponent(username)}`);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const result = await response.json();
+
+        loadingEl.style.display = 'none';
+
+        if (result.success) {
+            countEl.textContent = `تم العثور على ${result.data.length} رسالة.`;
+            if (result.data.length > 0) {
+                result.data.forEach((msg, index) => {
+                    const msgEl = document.createElement('div');
+                    msgEl.className = 'message-item';
+                    // إضافة تأخير بسيط للرسوم المتحركة
+                    msgEl.style.animationDelay = `${index * 0.05}s`;
+
+                    // تنظيف النص من أي شيفرات HTML قد تكون موجودة
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = msg.text;
+                    const sanitizedText = tempDiv.textContent || tempDiv.innerText || "";
+
+                    msgEl.innerHTML = `
+                        <img src="${msg.avatar}" alt="${msg.username}" onerror="this.onerror=null;this.src='uploads/avatars/default.png';">
+                        <div class="message-content">
+                            <p>${sanitizedText.replace(/\n/g, '<br>')}</p>
+                            <div class="message-footer">
+                                <span><i class="fas fa-clock"></i> ${new Date(msg.timestamp * 1000).toLocaleString('ar-EG')}</span>
+                            </div>
+                        </div>
+                    `;
+                    listContainer.appendChild(msgEl);
+                });
+            } else {
+                listContainer.innerHTML = '<div class="centered-message">لا توجد رسائل من هذا المستخدم.</div>';
+            }
+        } else {
+            listContainer.innerHTML = `<div class="centered-message"><i class="fas fa-exclamation-circle"></i> ${result.message}</div>`;
+        }
+
+    } catch (error) {
+        console.error('Fetch Error:', error);
+        loadingEl.style.display = 'none';
+        listContainer.innerHTML = '<div class="centered-message"><i class="fas fa-server"></i> فشل في تحميل الرسائل. يرجى المحاولة مرة أخرى.</div>';
+    }
+});
+</script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>

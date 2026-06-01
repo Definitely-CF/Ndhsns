@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج البحث - منتدى Havana Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #272B36;
+            --card-bg: #2A2E39;
+            --input-bg: rgba(0,0,0,0.3);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF;
+            --text-muted: #8A919F;
+            --error-color: #ff5252;
+            --success-color: #4caf50;
+            --accent-color: #4080FF;
+            --border-radius-main: 20px;
+            --border-radius-sub: 12px;
+            --shadow-light: 0 4px 15px rgba(0,0,0,0.2);
+            --shadow-deep: 0 10px 30px rgba(0,0,0,0.3);
+            --transition-main: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 86, 116, 0.12) 0%, transparent 50%), 
+                              radial-gradient(circle at 85% 30%, rgba(0, 86, 116, 0.15) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-header {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-main);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-light);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-input-container {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: var(--border-radius-sub);
+            border: 1px solid var(--glass-border);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #005674;
+            box-shadow: 0 0 0 3px rgba(0, 86, 116, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: var(--border-radius-sub);
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .search-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: #ffcc70;
+        }
+
+        .filters-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-sub);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filter-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .filter-chip.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-chip:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .results-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .search-result {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-sub);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .search-result:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-deep);
+            border-color: rgba(0, 86, 116, 0.3);
+        }
+
+        .search-result:hover::before {
+            opacity: 1;
+        }
+
+        .result-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .result-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .result-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .result-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: rgba(0, 86, 116, 0.2);
+            color: #7bb3ff;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .result-snippet {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .result-snippet mark {
+            background: rgba(64, 128, 255, 0.3);
+            color: var(--accent-color);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .result-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .result-extra-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .result-timestamp {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+        }
+
+        .loading-spinner i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .error-message {
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid rgba(255, 82, 82, 0.3);
+            border-radius: var(--border-radius-sub);
+            padding: 20px;
+            text-align: center;
+            color: #ff8a8a;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-stats {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .filter-chips {
+                justify-content: center;
+            }
+            
+            .result-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="search-header">
+            <h1>نتائج البحث</h1>
+            <div class="search-form">
+                <div class="search-input-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="ابحث في المنتدى..." autocomplete="off">
+                </div>
+                <button id="search-btn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+            </div>
+            <div class="search-stats">
+                <div id="search-info">أدخل كلمة للبحث</div>
+                <a href="forum.html" class="back-link">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للمنتدى
+                </a>
+            </div>
+        </div>
+
+        <div class="filters-container" id="filters-container" style="display: none;">
+            <div class="filter-chips">
+                <span style="color: var(--text-secondary); margin-left: 10px;">تصفية حسب:</span>
+                <button class="filter-chip active" data-category="all">الكل</button>
+            </div>
+        </div>
+
+        <div class="loading-spinner" id="loading-spinner">
+            <i class="fas fa-spinner"></i>
+            <p>جاري البحث...</p>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <!-- Results will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        class ForumSearch {
+            constructor() {
+                this.searchInput = document.getElementById('search-input');
+                this.searchBtn = document.getElementById('search-btn');
+                this.resultsContainer = document.getElementById('results-container');
+                this.loadingSpinner = document.getElementById('loading-spinner');
+                this.searchInfo = document.getElementById('search-info');
+                this.filtersContainer = document.getElementById('filters-container');
+                
+                this.currentResults = [];
+                this.currentFilters = new Set(['all']);
+                
+                this.initializeEventListeners();
+                this.handleInitialSearch();
+            }
+
+            initializeEventListeners() {
+                this.searchBtn.addEventListener('click', () => this.performSearch());
+                this.searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.performSearch();
+                });
+                
+                // Real-time search with debounce
+                let searchTimeout;
+                this.searchInput.addEventListener('input', () => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => {
+                        if (this.searchInput.value.trim().length >= 2) {
+                            this.performSearch();
+                        }
+                    }, 500);
+                });
+            }
+
+            handleInitialSearch() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const query = urlParams.get('q');
+                if (query) {
+                    this.searchInput.value = query;
+                    this.performSearch();
+                }
+            }
+
+            async performSearch() {
+                const query = this.searchInput.value.trim();
+                if (!query) {
+                    this.showMessage('أدخل كلمة للبحث', 'info');
+                    return;
+                }
+
+                this.showLoading(true);
+                this.updateURL(query);
+
+                try {
+                    const response = await fetch('search_api.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            action: 'search',
+                            query: query
+                        })
+                    });
+
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        this.currentResults = result.data.results;
+                        this.displayResults(result.data);
+                        this.setupFilters(result.data.categories);
+                    } else {
+                        this.showError('حدث خطأ في البحث: ' + result.message);
+                    }
+                } catch (error) {
+                    console.error('Search error:', error);
+                    this.showError('حدث خطأ في الاتصال بالخادم');
+                } finally {
+                    this.showLoading(false);
+                }
+            }
+
+            displayResults(data) {
+                const { results, total_count, query } = data;
+                
+                this.searchInfo.textContent = `تم العثور على ${total_count} نتيجة للبحث عن "${query}"`;
+                
+                if (results.length === 0) {
+                    this.showNoResults(query);
+                    return;
+                }
+
+                const filteredResults = this.filterResults(results);
+                this.renderResults(filteredResults);
+            }
+
+            filterResults(results) {
+                if (this.currentFilters.has('all')) {
+                    return results;
+                }
+                
+                return results.filter(result => 
+                    this.currentFilters.has(result.category)
+                );
+            }
+
+            renderResults(results) {
+                this.resultsContainer.innerHTML = '';
+                
+                results.forEach(result => {
+                    const resultElement = this.createResultElement(result);
+                    this.resultsContainer.appendChild(resultElement);
+                });
+            }
+
+            createResultElement(result) {
+                const div = document.createElement('div');
+                div.className = 'search-result';
+                div.addEventListener('click', () => {
+                    window.open(result.url, '_blank');
+                });
+
+                const iconClass = this.getIconClass(result.type);
+                const timestamp = result.timestamp ? this.formatTimestamp(result.timestamp) : '';
+                const extraInfo = this.formatExtraInfo(result);
+
+                div.innerHTML = `
+                    <div class="result-header">
+                        <div class="result-icon">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="result-content">
+                            <div class="result-category">${result.category}</div>
+                            <h3 class="result-title">${result.title}</h3>
+                            <div class="result-snippet">${result.snippet}</div>
+                            <div class="result-meta">
+                                <div class="result-extra-info">${extraInfo}</div>
+                                ${timestamp ? `<div class="result-timestamp"><i class="fas fa-clock"></i> ${timestamp}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                return div;
+            }
+
+            getIconClass(type) {
+                const icons = {
+                    'user': 'fas fa-user',
+                    'message': 'fas fa-comment',
+                    'news': 'fas fa-newspaper',
+                    'complaint': 'fas fa-flag',
+                    'medal': 'fas fa-medal',
+                    'organization': 'fas fa-sitemap'
+                };
+                return icons[type] || 'fas fa-file';
+            }
+
+            formatExtraInfo(result) {
+                const { extra_info } = result;
+                if (!extra_info) return '';
+
+                let info = [];
+                
+                switch (result.type) {
+                    case 'user':
+                        if (extra_info.online) {
+                            info.push('<span style="color: var(--success-color);">متصل</span>');
+                        }
+                        break;
+                    case 'message':
+                        if (extra_info.likes > 0) {
+                            info.push(`<i class="fas fa-heart"></i> ${extra_info.likes}`);
+                        }
+                        if (extra_info.has_image) {
+                            info.push('<i class="fas fa-image"></i> صورة');
+                        }
+                        break;
+                    case 'news':
+                        if (extra_info.pinned) {
+                            info.push('<i class="fas fa-thumbtack"></i> مثبت');
+                        }
+                        break;
+                    case 'complaint':
+                        const statusColors = {
+                            'pending': 'var(--accent-color)',
+                            'resolved': 'var(--success-color)',
+                            'rejected': 'var(--error-color)'
+                        };
+                        const statusTexts = {
+                            'pending': 'قيد المراجعة',
+                            'resolved': 'تم الحل',
+                            'rejected': 'مرفوض'
+                        };
+                        const status = extra_info.status || 'pending';
+                        info.push(`<span style="color: ${statusColors[status]}">${statusTexts[status]}</span>`);
+                        break;
+                    case 'organization':
+                        if (extra_info.members_count > 0) {
+                            info.push(`<i class="fas fa-users"></i> ${extra_info.members_count} عضو`);
+                        }
+                        break;
+                }
+                
+                return info.join(' • ');
+            }
+
+            formatTimestamp(timestamp) {
+                const date = new Date(timestamp * 1000);
+                const now = new Date();
+                const diff = now - date;
+                
+                const minutes = Math.floor(diff / 60000);
+                const hours = Math.floor(diff / 3600000);
+                const days = Math.floor(diff / 86400000);
+                
+                if (minutes < 1) return 'الآن';
+                if (minutes < 60) return `منذ ${minutes} دقيقة`;
+                if (hours < 24) return `منذ ${hours} ساعة`;
+                if (days < 7) return `منذ ${days} يوم`;
+                
+                return date.toLocaleDateString('ar-SA');
+            }
+
+            setupFilters(categories) {
+                if (!categories || categories.length <= 1) {
+                    this.filtersContainer.style.display = 'none';
+                    return;
+                }
+
+                this.filtersContainer.style.display = 'block';
+                const filterChips = this.filtersContainer.querySelector('.filter-chips');
+                
+                // Keep the "الكل" button and add category filters
+                const existingChips = filterChips.querySelectorAll('.filter-chip[data-category]:not([data-category="all"])');
+                existingChips.forEach(chip => chip.remove());
+                
+                categories.forEach(category => {
+                    const chip = document.createElement('button');
+                    chip.className = 'filter-chip';
+                    chip.dataset.category = category;
+                    chip.textContent = category;
+                    chip.addEventListener('click', () => this.toggleFilter(category));
+                    filterChips.appendChild(chip);
+                });
+            }
+
+            toggleFilter(category) {
+                const allChip = this.filtersContainer.querySelector('.filter-chip[data-category="all"]');
+                const categoryChip = this.filtersContainer.querySelector(`[data-category="${category}"]`);
+                
+                if (category === 'all') {
+                    this.currentFilters.clear();
+                    this.currentFilters.add('all');
+                    this.filtersContainer.querySelectorAll('.filter-chip').forEach(chip => {
+                        chip.classList.remove('active');
+                    });
+                    allChip.classList.add('active');
+                } else {
+                    this.currentFilters.delete('all');
+                    allChip.classList.remove('active');
+                    
+                    if (this.currentFilters.has(category)) {
+                        this.currentFilters.delete(category);
+                        categoryChip.classList.remove('active');
+                    } else {
+                        this.currentFilters.add(category);
+                        categoryChip.classList.add('active');
+                    }
+                    
+                    if (this.currentFilters.size === 0) {
+                        this.currentFilters.add('all');
+                        allChip.classList.add('active');
+                    }
+                }
+                
+                this.renderResults(this.filterResults(this.currentResults));
+            }
+
+            showLoading(show) {
+                this.loadingSpinner.style.display = show ? 'block' : 'none';
+                this.resultsContainer.style.display = show ? 'none' : 'block';
+            }
+
+            showNoResults(query) {
+                this.resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>لا توجد نتائج</h3>
+                        <p>لم يتم العثور على أي نتائج للبحث عن "${query}"</p>
+                        <p style="margin-top: 10px; color: var(--text-muted);">جرب استخدام كلمات مختلفة أو تحقق من الإملاء</p>
+                    </div>
+                `;
+            }
+
+            showError(message) {
+                this.resultsContainer.innerHTML = `
+                    <div class="error-message">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>${message}</p>
+                    </div>
+                `;
+            }
+
+            showMessage(message, type = 'info') {
+                this.searchInfo.textContent = message;
+                this.resultsContainer.innerHTML = '';
+                this.filtersContainer.style.display = 'none';
+            }
+
+            updateURL(query) {
+                const url = new URL(window.location);
+                url.searchParams.set('q', query);
+                window.history.replaceState({}, '', url);
+            }
+        }
+
+        // Initialize search when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new ForumSearch();
+        });
+    </script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>
+

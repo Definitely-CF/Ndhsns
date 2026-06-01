@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المشرفين - منتدى هافانا</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        /* ===== Admin Panel Enhanced Styles ===== */
+        :root {
+            --admin-bg: #1a1d24;
+            --admin-card: #22252e;
+            --admin-card-hover: #282c36;
+            --admin-border: rgba(255,255,255,0.06);
+            --admin-accent: #005674;
+            --admin-accent-light: rgba(0,86,116,0.15);
+        }
+
+        body {
+            background-color: var(--admin-bg);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(0, 86, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(0, 86, 116, 0.06) 0%, transparent 50%);
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Bar */
+        .admin-topbar {
+            background: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .admin-topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .admin-topbar-title i { font-size: 1.4rem; }
+        .admin-topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            flex-shrink: 0;
+            max-width: 60%;
+            scrollbar-width: none;
+        }
+        .admin-topbar-actions::-webkit-scrollbar { display: none; }
+        .topbar-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .topbar-btn:hover { background: rgba(255,255,255,0.2); }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Stats Cards */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .stat-icon.users { background: rgba(64,128,255,0.15); color: #4080FF; }
+        .stat-icon.pending { background: rgba(255,171,64,0.15); color: #ffab40; }
+        .stat-icon.names { background: rgba(76,175,80,0.15); color: #4caf50; }
+        .stat-icon.online { background: rgba(0,201,255,0.15); color: #00C9FF; }
+        .stat-info h4 { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 400; }
+        .stat-info .stat-number { font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--admin-card);
+            border-radius: 12px;
+            padding: 6px;
+            border: 1px solid var(--admin-border);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,201,255,0.3) transparent;
+        }
+        .tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+        .tabs::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .tabs::-webkit-scrollbar-thumb {
+            background: rgba(0,201,255,0.35);
+            border-radius: 4px;
+        }
+        .tabs::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,201,255,0.6);
+        }
+        .tab-button {
+            padding: 10px 18px;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-family: inherit;
+            border-radius: 8px;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .tab-button:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+        .tab-button.active {
+            color: white;
+            background: linear-gradient(135deg, #003d52, #005674);
+            box-shadow: 0 2px 8px rgba(0,86,116,0.3);
+        }
+        .tab-button .badge {
+            position: static;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,82,82,0.9);
+            color: white;
+            border-radius: 10px;
+            min-width: 20px;
+            height: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0 6px;
+        }
+
+        /* Table */
+        .table-wrapper {
+            border-radius: 14px;
+            border: 1px solid var(--admin-border);
+            background: var(--admin-card);
+            overflow-x: auto;
+            overflow-y: visible;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+            /* scrollbar styling */
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0,86,116,0.45) rgba(255,255,255,0.05);
+        }
+        .table-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+        .table-wrapper::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.03);
+            border-radius: 0 0 14px 14px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: rgba(0,86,116,0.5);
+            border-radius: 6px;
+        }
+        .table-wrapper::-webkit-scrollbar-thumb:hover {
+            background: rgba(0,201,255,0.6);
+        }
+
+        /* مؤشر التمرير الأفقي - يظهر ظل على الحافة اليمنى عند وجود محتوى */
+        .table-scroll-hint {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(0,86,116,0.06);
+            border-top: 1px solid var(--admin-border);
+            border-radius: 0 0 14px 14px;
+            animation: fadeIn 0.3s ease;
+        }
+        .table-scroll-hint.visible {
+            display: flex;
+        }
+        .table-scroll-hint i {
+            animation: swipeHint 1.5s ease-in-out infinite;
+            color: rgba(0,201,255,0.7);
+        }
+        @keyframes swipeHint {
+            0%, 100% { transform: translateX(0); opacity: 0.5; }
+            50% { transform: translateX(-6px); opacity: 1; }
+        }
+
+        .data-table {
+            min-width: 760px;
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: auto;
+        }
+        .data-table th {
+            background: rgba(0,86,116,0.08);
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 14px 16px;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .data-table td {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        .data-table tbody tr {
+            transition: background 0.15s;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .data-table tbody tr:last-child {
+            border-bottom: none;
+        }
+        .data-table tbody tr:hover {
+            background: rgba(0,86,116,0.07);
+        }
+
+        /* User info in table */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid var(--admin-border);
+        }
+        .username {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        /* Rank Badge */
+        .user-rank-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+        /* Status */
+        .status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .status-active { background: rgba(76,175,80,0.15); color: #4caf50; }
+        .status-inactive { background: rgba(255,82,82,0.15); color: #ff5252; }
+
+        /* Action Buttons */
+        .action-button {
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-family: inherit;
+            font-weight: 500;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 2px;
+        }
+        .action-button:not(:disabled):hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .btn-manage { background: linear-gradient(135deg, #003d52, #005674); }
+        .btn-send-msg { background: linear-gradient(135deg, #1565c0, #1976d2); }
+        .btn-approve { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+        .btn-reject, .btn-delete { background: linear-gradient(135deg, #c62828, #e53935); }
+
+        /* Search */
+        .search-bar { margin-bottom: 16px; }
+        .search-bar input {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--admin-bg);
+            border: 1px solid var(--admin-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.92rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        .search-bar input:focus {
+            outline: none;
+            border-color: rgba(0,86,116,0.4);
+        }
+
+        /* Settings Card */
+        .settings-card {
+            background: var(--admin-card);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--admin-border);
+            border-right: 4px solid var(--admin-accent);
+        }
+        .settings-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .settings-card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        /* Medals Grid */
+        .medals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+            border: 1px solid var(--admin-border);
+        }
+        .medal-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 6px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.02);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .medal-item:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); }
+        .medal-item.selected { border-color: #4caf50; background: rgba(76,175,80,0.1); }
+        .medal-item.user-has { border-color: #2196f3; background: rgba(33,150,243,0.1); }
+        .medal-item img { width: 36px; height: 36px; object-fit: contain; margin-bottom: 6px; }
+        .medal-item .medal-name { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.2; }
+        .medals-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+        .btn-add-medal { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+        .btn-remove-medal { background: linear-gradient(135deg, #c62828, #e53935); }
+        .medals-loading { text-align: center; padding: 16px; color: var(--text-muted); }
+        .medals-error { text-align: center; padding: 16px; color: #ff6b6b; background: rgba(255,107,107,0.08); border-radius: 8px; margin: 8px 0; }
+
+        /* Modal Improvements */
+        .modal-content {
+            background: var(--admin-card);
+            border-radius: 16px;
+            border: 1px solid var(--admin-border);
+            max-width: 550px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .modal-content h3 {
+            font-size: 1.1rem;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--admin-border);
+            margin-bottom: 16px;
+        }
+        .modal-body-scrollable {
+            overflow-y: auto;
+            max-height: 65vh;
+            padding-left: 8px;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--admin-border);
+            background: var(--admin-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: rgba(0,86,116,0.5);
+        }
+        .form-divider {
+            border: none;
+            border-top: 1px solid var(--admin-border);
+            margin: 16px 0;
+        }
+
+        /* Confirm Modal */
+        .confirm-modal-content { max-width: 420px; text-align: center; }
+        .confirm-modal-content h3 { border-bottom: none; text-align: center; }
+        .confirm-modal-content .modal-body { padding: 16px 20px; }
+        .confirm-modal-content .modal-body p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+        .confirm-modal-content .modal-footer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border-top: 1px solid var(--admin-border);
+        }
+        .confirm-btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+        #confirm-ok-btn { background: linear-gradient(135deg, #c62828, #e53935); color: white; }
+        #confirm-ok-btn:hover { filter: brightness(1.1); }
+        #confirm-cancel-btn { background: rgba(255,255,255,0.08); color: var(--text-secondary); }
+        #confirm-cancel-btn:hover { background: rgba(255,255,255,0.12); }
+
+        /* Empty state */
+        .empty-tab-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .empty-tab-msg i { font-size: 2rem; display: block; margin-bottom: 10px; opacity: 0.4; }
+
+        /* ===== تحسينات إضافية ===== */
+
+        /* ظل أيقوني يوضح أن هناك محتوى للتمرير (gradient fade على الحافة) */
+        .table-container {
+            position: relative;
+        }
+        .table-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 6px;
+            width: 40px;
+            background: linear-gradient(to left, transparent, rgba(34,37,46,0.85));
+            pointer-events: none;
+            border-radius: 14px 0 0 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .table-container.can-scroll-left::after {
+            opacity: 1;
+        }
+        .table-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 6px;
+            width: 40px;
+            background: linear-gradient(to right, transparent, rgba(34,37,46,0.85));
+            pointer-events: none;
+            border-radius: 0 14px 14px 0;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .table-container.can-scroll-right::before {
+            opacity: 1;
+        }
+
+        /* تحسين مظهر الإجراءات */
+        .actions-cell {
+            display: flex;
+            gap: 4px;
+            flex-wrap: nowrap;
+            align-items: center;
+        }
+
+        /* تحسين شريط البحث */
+        .search-bar {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .search-bar::before {
+            content: '\f002';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            font-size: 0.85rem;
+        }
+        .search-bar input {
+            padding-right: 40px !important;
+        }
+
+        /* تحسين visual للـ user-rank-badge - حجم ثابت */
+        .user-rank-badge {
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Loading skeleton للجداول */
+        .table-skeleton {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .skeleton-row {
+            height: 44px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.07) 50%, rgba(255,255,255,0.03) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* تحسين زر التحديث / reload */
+        .reload-btn {
+            background: rgba(0,86,116,0.15);
+            border: 1px solid rgba(0,86,116,0.3);
+            color: rgba(0,201,255,0.8);
+            border-radius: 8px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+        .reload-btn:hover {
+            background: rgba(0,86,116,0.25);
+            color: rgba(0,201,255,1);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .admin-topbar { padding: 12px 16px; }
+            .admin-topbar-title { font-size: 1.05rem; }
+            .admin-topbar-title span { display: none; }
+            .topbar-btn span { display: none; }
+            .container { padding: 16px 12px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-card { padding: 14px; }
+            .stat-icon { width: 40px; height: 40px; font-size: 1rem; }
+            .stat-info .stat-number { font-size: 1.3rem; }
+            .tabs { gap: 2px; padding: 4px; flex-wrap: nowrap; }
+            .tab-button { padding: 8px 12px; font-size: 0.82rem; }
+            .data-table { min-width: 640px; }
+            .data-table th { padding: 12px 12px; font-size: 0.8rem; }
+            .data-table td { padding: 10px 12px; font-size: 0.85rem; }
+            .modal-content { width: 95%; padding: 20px; }
+            .action-button { padding: 5px 10px; font-size: 0.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .stat-card { padding: 12px; gap: 10px; }
+            .stat-icon { width: 36px; height: 36px; font-size: 0.9rem; border-radius: 8px; }
+            .stat-info h4 { font-size: 0.75rem; }
+            .stat-info .stat-number { font-size: 1.1rem; }
+            .data-table { min-width: 540px; }
+            .user-avatar { width: 32px; height: 32px; border-radius: 8px; }
+            .username { font-size: 0.85rem; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="admin-topbar">
+    <div class="admin-topbar-title">
+        <i class="fas fa-shield-halved"></i>
+        <span>لوحة تحكم الإدارة</span>
+    </div>
+    <div class="admin-topbar-actions">
+        <a href="complaints_viewer.html" class="topbar-btn"><i class="fas fa-gavel"></i> <span>الشكاوي</span></a>
+        <a href="index.html" class="topbar-btn"><i class="fas fa-home"></i> <span>الرئيسية</span></a>
+    </div>
+</div>
+
+<div id="notification-area"></div>
+
+<div class="container">
+    <!-- Stats Row -->
+    <div class="stats-row" id="stats-row">
+        <div class="stat-card">
+            <div class="stat-icon users"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h4>إجمالي الأعضاء</h4>
+                <div class="stat-number" id="stat-total-users">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon pending"><i class="fas fa-user-clock"></i></div>
+            <div class="stat-info">
+                <h4>طلبات التفعيل</h4>
+                <div class="stat-number" id="stat-pending">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon names"><i class="fas fa-id-card"></i></div>
+            <div class="stat-info">
+                <h4>طلبات تغيير الاسم</h4>
+                <div class="stat-number" id="stat-name-changes">0</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon online"><i class="fas fa-circle-check"></i></div>
+            <div class="stat-info">
+                <h4>الأعضاء النشطين</h4>
+                <div class="stat-number" id="stat-active">0</div>
+            </div>
+        </div>
+    </div>
+
+    <main id="admin-panel" style="display: none;">
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="users-tab"><i class="fas fa-users"></i> المستخدمون</button>
+            <button class="tab-button" data-tab="requests-tab"><i class="fas fa-user-check"></i> طلبات التفعيل <span class="badge" id="requests-badge">0</span></button>
+            <button class="tab-button" data-tab="name-changes-tab"><i class="fas fa-id-card"></i> تغيير الاسم <span class="badge" id="name-changes-badge">0</span></button>
+            <button class="tab-button" data-tab="purchases-tab"><i class="fas fa-cart-shopping"></i> طلبات الشراء <span class="badge" id="purchases-badge">0</span></button>
+            <button class="tab-button" data-tab="general-tab"><i class="fas fa-cogs"></i> إعدادات عامة</button>
+        </nav>
+
+        <div id="users-tab" class="tab-content active">
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap;">
+                <div class="search-bar" style="flex:1; min-width:200px; margin-bottom:0;">
+                    <input type="text" id="user-search-input" placeholder="ابحث عن مستخدم بالاسم...">
+                </div>
+                <button class="reload-btn" id="reload-users-btn" title="تحديث القائمة">
+                    <i class="fas fa-sync-alt"></i> تحديث
+                </button>
+            </div>
+            <div class="table-container" id="users-table-container">
+                <div class="table-wrapper" id="users-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المستخدم</th>
+                                <th>الرتبة</th>
+                                <th>الرسائل</th>
+                                <th>الإعجابات</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-list"></tbody>
+                    </table>
+                </div>
+                <div class="table-scroll-hint" id="users-scroll-hint">
+                    <i class="fas fa-arrows-left-right"></i>
+                    <span>اسحب يميناً أو يساراً لرؤية المزيد</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="requests-tab" class="tab-content">
+            <div class="table-container" id="requests-table-container">
+                <div class="table-wrapper" id="requests-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المستخدم</th>
+                                <th>تاريخ التسجيل</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requests-list"></tbody>
+                    </table>
+                </div>
+                <div class="table-scroll-hint" id="requests-scroll-hint">
+                    <i class="fas fa-arrows-left-right"></i>
+                    <span>اسحب يميناً أو يساراً لرؤية المزيد</span>
+                </div>
+            </div>
+            <p id="no-requests-message" class="empty-tab-msg" style="display:none;"><i class="fas fa-check-circle"></i>لا توجد طلبات تفعيل حالياً</p>
+        </div>
+
+        <div id="name-changes-tab" class="tab-content">
+            <div class="table-container" id="name-changes-table-container">
+                <div class="table-wrapper" id="name-changes-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المستخدم الحالي</th>
+                                <th>الاسم الجديد</th>
+                                <th>السبب</th>
+                                <th>التاريخ</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="name-changes-list"></tbody>
+                    </table>
+                </div>
+                <div class="table-scroll-hint" id="name-changes-scroll-hint">
+                    <i class="fas fa-arrows-left-right"></i>
+                    <span>اسحب يميناً أو يساراً لرؤية المزيد</span>
+                </div>
+            </div>
+            <p id="no-name-changes-message" class="empty-tab-msg" style="display:none;"><i class="fas fa-check-circle"></i>لا توجد طلبات تغيير اسم حالياً</p>
+        </div>
+
+        <div id="purchases-tab" class="tab-content">
+            <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+                <div class="search-bar" style="flex:1;min-width:200px;margin-bottom:0">
+                    <input type="text" id="purchase-search-input" placeholder="ابحث باسم المنتج أو المشتري...">
+                </div>
+                <select id="purchase-status-filter" style="background:rgba(0,0,0,0.32);border:1px solid var(--border-color);border-radius:8px;padding:8px 12px;color:var(--text-primary);font-family:inherit">
+                    <option value="all">كل الحالات</option>
+                    <option value="pending" selected>قيد المراجعة</option>
+                    <option value="approved">مقبولة</option>
+                    <option value="rejected">مرفوضة</option>
+                </select>
+                <button class="reload-btn" id="reload-purchases-btn" title="تحديث القائمة">
+                    <i class="fas fa-sync-alt"></i> تحديث
+                </button>
+            </div>
+            <div class="table-container" id="purchases-table-container">
+                <div class="table-wrapper" id="purchases-table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>المشتري</th>
+                                <th>السعر</th>
+                                <th>التواصل</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchases-list"></tbody>
+                    </table>
+                </div>
+                <div class="table-scroll-hint" id="purchases-scroll-hint">
+                    <i class="fas fa-arrows-left-right"></i>
+                    <span>اسحب يميناً أو يساراً لرؤية المزيد</span>
+                </div>
+            </div>
+            <p id="no-purchases-message" class="empty-tab-msg" style="display:none"><i class="fas fa-cart-shopping"></i> لا توجد طلبات شراء حالياً</p>
+        </div>
+
+        <div id="general-tab" class="tab-content">
+            <div class="settings-card">
+                <h4><i class="fas fa-exclamation-triangle" style="color: var(--error-color);"></i> إجراءات خطيرة</h4>
+                <p>هذه الإجراءات لا يمكن التراجع عنها. يرجى توخي الحذر الشديد.</p>
+                <button class="action-button btn-delete" id="delete-all-messages-btn" disabled><i class="fas fa-trash-alt"></i> حذف كل الرسائل</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Management Modal -->
+<div class="modal" id="manage-user-modal">
+    <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3 id="manage-modal-title"><i class="fas fa-user-cog"></i> إدارة المستخدم</h3>
+        <div class="modal-body-scrollable">
+            <form id="manage-user-form">
+                <input type="hidden" name="username" id="manage-username">
+                <div class="form-group">
+                    <label for="punishment-type"><i class="fas fa-gavel"></i> نوع الإجراء</label>
+                    <select name="type" id="punishment-type" disabled>
+                        <option value="unmute">فك الكتم</option>
+                        <option value="unban">فك الحظر</option>
+                        <option value="mute">كتم</option>
+                        <option value="ban">حظر</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="punishment-duration">المدة (بالساعات، 0 = دائم)</label>
+                    <input type="number" name="duration" id="punishment-duration" value="24" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="punishment-reason">السبب</label>
+                    <textarea name="reason" id="punishment-reason" rows="3" required placeholder="اكتب سبب الإجراء..."></textarea>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-group">
+                    <label for="user-rank"><i class="fas fa-star"></i> تغيير الرتبة</label>
+                    <select name="rank" id="user-rank" disabled>
+                        <optgroup label="الرتب الأساسية">
+                            <option value="0">عضو</option>
+                            <option value="9">فريق الدعم الفني</option>
+                        </optgroup>
+                        <optgroup label="رتب تكريمية">
+                            <option value="22">VIP (متوهج بشرارات نار)</option>
+                        </optgroup>
+                        <optgroup label="رتب القادة والمنظمات">
+                            <option value="5">قائد شرطة لوس سانتوس</option>
+                            <option value="6">قائد الـ FBI</option>
+                            <option value="15">مسؤول العصابات</option>
+                            <option value="16">مسؤول المنظمات</option>
+                        </optgroup>
+                        <optgroup label="قادة العصابات">
+                            <option value="17">قائد عصابة Vagos</option>
+                            <option value="18">قائد عصابة Ballas</option>
+                            <option value="19">قائد عصابة Rifa</option>
+                            <option value="20">قائد عصابة Grove Street</option>
+                            <option value="21">قائد عصابة Varrios Los Aztecas</option>
+                        </optgroup>
+                        <optgroup label="رتب إدارية">
+                            <option value="8">إدارة المنتدى</option>
+                            <option value="10">فريق الإدارة الرسمي</option>
+                            <option value="11">أدمن السيرفر</option>
+                            <option value="12">مساعد الإدارة العامة</option>
+                            <option value="13">مسؤول الإدارة العامة</option>
+                            <option value="14">طاقم الإدارة العلوي</option>
+                        </optgroup>
+                        <optgroup label="رتب عليا (للمالك فقط)">
+                            <option value="7">مبرمج السيرفر</option>
+                            <option value="4">مالك السيرفر</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-group">
+                    <label for="user-effect"><i class="fas fa-wand-magic-sparkles"></i> إضافة إيفكت</label>
+                    <select name="effect_id" id="user-effect" disabled>
+                        <option value="">بدون إيفكت</option>
+                        <option value="effect_01">إيفكت النار الأبيض</option>
+                        <option value="effect_golden">إيفكت الذهبي</option>
+                        <option value="effect_minecraft">إيفكت ماين كرافت</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="effect-duration">مدة الإيفكت (بالساعات، 0 = دائم)</label>
+                    <input type="number" name="effect_duration" id="effect-duration" value="24" min="0">
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-group">
+                    <label><i class="fas fa-medal"></i> إدارة المداليات</label>
+                    <div id="medals-container">
+                        <div id="medals-loading" class="medals-loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> جاري تحميل المداليات...
+                        </div>
+                        <div id="medals-error" class="medals-error" style="display: none;">فشل في تحميل المداليات.</div>
+                        <div class="medals-grid" id="medals-grid"></div>
+                        <div class="medals-actions">
+                            <button type="button" class="action-button btn-add-medal" id="add-medal-btn" disabled><i class="fas fa-plus"></i> إضافة</button>
+                            <button type="button" class="action-button btn-remove-medal" id="remove-medal-btn" disabled><i class="fas fa-minus"></i> إزالة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="form-divider">
+
+                <div class="form-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="submit" class="action-button btn-manage" style="flex:1;justify-content:center;"><i class="fas fa-check"></i> تطبيق الإجراءات</button>
+                    <button type="button" class="action-button btn-delete" id="delete-user-btn"><i class="fas fa-user-slash"></i> حذف الحساب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Send Message Modal -->
+<div class="modal" id="send-message-modal">
+    <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3 id="send-message-modal-title"><i class="fas fa-paper-plane"></i> إرسال رسالة</h3>
+        <div class="modal-body">
+            <form id="send-message-form">
+                <input type="hidden" name="username" id="send-message-username">
+                <div class="form-group">
+                    <label for="message-text-content">نص الرسالة</label>
+                    <textarea name="message" id="message-text-content" rows="5" required placeholder="اكتب رسالتك هنا..."></textarea>
+                </div>
+                <button type="submit" class="action-button btn-send-msg" style="width:100%;justify-content:center;"><i class="fas fa-paper-plane"></i> إرسال</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Purchase Review Modal -->
+<div class="modal" id="purchase-review-modal">
+    <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3 id="purchase-review-title"><i class="fas fa-cart-shopping"></i> مراجعة طلب شراء</h3>
+        <div class="modal-body">
+            <input type="hidden" id="purchase-review-id">
+            <input type="hidden" id="purchase-review-action">
+            <div id="purchase-review-summary" style="background:rgba(0,0,0,0.28);border:1px solid var(--border-color);border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:0.92rem;line-height:1.85"></div>
+            <div class="form-group">
+                <label for="purchase-review-note" id="purchase-review-note-label">ملاحظة (تظهر للمشتري)</label>
+                <textarea id="purchase-review-note" rows="4" placeholder="اكتب رسالة موجزة (اختيارية عند القبول، مهمة عند الرفض)..." maxlength="1500"></textarea>
+            </div>
+            <button id="purchase-review-submit" type="button" class="action-button" style="width:100%;justify-content:center"><i class="fas fa-check"></i> تأكيد</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal" id="confirm-modal">
+    <div class="modal-content confirm-modal-content">
+        <h3 id="confirm-title"><i class="fas fa-exclamation-circle"></i> تأكيد</h3>
+        <div class="modal-body">
+            <p id="confirm-text"></p>
+        </div>
+        <div class="modal-footer">
+            <button id="confirm-cancel-btn" class="confirm-btn">إلغاء</button>
+            <button id="confirm-ok-btn" class="confirm-btn">تأكيد</button>
+        </div>
+    </div>
+</div>
+
+<script src="rank_glow_system.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Elements ---
+    const getEl = (id) => document.getElementById(id);
+    const queryAll = (selector) => document.querySelectorAll(selector);
+    const adminPanel = getEl('admin-panel');
+    const tabs = queryAll('.tab-button');
+    const tabContents = queryAll('.tab-content');
+    const usersListBody = getEl('users-list');
+    const requestsListBody = getEl('requests-list');
+    const nameChangesListBody = getEl('name-changes-list');
+    const requestsBadge = getEl('requests-badge');
+    const nameChangesBadge = getEl('name-changes-badge');
+    const userSearchInput = getEl('user-search-input');
+    const manageUserModal = getEl('manage-user-modal');
+    const manageUserForm = getEl('manage-user-form');
+    const sendMessageModal = getEl('send-message-modal');
+    const sendMessageForm = getEl('send-message-form');
+    const confirmModal = getEl('confirm-modal');
+
+    // --- State ---
+    let state = {
+        currentUserRank: 0,
+        currentUserPermissionLevel: 0,
+        allUsersData: [],
+        confirmCallback: null,
+        allMedals: [],
+        selectedMedals: new Set(),
+        currentUserMedals: [],
+        medalsEnabled: false,
+    };
+
+    // --- Helpers ---
+    // Use centralized rank system from rank_glow_system.js
+    function getRankInfo(rank) {
+        const info = getRankGlowInfo(rank);
+        return {
+            name: info.name,
+            icon: info.icon,
+            style: info.badgeStyle,
+            nameColor: info.nameColor,
+            textGlow: info.textGlow
+        };
+    }
+
+    function getPermissionLevel(rank) {
+        const rankId = parseInt(rank, 10);
+        switch (rankId) {
+            case 4: return 6;
+            case 7: return 5;
+            case 14: return 4;
+            case 13: return 3;
+            case 12: case 15: case 16: return 2;
+            case 10: case 11: case 8: return 1;
+            default: return 0;
+        }
+    }
+
+    async function apiCall(formData, endpoint = 'admin_api.php') {
+        try {
+            const response = await fetch(endpoint, { method: 'POST', body: formData });
+            if (!response.ok) return { success: false, message: 'خطأ في استجابة الخادم.' };
+            return await response.json();
+        } catch (error) {
+            console.error('API Error:', error);
+            return { success: false, message: 'خطأ بالاتصال بالخادم.' };
+        }
+    }
+
+    function showNotification(message, type = 'success', duration = 4000) {
+        const notificationArea = getEl('notification-area');
+        const notif = document.createElement('div');
+        notif.className = `notification ${type}`;
+        notif.textContent = message;
+        notificationArea.appendChild(notif);
+        setTimeout(() => notif.classList.add('show'), 10);
+        setTimeout(() => {
+            notif.classList.remove('show');
+            notif.addEventListener('transitionend', () => notif.remove());
+        }, duration);
+    }
+
+    function showConfirmModal(text, callback) {
+        getEl('confirm-text').textContent = text;
+        state.confirmCallback = callback;
+        confirmModal.classList.add('active');
+    }
+
+    // --- Stats Update ---
+    function updateStats() {
+        const total = state.allUsersData.length;
+        const active = state.allUsersData.filter(u => u.is_active).length;
+        getEl('stat-total-users').textContent = total;
+        getEl('stat-active').textContent = active;
+    }
+
+    // --- Render Functions ---
+    function renderUsersTable(users) {
+        usersListBody.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+
+        users.forEach(user => {
+            const row = document.createElement('tr');
+            const rankInfo = getRankInfo(user.admin_rank || 0);
+            const statusText = user.is_active ? 'نشط' : 'غير مفعل';
+            const statusClass = user.is_active ? 'status-active' : 'status-inactive';
+
+            // Apply rank color to username
+            const nameStyle = `color: ${rankInfo.nameColor}; text-shadow: ${rankInfo.textGlow}; font-weight: 600;`;
+
+            row.innerHTML = `
+                <td>
+                    <div class="user-info">
+                        <img src="${user.avatar || 'uploads/avatars/default.jpg'}" alt="" class="user-avatar" onerror="this.src='uploads/avatars/default.png'">
+                        <span class="username" style="${nameStyle}">${user.username}</span>
+                    </div>
+                </td>
+                <td><span class="user-rank-badge" style="${rankInfo.style}"><i class="fas ${rankInfo.icon}"></i> ${rankInfo.name}</span></td>
+                <td>${user.message_count || 0}</td>
+                <td>${user.likes_received || 0}</td>
+                <td><span class="status ${statusClass}">${statusText}</span></td>
+                <td>
+                    <button class="action-button btn-manage" onclick="openManageModal('${user.username}')"><i class="fas fa-cog"></i> إدارة</button>
+                    <button class="action-button btn-send-msg" onclick="openSendMessageModal('${user.username}')"><i class="fas fa-envelope"></i> رسالة</button>
+                </td>
+            `;
+            fragment.appendChild(row);
+        });
+
+        usersListBody.appendChild(fragment);
+    }
+
+    function renderRequestsTable(requests) {
+        requestsListBody.innerHTML = '';
+        const noRequestsMsg = getEl('no-requests-message');
+
+        if (requests.length === 0) {
+            noRequestsMsg.style.display = 'block';
+            return;
+        }
+
+        noRequestsMsg.style.display = 'none';
+        requests.forEach(request => {
+            const row = document.createElement('tr');
+            const registrationDate = new Date(request.registration_timestamp * 1000).toLocaleDateString('ar-SA');
+
+            row.innerHTML = `
+                <td>
+                    <div class="user-info">
+                        <img src="${request.avatar || 'uploads/avatars/default.jpg'}" alt="" class="user-avatar" onerror="this.src='uploads/avatars/default.png'">
+                        <span class="username">${request.username}</span>
+                    </div>
+                </td>
+                <td>${registrationDate}</td>
+                <td>
+                    <button class="action-button btn-approve" onclick="processActivation('${request.username}', 'approve')"><i class="fas fa-check"></i> قبول</button>
+                    <button class="action-button btn-reject" onclick="processActivation('${request.username}', 'reject')"><i class="fas fa-times"></i> رفض</button>
+                </td>
+            `;
+            requestsListBody.appendChild(row);
+        });
+    }
+
+    function renderNameChangesTable(requests) {
+        nameChangesListBody.innerHTML = '';
+        const noRequestsMsg = getEl('no-name-changes-message');
+
+        if (requests.length === 0) {
+            noRequestsMsg.style.display = 'block';
+            return;
+        }
+
+        noRequestsMsg.style.display = 'none';
+        requests.forEach(request => {
+            const row = document.createElement('tr');
+            const requestDate = new Date(request.timestamp * 1000).toLocaleDateString('ar-SA');
+
+            row.innerHTML = `
+                <td>${request.username}</td>
+                <td><strong>${request.new_name}</strong></td>
+                <td>${request.reason || 'لا يوجد'}</td>
+                <td>${requestDate}</td>
+                <td>
+                    <button class="action-button btn-approve" onclick="processNameChange('${request.id}', 'approve')"><i class="fas fa-check"></i> قبول</button>
+                    <button class="action-button btn-reject" onclick="processNameChange('${request.id}', 'reject')"><i class="fas fa-times"></i> رفض</button>
+                </td>
+            `;
+            nameChangesListBody.appendChild(row);
+        });
+    }
+
+    // --- Modal Functions ---
+    window.openManageModal = async (username) => {
+        const user = state.allUsersData.find(u => u.username === username);
+        if (!user) return;
+
+        getEl('manage-modal-title').innerHTML = `<i class="fas fa-user-cog"></i> إدارة: ${username}`;
+        getEl('manage-username').value = username;
+        getEl('user-rank').value = user.admin_rank || 0;
+        getEl('punishment-reason').value = '';
+        getEl('punishment-duration').value = 24;
+        getEl('effect-duration').value = 24;
+        state.selectedMedals.clear();
+
+        if (state.medalsEnabled) {
+            await loadUserMedals(username);
+        }
+
+        manageUserModal.classList.add('active');
+    };
+
+    window.openSendMessageModal = (username) => {
+        getEl('send-message-modal-title').innerHTML = `<i class="fas fa-paper-plane"></i> إرسال رسالة إلى: ${username}`;
+        getEl('send-message-username').value = username;
+        getEl('message-text-content').value = '';
+        sendMessageModal.classList.add('active');
+    };
+
+    // --- Action Functions ---
+    window.processActivation = (username, decision) => {
+        const actionText = decision === 'approve' ? 'تفعيل' : 'رفض';
+        showConfirmModal(`هل أنت متأكد من ${actionText} حساب ${username}؟`, async () => {
+            const formData = new FormData();
+            formData.append('action', 'process_activation');
+            formData.append('username', username);
+            formData.append('decision', decision);
+
+            const result = await apiCall(formData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+
+            if (result.success) {
+                loadPendingUsers();
+                loadAllUsers();
+            }
+        });
+    };
+
+    window.processNameChange = (requestId, decision) => {
+        const actionText = decision === 'approve' ? 'قبول' : 'رفض';
+        showConfirmModal(`هل أنت متأكد من ${actionText} طلب تغيير الاسم؟`, async () => {
+            const formData = new FormData();
+            formData.append('action', 'process_name_change');
+            formData.append('request_id', requestId);
+            formData.append('decision', decision);
+            if (decision === 'reject') {
+                const reason = prompt('سبب الرفض:') || 'غير مطابق للشروط';
+                formData.append('reason', reason);
+            }
+
+            const result = await apiCall(formData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+
+            if (result.success) {
+                loadNameChangeRequests();
+                loadAllUsers();
+            }
+        });
+    };
+
+    // --- Core Functions ---
+    async function checkAdminSession() {
+        const formData = new FormData();
+        formData.append('action', 'check_session');
+        const result = await apiCall(formData, 'auth.php');
+
+        if (result.success && result.data?.admin_rank > 0) {
+            state.currentUserRank = parseInt(result.data.admin_rank, 10);
+            state.currentUserPermissionLevel = getPermissionLevel(state.currentUserRank);
+
+            if (state.currentUserPermissionLevel < 1) {
+                document.body.innerHTML = '<div style="text-align:center;padding:80px 20px;font-size:1.3rem;color:#8A919F;">غير مصرح لك بالدخول إلى هذه الصفحة.</div>';
+                return;
+            }
+
+            adminPanel.style.display = 'block';
+
+            getEl('user-rank').disabled = state.currentUserPermissionLevel < 2;
+            getEl('punishment-type').disabled = state.currentUserPermissionLevel < 2;
+            getEl('user-effect').disabled = state.currentUserPermissionLevel < 2;
+            getEl('delete-all-messages-btn').disabled = state.currentUserPermissionLevel < 6;
+
+            loadAllData();
+            await initializeMedalsSystem();
+        } else {
+            document.body.innerHTML = '<div style="text-align:center;padding:80px 20px;font-size:1.3rem;color:#8A919F;">غير مصرح لك بالدخول إلى هذه الصفحة.</div>';
+        }
+    }
+
+    function loadAllData() {
+        loadAllUsers();
+        loadPendingUsers();
+        loadNameChangeRequests();
+        loadPurchaseRequests();
+    }
+
+    // ===== Purchase Requests =====
+    const PURCHASES_STATE = {
+        items: [],
+        search: '',
+        statusFilter: 'pending',
+    };
+
+    async function shopApi(action, params = {}, isList = false) {
+        const fd = new FormData();
+        fd.append('action', action);
+        Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+        try {
+            const r = await fetch('shop_api.php' + (isList ? `?action=${encodeURIComponent(action)}` : ''), {
+                method: isList ? 'GET' : 'POST',
+                body:   isList ? null : fd,
+                credentials: 'same-origin',
+            });
+            if (!r.ok) return { success:false, message:'خطأ في الخادم' };
+            return await r.json();
+        } catch (_) { return { success:false, message:'خطأ في الاتصال' }; }
+    }
+
+    function fmtPurchaseTime(ts) {
+        if (!ts) return '';
+        const d = Date.now() - ts*1000;
+        if (d < 60_000) return 'الآن';
+        if (d < 3600_000) return `منذ ${Math.floor(d/60_000)}د`;
+        if (d < 86400_000) return `منذ ${Math.floor(d/3600_000)}س`;
+        if (d < 7*86400_000) return `منذ ${Math.floor(d/86400_000)} يوم`;
+        try { return new Date(ts*1000).toLocaleDateString('ar-EG'); } catch (_) { return ''; }
+    }
+
+    function escAdmin(s) {
+        return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function renderPurchasesTable() {
+        const body = getEl('purchases-list');
+        const empty = getEl('no-purchases-message');
+        const wrapper = getEl('purchases-table-wrapper');
+        if (!body) return;
+
+        const q = PURCHASES_STATE.search.trim().toLowerCase();
+        const list = PURCHASES_STATE.items.filter(p => {
+            if (PURCHASES_STATE.statusFilter !== 'all' && (p.status || 'pending') !== PURCHASES_STATE.statusFilter) return false;
+            if (q && !`${p.item_name || ''} ${p.author || ''}`.toLowerCase().includes(q)) return false;
+            return true;
+        });
+
+        body.innerHTML = '';
+        if (list.length === 0) {
+            empty.style.display = 'flex';
+            wrapper.style.display = 'none';
+            return;
+        }
+        empty.style.display = 'none';
+        wrapper.style.display = '';
+
+        const fragment = document.createDocumentFragment();
+        list.forEach(p => {
+            const tr = document.createElement('tr');
+            const status = p.status || 'pending';
+            const statusBadge = {
+                pending:  '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,193,7,0.18);color:#f7d870;border:1px solid rgba(255,193,7,0.30);font-size:0.78rem;font-weight:700"><i class="fas fa-hourglass-half"></i> قيد المراجعة</span>',
+                approved: '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(46,204,113,0.18);color:#6ddc8e;border:1px solid rgba(46,204,113,0.30);font-size:0.78rem;font-weight:700"><i class="fas fa-check"></i> مقبول</span>',
+                rejected: '<span style="display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,82,82,0.18);color:#ff8a8a;border:1px solid rgba(255,82,82,0.30);font-size:0.78rem;font-weight:700"><i class="fas fa-xmark"></i> مرفوض</span>',
+            }[status] || '';
+
+            const reviewActions = status === 'pending' ? `
+                <button class="action-button" style="background:linear-gradient(135deg,#43a047,#1b5e20);color:#fff" data-purchase-action="approve" data-purchase-id="${escAdmin(p.id)}"><i class="fas fa-check"></i> قبول</button>
+                <button class="action-button btn-delete" data-purchase-action="reject" data-purchase-id="${escAdmin(p.id)}"><i class="fas fa-xmark"></i> رفض</button>
+            ` : `
+                ${p.review_note ? `<div style="font-size:0.82rem;color:var(--text-secondary);max-width:300px;line-height:1.6"><strong style="color:var(--text-primary)">ملاحظة:</strong> ${escAdmin(p.review_note)}</div>` : '<span style="font-size:0.82rem;color:var(--text-muted)">— لا توجد ملاحظة —</span>'}
+            `;
+
+            const deleteAct = `<button class="action-button btn-delete" data-purchase-action="delete" data-purchase-id="${escAdmin(p.id)}" title="حذف الطلب"><i class="fas fa-trash"></i></button>`;
+
+            tr.innerHTML = `
+                <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <div style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#f9a825,#c98a00);color:#1a1100"><i class="fas ${escAdmin(p.item_icon || 'fa-cube')}"></i></div>
+                        <div>
+                            <div style="font-weight:700">${escAdmin(p.item_name || '—')}</div>
+                            <div style="font-size:0.74rem;color:var(--text-muted)">#${escAdmin((p.item_id || '').slice(-6))}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div style="display:flex;align-items:center;gap:10px">
+                        <img src="${escAdmin(p.author_avatar || 'uploads/avatars/default_new.jpeg')}" onerror="this.src='uploads/avatars/default_new.jpeg'" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover">
+                        <div>
+                            <div style="font-weight:700">${escAdmin(p.author || '')}</div>
+                        </div>
+                    </div>
+                </td>
+                <td><span style="display:inline-flex;align-items:center;gap:5px;color:#ffe082;font-weight:800"><i class="fas fa-coins"></i> ${Number(p.price||0).toLocaleString('ar-EG')} $</span></td>
+                <td><div style="font-size:0.85rem;color:var(--text-secondary);max-width:200px;word-break:break-word">${escAdmin(p.contact || '—')}</div>${p.message ? `<div style="font-size:0.78rem;color:var(--text-muted);margin-top:3px;max-width:200px;word-break:break-word">${escAdmin(p.message)}</div>` : ''}</td>
+                <td>${statusBadge}</td>
+                <td><span style="font-size:0.82rem;color:var(--text-muted)">${escAdmin(fmtPurchaseTime(p.created_at))}</span>${p.reviewed_at ? `<div style="font-size:0.74rem;color:var(--text-muted);margin-top:2px">راجع: ${escAdmin(p.reviewer || '')} ${escAdmin(fmtPurchaseTime(p.reviewed_at))}</div>` : ''}</td>
+                <td><div style="display:flex;gap:5px;flex-wrap:wrap">${reviewActions}${deleteAct}</div></td>
+            `;
+            fragment.appendChild(tr);
+        });
+        body.appendChild(fragment);
+    }
+
+    async function loadPurchaseRequests() {
+        const r = await shopApi('list_requests', { status: 'all' }, true);
+        if (!r.success) return;
+        PURCHASES_STATE.items = r.data.requests || [];
+        const pending = PURCHASES_STATE.items.filter(p => (p.status || 'pending') === 'pending').length;
+        const badge = getEl('purchases-badge');
+        if (badge) {
+            badge.textContent = pending;
+            badge.style.display = pending > 0 ? 'inline-flex' : 'none';
+        }
+        renderPurchasesTable();
+    }
+
+    function openPurchaseReviewModal(p, action) {
+        getEl('purchase-review-id').value = p.id;
+        getEl('purchase-review-action').value = action;
+        getEl('purchase-review-title').innerHTML = action === 'approve'
+            ? '<i class="fas fa-check"></i> الموافقة على طلب الشراء'
+            : '<i class="fas fa-xmark"></i> رفض طلب الشراء';
+        getEl('purchase-review-note-label').textContent = action === 'approve'
+            ? 'ملاحظة (تظهر للمشتري) — اختيارية'
+            : 'سبب الرفض (يظهر للمشتري) *';
+        getEl('purchase-review-note').value = '';
+        getEl('purchase-review-summary').innerHTML = `
+            <div><strong>المنتج:</strong> ${escAdmin(p.item_name || '')}</div>
+            <div><strong>السعر:</strong> ${Number(p.price||0).toLocaleString('ar-EG')} $</div>
+            <div><strong>المشتري:</strong> ${escAdmin(p.author || '')}</div>
+            <div><strong>التواصل:</strong> ${escAdmin(p.contact || '—')}</div>
+            ${p.message ? `<div><strong>رسالة:</strong> ${escAdmin(p.message)}</div>` : ''}
+        `;
+        const submitBtn = getEl('purchase-review-submit');
+        submitBtn.className = action === 'approve' ? 'action-button' : 'action-button btn-delete';
+        submitBtn.style.background = action === 'approve' ? 'linear-gradient(135deg,#43a047,#1b5e20)' : '';
+        submitBtn.innerHTML = action === 'approve'
+            ? '<i class="fas fa-check"></i> الموافقة وإرسال إشعار'
+            : '<i class="fas fa-xmark"></i> رفض وإرسال إشعار';
+        getEl('purchase-review-modal').classList.add('active');
+    }
+    function closePurchaseReviewModal() {
+        getEl('purchase-review-modal').classList.remove('active');
+    }
+    function bindPurchaseEvents() {
+        const search = getEl('purchase-search-input');
+        const status = getEl('purchase-status-filter');
+        const reload = getEl('reload-purchases-btn');
+        const submit = getEl('purchase-review-submit');
+        const modal  = getEl('purchase-review-modal');
+
+        if (search) search.addEventListener('input', () => { PURCHASES_STATE.search = search.value; renderPurchasesTable(); });
+        if (status) status.addEventListener('change', () => { PURCHASES_STATE.statusFilter = status.value; renderPurchasesTable(); });
+        if (reload) reload.addEventListener('click', async () => {
+            const ic = reload.querySelector('i');
+            if (ic) ic.classList.add('fa-spin');
+            await loadPurchaseRequests();
+            setTimeout(() => { if (ic) ic.classList.remove('fa-spin'); }, 350);
+        });
+
+        // delegate for table action buttons
+        const tableBody = getEl('purchases-list');
+        if (tableBody) tableBody.addEventListener('click', async (e) => {
+            const btn = e.target.closest('[data-purchase-action]');
+            if (!btn) return;
+            const id = btn.getAttribute('data-purchase-id');
+            const act = btn.getAttribute('data-purchase-action');
+            const p = PURCHASES_STATE.items.find(x => x.id === id);
+            if (!p) return;
+            if (act === 'approve' || act === 'reject') {
+                openPurchaseReviewModal(p, act);
+            } else if (act === 'delete') {
+                showConfirmModal('هل تريد حذف هذا الطلب نهائياً؟', async () => {
+                    const r = await shopApi('delete_request', { id });
+                    showNotification(r.message || (r.success ? 'تم الحذف' : 'فشل'), r.success ? 'success' : 'error');
+                    if (r.success) await loadPurchaseRequests();
+                });
+            }
+        });
+
+        // Modal close
+        if (modal) modal.querySelectorAll('.modal-close').forEach(el => el.addEventListener('click', closePurchaseReviewModal));
+
+        // Submit
+        if (submit) submit.addEventListener('click', async () => {
+            const id     = getEl('purchase-review-id').value;
+            const action = getEl('purchase-review-action').value;
+            const note   = getEl('purchase-review-note').value.trim();
+            if (action === 'reject' && note.length < 5) {
+                showNotification('يرجى ذكر سبب الرفض (5 أحرف على الأقل)', 'error');
+                return;
+            }
+            const r = await shopApi(action === 'approve' ? 'approve_request' : 'reject_request', { id, note });
+            showNotification(r.message || (r.success ? 'تم' : 'فشل'), r.success ? 'success' : 'error');
+            if (r.success) {
+                closePurchaseReviewModal();
+                await loadPurchaseRequests();
+            }
+        });
+    }
+    // Init purchase events on first load
+    bindPurchaseEvents();
+
+    async function loadAllUsers() {
+        const formData = new FormData();
+        formData.append('action', 'get_all_users');
+        const result = await apiCall(formData);
+        if (result.success && result.data?.users) {
+            state.allUsersData = result.data.users;
+            renderUsersTable(state.allUsersData);
+            updateStats();
+        }
+    }
+
+    async function loadPendingUsers() {
+        const formData = new FormData();
+        formData.append('action', 'get_pending_requests');
+        const result = await apiCall(formData);
+        if (result.success && result.data?.requests) {
+            renderRequestsTable(result.data.requests);
+            const count = result.data.requests.length;
+            requestsBadge.textContent = count;
+            requestsBadge.style.display = count > 0 ? 'inline-flex' : 'none';
+            getEl('stat-pending').textContent = count;
+        }
+    }
+
+    async function loadNameChangeRequests() {
+        const formData = new FormData();
+        formData.append('action', 'get_name_change_requests');
+        const result = await apiCall(formData);
+        if (result.success && result.data?.requests) {
+            renderNameChangesTable(result.data.requests);
+            const count = result.data.requests.length;
+            nameChangesBadge.textContent = count;
+            nameChangesBadge.style.display = count > 0 ? 'inline-flex' : 'none';
+            getEl('stat-name-changes').textContent = count;
+        }
+    }
+
+    // --- Medals System ---
+    async function initializeMedalsSystem() {
+        try {
+            await loadMedals();
+            state.medalsEnabled = true;
+            updateMedalButtons();
+        } catch (error) {
+            console.warn('Medals system not available:', error);
+            state.medalsEnabled = false;
+            const medalsContainer = getEl('medals-container');
+            if (medalsContainer) medalsContainer.style.display = 'none';
+        }
+    }
+
+    async function loadMedals() {
+        const loadingEl = getEl('medals-loading');
+        const errorEl = getEl('medals-error');
+        const medalsGrid = getEl('medals-grid');
+
+        if (loadingEl) loadingEl.style.display = 'block';
+        if (errorEl) errorEl.style.display = 'none';
+        if (medalsGrid) medalsGrid.style.display = 'none';
+
+        try {
+            const response = await fetch('medals_api.php?action=get_medals');
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+
+            if (Array.isArray(data) && data.length > 0) {
+                state.allMedals = data;
+                if (loadingEl) loadingEl.style.display = 'none';
+                if (medalsGrid) medalsGrid.style.display = 'grid';
+            } else {
+                throw new Error('No medals data');
+            }
+        } catch (error) {
+            if (loadingEl) loadingEl.style.display = 'none';
+            if (errorEl) {
+                errorEl.style.display = 'block';
+                setTimeout(() => {
+                    const mc = getEl('medals-container');
+                    if (mc) mc.style.display = 'none';
+                }, 5000);
+            }
+            state.medalsEnabled = false;
+            throw error;
+        }
+    }
+
+    async function loadUserMedals(username) {
+        if (!state.medalsEnabled) return;
+        try {
+            const response = await fetch(`medals_api.php?action=get_user_medals&username=${encodeURIComponent(username)}`);
+            if (response.ok) {
+                const data = await response.json();
+                state.currentUserMedals = Array.isArray(data) ? data : [];
+                renderMedalsGrid();
+            } else {
+                state.currentUserMedals = [];
+                renderMedalsGrid();
+            }
+        } catch (error) {
+            state.currentUserMedals = [];
+            renderMedalsGrid();
+        }
+    }
+
+    function renderMedalsGrid() {
+        if (!state.medalsEnabled) return;
+        const medalsGrid = getEl('medals-grid');
+        if (!medalsGrid) return;
+        medalsGrid.innerHTML = '';
+
+        if (state.allMedals.length === 0) {
+            medalsGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);">لا توجد مداليات متاحة</div>';
+            return;
+        }
+
+        state.allMedals.forEach(medal => {
+            const medalItem = document.createElement('div');
+            medalItem.className = 'medal-item';
+            medalItem.dataset.medalId = medal.id;
+
+            const userHasMedal = state.currentUserMedals.includes(medal.id);
+            if (userHasMedal) {
+                medalItem.classList.add('user-has');
+                medalItem.title = `يملكها: ${medal.name}`;
+            } else {
+                medalItem.title = medal.name;
+            }
+
+            medalItem.innerHTML = `
+                <img src="${medal.path}" alt="${medal.name}" onerror="this.style.display='none'">
+                <div class="medal-name">${medal.name}</div>
+            `;
+
+            medalItem.addEventListener('click', () => {
+                if (state.selectedMedals.has(medal.id)) {
+                    state.selectedMedals.delete(medal.id);
+                    medalItem.classList.remove('selected');
+                } else {
+                    state.selectedMedals.add(medal.id);
+                    medalItem.classList.add('selected');
+                }
+                updateMedalButtons();
+            });
+
+            medalsGrid.appendChild(medalItem);
+        });
+
+        updateMedalButtons();
+    }
+
+    function updateMedalButtons() {
+        if (!state.medalsEnabled) return;
+        const addBtn = getEl('add-medal-btn');
+        const removeBtn = getEl('remove-medal-btn');
+        const hasSelection = state.selectedMedals.size > 0;
+        const hasPermission = state.currentUserPermissionLevel >= 2;
+
+        if (addBtn) { addBtn.disabled = !hasSelection || !hasPermission; addBtn.style.opacity = addBtn.disabled ? '0.4' : '1'; }
+        if (removeBtn) { removeBtn.disabled = !hasSelection || !hasPermission; removeBtn.style.opacity = removeBtn.disabled ? '0.4' : '1'; }
+    }
+
+    // --- Event Listeners ---
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetTab = tab.dataset.tab;
+            tabs.forEach(t => t.classList.remove('active'));
+            tabContents.forEach(tc => tc.classList.remove('active'));
+            tab.classList.add('active');
+            getEl(targetTab).classList.add('active');
+        });
+    });
+
+    userSearchInput.addEventListener('input', (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filteredUsers = state.allUsersData.filter(user =>
+            user.username.toLowerCase().includes(searchTerm)
+        );
+        renderUsersTable(filteredUsers);
+    });
+
+    queryAll('.modal-close').forEach(closeBtn => {
+        closeBtn.addEventListener('click', (e) => {
+            e.target.closest('.modal').classList.remove('active');
+        });
+    });
+
+    queryAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+    });
+
+    manageUserForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(manageUserForm);
+
+        const punishmentType = formData.get('type');
+        if (punishmentType && formData.get('reason')) {
+            formData.append('action', 'punish');
+            const result = await apiCall(formData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+        }
+
+        const newRank = formData.get('rank');
+        if (newRank !== null) {
+            const rankFormData = new FormData();
+            rankFormData.append('action', 'update_rank');
+            rankFormData.append('username', formData.get('username'));
+            rankFormData.append('rank', newRank);
+            const result = await apiCall(rankFormData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+        }
+
+        const effectId = formData.get('effect_id');
+        if (effectId) {
+            const effectFormData = new FormData();
+            effectFormData.append('action', 'manage_user_effect');
+            effectFormData.append('username', formData.get('username'));
+            effectFormData.append('effect_id', effectId);
+            effectFormData.append('duration', formData.get('effect_duration') || 24);
+            const result = await apiCall(effectFormData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+        }
+
+        manageUserModal.classList.remove('active');
+        loadAllUsers();
+    });
+
+    sendMessageForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(sendMessageForm);
+        formData.append('action', 'send_user_message');
+
+        const result = await apiCall(formData);
+        showNotification(result.message, result.success ? 'success' : 'error');
+
+        if (result.success) sendMessageModal.classList.remove('active');
+    });
+
+    getEl('confirm-ok-btn').addEventListener('click', () => {
+        if (state.confirmCallback) {
+            state.confirmCallback();
+            state.confirmCallback = null;
+        }
+        confirmModal.classList.remove('active');
+    });
+
+    getEl('confirm-cancel-btn').addEventListener('click', () => {
+        state.confirmCallback = null;
+        confirmModal.classList.remove('active');
+    });
+
+    getEl('delete-all-messages-btn').addEventListener('click', () => {
+        showConfirmModal('هل أنت متأكد من حذف جميع الرسائل؟ هذا الإجراء لا يمكن التراجع عنه!', async () => {
+            const formData = new FormData();
+            formData.append('action', 'delete_all_messages');
+            const result = await apiCall(formData);
+            showNotification(result.message, result.success ? 'success' : 'error');
+        });
+    });
+
+    // Delete user button
+    const deleteUserBtn = getEl('delete-user-btn');
+    if (deleteUserBtn) {
+        deleteUserBtn.addEventListener('click', () => {
+            const username = getEl('manage-username').value;
+            showConfirmModal(`هل أنت متأكد من حذف حساب ${username}؟ هذا الإجراء لا يمكن التراجع عنه!`, async () => {
+                const formData = new FormData();
+                formData.append('action', 'delete_user');
+                formData.append('username', username);
+                const result = await apiCall(formData);
+                showNotification(result.message, result.success ? 'success' : 'error');
+                if (result.success) {
+                    manageUserModal.classList.remove('active');
+                    loadAllUsers();
+                }
+            });
+        });
+    }
+
+    // Medal buttons
+    if (getEl('add-medal-btn')) {
+        getEl('add-medal-btn').addEventListener('click', async () => {
+            if (!state.medalsEnabled) { showNotification('نظام المداليات غير متاح', 'error'); return; }
+            const username = getEl('manage-username').value;
+            const selectedMedalIds = Array.from(state.selectedMedals);
+            if (selectedMedalIds.length === 0) { showNotification('اختر مدالية واحدة على الأقل', 'error'); return; }
+
+            let successCount = 0, errorCount = 0;
+            for (const medalId of selectedMedalIds) {
+                try {
+                    const response = await fetch('medals_api.php?action=assign_medal', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, medal_id: medalId })
+                    });
+                    if (response.ok) {
+                        const result = await response.json();
+                        result.success ? successCount++ : errorCount++;
+                    } else { errorCount++; }
+                } catch (error) { errorCount++; }
+            }
+
+            if (successCount > 0) showNotification(`تم إضافة ${successCount} مدالية بنجاح`, 'success');
+            if (errorCount > 0) showNotification(`فشل في إضافة ${errorCount} مدالية`, 'error');
+
+            await loadUserMedals(username);
+            state.selectedMedals.clear();
+            document.querySelectorAll('.medal-item.selected').forEach(item => item.classList.remove('selected'));
+            updateMedalButtons();
+        });
+    }
+
+    if (getEl('remove-medal-btn')) {
+        getEl('remove-medal-btn').addEventListener('click', async () => {
+            if (!state.medalsEnabled) { showNotification('نظام المداليات غير متاح', 'error'); return; }
+            const username = getEl('manage-username').value;
+            const selectedMedalIds = Array.from(state.selectedMedals);
+            if (selectedMedalIds.length === 0) { showNotification('اختر مدالية واحدة على الأقل', 'error'); return; }
+
+            let successCount = 0, errorCount = 0;
+            for (const medalId of selectedMedalIds) {
+                try {
+                    const response = await fetch('medals_api.php?action=remove_medal', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username, medal_id: medalId })
+                    });
+                    if (response.ok) {
+                        const result = await response.json();
+                        result.success ? successCount++ : errorCount++;
+                    } else { errorCount++; }
+                } catch (error) { errorCount++; }
+            }
+
+            if (successCount > 0) showNotification(`تم إزالة ${successCount} مدالية بنجاح`, 'success');
+            if (errorCount > 0) showNotification(`فشل في إزالة ${errorCount} مدالية`, 'error');
+
+            await loadUserMedals(username);
+            state.selectedMedals.clear();
+            document.querySelectorAll('.medal-item.selected').forEach(item => item.classList.remove('selected'));
+            updateMedalButtons();
+        });
+    }
+
+    // --- Initialize ---
+    checkAdminSession();
+
+    // ──────────────────────────────────────────────────
+    //  Reload Users Button
+    // ──────────────────────────────────────────────────
+    const reloadUsersBtn = getEl('reload-users-btn');
+    if (reloadUsersBtn) {
+        reloadUsersBtn.addEventListener('click', async () => {
+            const icon = reloadUsersBtn.querySelector('i');
+            icon.classList.add('fa-spin');
+            reloadUsersBtn.disabled = true;
+            await loadAllData();
+            setTimeout(() => {
+                icon.classList.remove('fa-spin');
+                reloadUsersBtn.disabled = false;
+            }, 600);
+        });
+    }
+});
+</script>
+
+<script>
+// ============================================================
+//  نظام مؤشرات التمرير الأفقي للجداول
+// ============================================================
+(function() {
+    document.addEventListener('DOMContentLoaded', function() {
+
+        var tables = [
+            {
+                wrapper: document.getElementById('users-table-wrapper'),
+                container: document.getElementById('users-table-container'),
+                hint: document.getElementById('users-scroll-hint')
+            },
+            {
+                wrapper: document.getElementById('requests-table-wrapper'),
+                container: document.getElementById('requests-table-container'),
+                hint: document.getElementById('requests-scroll-hint')
+            },
+            {
+                wrapper: document.getElementById('name-changes-table-wrapper'),
+                container: document.getElementById('name-changes-table-container'),
+                hint: document.getElementById('name-changes-scroll-hint')
+            }
+        ];
+
+        function updateScrollState(wrapper, container, hint) {
+            if (!wrapper) return;
+            var scrollLeft = wrapper.scrollLeft;
+            var maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
+            var canScrollRight = scrollLeft > 2;
+            var canScrollLeft  = scrollLeft < maxScroll - 2;
+
+            if (container) {
+                container.classList.toggle('can-scroll-right', canScrollRight);
+                container.classList.toggle('can-scroll-left', canScrollLeft);
+            }
+
+            // إظهار مؤشر السحب فقط على الأجهزة الصغيرة وعند وجود محتوى مخفي
+            if (hint) {
+                var isMobile = window.innerWidth < 900;
+                var hasOverflow = wrapper.scrollWidth > wrapper.clientWidth + 4;
+                if (isMobile && hasOverflow) {
+                    hint.classList.add('visible');
+                } else {
+                    hint.classList.remove('visible');
+                }
+            }
+        }
+
+        // ربط مستمعات التمرير
+        tables.forEach(function(t) {
+            if (!t.wrapper) return;
+
+            // التهيئة الأولية
+            setTimeout(function() {
+                updateScrollState(t.wrapper, t.container, t.hint);
+            }, 400);
+
+            // عند التمرير
+            t.wrapper.addEventListener('scroll', function() {
+                updateScrollState(t.wrapper, t.container, t.hint);
+            }, { passive: true });
+        });
+
+        // إعادة التحقق عند تغيير حجم الشاشة
+        window.addEventListener('resize', function() {
+            tables.forEach(function(t) {
+                updateScrollState(t.wrapper, t.container, t.hint);
+            });
+        });
+
+        // إعادة التحقق عند تبديل التابات (يأخذ وقتاً)
+        var tabBtns = document.querySelectorAll('.tab-button');
+        tabBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                setTimeout(function() {
+                    tables.forEach(function(t) {
+                        updateScrollState(t.wrapper, t.container, t.hint);
+                    });
+                }, 100);
+            });
+        });
+
+        // إعادة التحقق عند تحديث البيانات (MutationObserver على tbody)
+        ['users-list', 'requests-list', 'name-changes-list'].forEach(function(id, idx) {
+            var tbody = document.getElementById(id);
+            if (!tbody) return;
+            var observer = new MutationObserver(function() {
+                setTimeout(function() {
+                    var t = tables[idx];
+                    updateScrollState(t.wrapper, t.container, t.hint);
+                }, 200);
+            });
+            observer.observe(tbody, { childList: true });
+        });
+    });
+})();
+</script>
+</body>
+</html>

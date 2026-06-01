@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العصابات - منتدى Havana Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2b0a0a 0%, #5a1d1d 100%);
+            --accent-gradient:  linear-gradient(135deg, #d24545 0%, #8a1c1c 100%);
+            --gold-gradient:    linear-gradient(135deg, #d6b15c 0%, #8a6a29 100%);
+            --dark-bg: #15110f;
+            --darker-bg: #0d0a09;
+            --card-bg: #1f1a17;
+            --card-bg-hover: #271f1c;
+            --input-bg: rgba(0,0,0,0.35);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-border-hover: rgba(214, 177, 92, 0.32);
+            --text-primary: #ECE5DC;
+            --text-secondary: #B5ABA0;
+            --text-muted: #7E7770;
+            --accent: #d6b15c;
+            --accent-2: #ff6f6f;
+            --success: #6dbf6d;
+            --warning: #e8a64a;
+            --danger:  #ff5a5a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 12% 20%, rgba(210, 69, 69, 0.10) 0%, transparent 55%),
+                radial-gradient(circle at 88% 80%, rgba(214, 177, 92, 0.08) 0%, transparent 55%),
+                linear-gradient(180deg, #15110f 0%, #0d0a09 100%);
+            color: var(--text-primary);
+            padding: 24px 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; }
+
+        /* ---------- Top bar ---------- */
+        .topbar {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)),
+                linear-gradient(135deg, rgba(43,10,10,0.55) 0%, rgba(214,177,92,0.10) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 18px 22px;
+            display: flex; justify-content: space-between; align-items: center; gap: 18px;
+            margin-bottom: 22px;
+            box-shadow: 0 6px 22px rgba(0,0,0,0.28);
+        }
+        .topbar h1 {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #d6b15c 0%, #ff6f6f 100%);
+            -webkit-background-clip: text;
+            color: transparent;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem; font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn:hover { background: rgba(255,255,255,0.08); border-color: var(--glass-border-hover); transform: translateY(-1px); }
+        .btn-primary { background: var(--accent-gradient); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(210,69,69,0.28); }
+        .btn-primary:hover { box-shadow: 0 6px 18px rgba(210,69,69,0.42); }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .breadcrumb .sep { opacity: 0.5; }
+        .breadcrumb .current { color: var(--accent); font-weight: 600; }
+
+        /* Hero / stats */
+        .hero {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)),
+                linear-gradient(135deg, rgba(43,10,10,0.45) 0%, rgba(214,177,92,0.10) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 22px;
+            padding: 26px 26px 22px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "\f54c"; /* fa skull */
+            font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; right: -28px; top: -22px;
+            font-size: 14rem; color: rgba(214,177,92,0.05);
+            transform: rotate(-12deg); pointer-events: none;
+        }
+        .hero h2 { font-size: 1.4rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+        .hero p { color: var(--text-secondary); font-size: 0.96rem; line-height: 1.7; max-width: 720px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 14px 18px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .stat-card i {
+            font-size: 1.4rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text; color: transparent;
+        }
+        .stat-card .num { font-size: 1.45rem; font-weight: 800; color: #fff; line-height: 1; }
+        .stat-card .label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+        /* Filter bar */
+        .filter-bar {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+        }
+        .filter-bar .search-wrap { flex: 1; min-width: 220px; position: relative; }
+        .filter-bar .search-wrap i { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .filter-bar input[type="text"] {
+            width: 100%;
+            padding: 10px 14px 10px 38px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit; font-size: 0.95rem;
+        }
+        .filter-bar input[type="text"]:focus { outline: none; border-color: var(--accent); }
+        .filter-bar select {
+            padding: 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit; font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        /* Section title */
+        .section-title {
+            display: flex; align-items: center; gap: 10px;
+            margin: 16px 0 14px;
+            font-size: 1.05rem; font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-title i { color: var(--accent); }
+        .section-title .count {
+            margin-inline-start: auto;
+            font-size: 0.78rem; font-weight: 700;
+            background: rgba(214,177,92,0.14);
+            color: var(--accent);
+            padding: 4px 10px; border-radius: 999px;
+        }
+        .admin-section-title {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--glass-border);
+        }
+        .admin-section-title i { color: #ff7676; }
+        .admin-section-title .count { background: rgba(255, 118, 118, 0.14); color: #ff7676; }
+        .gang-card.admin-card { border-color: rgba(255,118,118,0.32); }
+        .gang-card.admin-card .gang-icon {
+            background: rgba(255, 118, 118, 0.10);
+            border-color: rgba(255, 118, 118, 0.4);
+            color: #ff7676;
+        }
+        .gang-card.admin-card .gang-badge.active { background: rgba(255,118,118,0.16); color: #ff7676; }
+
+        /* Cards */
+        .gangs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .gang-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            transition: transform .22s cubic-bezier(.4,0,.2,1), box-shadow .22s ease, border-color .22s ease;
+            content-visibility: auto;
+            contain-intrinsic-size: 320px;
+            contain: layout paint style;
+            backface-visibility: hidden;
+        }
+        .gang-card::before {
+            content: "";
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(214,177,92,0) 0%, rgba(214,177,92,0.55) 50%, rgba(210,69,69,0.30) 100%);
+            -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            opacity: 0;
+            transition: opacity .22s ease;
+            pointer-events: none;
+        }
+        .gang-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.42); border-color: var(--glass-border-hover); }
+        .gang-card:hover::before { opacity: 1; }
+
+        .gang-header {
+            background:
+                linear-gradient(135deg, rgba(43,10,10,0.55) 0%, rgba(214,177,92,0.18) 100%);
+            padding: 18px 18px 16px;
+            display: flex; align-items: center; gap: 14px;
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+        }
+        .gang-icon {
+            width: 60px; height: 60px;
+            border-radius: 16px;
+            background: var(--accent-gradient);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.7rem; color: #fff; flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(210,69,69,0.32);
+        }
+        .gang-title { flex: 1; min-width: 0; }
+        .gang-title h2 {
+            font-size: 1.2rem; color: #fff; font-weight: 800;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            letter-spacing: -0.01em;
+        }
+        .gang-subtitle { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+
+        .gang-badge {
+            position: absolute;
+            top: 14px; inset-inline-end: 14px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 5px;
+            z-index: 3;
+        }
+        .gang-badge.active       { background: rgba(109,191,109,0.18); color: #6dbf6d; }
+        .gang-badge.development  { background: rgba(232,166,74,0.18);  color: #e8a64a; }
+        .gang-badge.maintenance  { background: rgba(214,177,92,0.20);  color: var(--accent); }
+        .gang-badge.disabled     { background: rgba(255,90,90,0.18);   color: var(--danger); }
+
+        .admin-status-control {
+            position: absolute;
+            top: 46px; inset-inline-end: 14px;
+            display: inline-flex; align-items: center; gap: 6px;
+            z-index: 5;
+        }
+        .admin-status-control select {
+            background: rgba(0,0,0,0.55);
+            color: #ECE5DC;
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font: 600 0.74rem/1.2 inherit;
+            cursor: pointer; appearance: none;
+            padding-inline-end: 24px;
+            background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+            background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+        .admin-status-control select:focus { outline: none; border-color: var(--accent); }
+        .admin-status-control .mini-label {
+            font-size: 0.66rem; font-weight: 700;
+            color: var(--accent);
+            background: rgba(214,177,92,0.14);
+            padding: 2px 7px; border-radius: 999px;
+        }
+
+        .gang-content { padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .gang-description { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; flex: 1; }
+
+        .gang-meta {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+        }
+        .gang-meta .chip {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        .gang-meta .num { display: block; font-size: 1.3rem; font-weight: 800; color: var(--accent); }
+        .gang-meta .label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+        .last-message {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+        }
+        .last-message img {
+            width: 38px; height: 38px;
+            border-radius: 50%; object-fit: cover;
+            border: 2px solid rgba(214,177,92,0.32);
+            flex-shrink: 0;
+        }
+        .last-message-info { flex: 1; min-width: 0; }
+        .last-message-top { display: flex; align-items: center; gap: 8px; }
+        .last-author { font-weight: 700; font-size: 0.88rem; }
+        .last-time { font-size: 0.72rem; color: var(--text-muted); }
+        .last-title {
+            font-size: 0.85rem; color: var(--text-secondary);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+        .no-last {
+            padding: 12px; text-align: center;
+            color: var(--text-muted); font-size: 0.85rem; font-style: italic;
+            background: rgba(255,255,255,0.02);
+            border: 1px dashed var(--glass-border);
+            border-radius: 10px;
+        }
+
+        /* Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--card-bg), var(--card-bg-hover), var(--card-bg));
+            background-size: 200% 100%;
+            animation: shimmer 1.6s linear infinite;
+            border-radius: 18px;
+            height: 280px;
+            border: 1px solid var(--glass-border);
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+
+        /* Empty */
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            background: var(--card-bg);
+            border: 1px dashed var(--glass-border);
+            border-radius: 18px;
+        }
+        .empty-state i { font-size: 3rem; color: var(--accent); margin-bottom: 12px; opacity: 0.85; }
+        .empty-state h3 { color: var(--text-primary); font-size: 1.2rem; margin-bottom: 6px; }
+        .empty-state p { color: var(--text-muted); }
+
+        /* Toast */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto;
+            min-width: 240px; max-width: 360px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.92rem;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .toast.success { border-color: rgba(109,191,109,0.4); color: #c6efc6; }
+        .toast.error   { border-color: rgba(255,90,90,0.4);  color: #ffc1c1; }
+        .toast.warn    { border-color: rgba(232,166,74,0.4); color: #ffe0b8; }
+        .toast.info    { border-color: rgba(214,177,92,0.4); color: #f6e1ad; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gang-card, .gang-card:hover { transform: none; transition: none; }
+            .skeleton { animation: none; }
+        }
+        @media (max-width: 640px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+            .topbar-actions { width: 100%; }
+            .gang-title h2 { font-size: 1.05rem; white-space: normal; }
+            .hero { padding: 20px; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="container">
+        <header class="topbar">
+            <h1><i class="fas fa-skull-crossbones"></i> العصابات</h1>
+            <div class="topbar-actions">
+                <a href="forum.html" class="btn"><i class="fas fa-arrow-right"></i> العودة للمنتدى</a>
+                <a href="organizations.html" class="btn"><i class="fas fa-building"></i> المنظمات الحكومية</a>
+            </div>
+        </header>
+
+        <nav class="breadcrumb" aria-label="فتات الخبز">
+            <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+            <span class="sep">/</span>
+            <span class="current">العصابات</span>
+        </nav>
+
+        <section class="hero">
+            <h2>عائلات الشوارع وعصابات لوس سانتوس</h2>
+            <p>هذه القائمة الرسمية للعصابات المعتمدة داخل السيرفر. كل عصابة لها صفحاتها الخاصة بالمعلومات والإعلانات والأخبار، ويمكن لقادتها نشر الأخبار واتخاذ القرارات بشكل احترافي.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <div><div class="num" data-stat="total">0</div><div class="label">إجمالي العصابات</div></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-circle-check"></i>
+                    <div><div class="num" data-stat="active">0</div><div class="label">عصابات نشطة</div></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-newspaper"></i>
+                    <div><div class="num" data-stat="pages">0</div><div class="label">المواضيع المنشورة</div></div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-comments"></i>
+                    <div><div class="num" data-stat="messages">0</div><div class="label">الرسائل</div></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="ابحث باسم العصابة..." autocomplete="off">
+            </div>
+            <select id="status-filter" aria-label="فلترة بالحالة">
+                <option value="all">كل الحالات</option>
+                <option value="active">نشطة</option>
+                <option value="development">قيد التطوير</option>
+                <option value="maintenance">صيانة</option>
+                <option value="disabled">معطّلة</option>
+            </select>
+            <button type="button" class="btn" id="clear-filters"><i class="fas fa-rotate-left"></i> إعادة الضبط</button>
+        </div>
+
+        <h3 class="section-title"><i class="fas fa-skull"></i> العصابات النشطة <span class="count" id="count-active">0</span></h3>
+        <div class="gangs-grid" id="active-grid">
+            <div class="skeleton"></div><div class="skeleton"></div>
+            <div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+
+        <h3 class="section-title" id="dev-title"><i class="fas fa-screwdriver-wrench"></i> قيد التطوير <span class="count" id="count-dev">0</span></h3>
+        <div class="gangs-grid" id="dev-grid"></div>
+
+        <h3 class="section-title admin-section-title" id="admin-title"><i class="fas fa-user-shield"></i> الإدارة <span class="count" id="count-admin">0</span></h3>
+        <div class="gangs-grid" id="admin-grid"></div>
+
+        <div id="empty-state" class="empty-state" style="display:none">
+            <i class="fas fa-skull"></i>
+            <h3>لا توجد نتائج</h3>
+            <p>جرّب تعديل البحث أو إعادة ضبط الفلاتر.</p>
+        </div>
+    </div>
+
+    <script src="rank_glow_system.js"></script>
+    <script>
+    (() => {
+        'use strict';
+
+        // ---------- Helpers ----------
+        const $  = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const escapeHTML = (s) => String(s ?? '')
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        const decodeEntities = (s) => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); return t.value; };
+
+        const fmtTimeAgo = (ts) => {
+            if (!ts) return '';
+            const date = new Date(ts * 1000);
+            const diff = Date.now() - date.getTime();
+            if (diff < 60_000) return 'الآن';
+            if (diff < 3_600_000) return `منذ ${Math.floor(diff / 60_000)} دقيقة`;
+            if (diff < 86_400_000) return `منذ ${Math.floor(diff / 3_600_000)} ساعة`;
+            if (diff < 604_800_000) return `منذ ${Math.floor(diff / 86_400_000)} يوم`;
+            return date.toLocaleDateString('ar-EG');
+        };
+
+        const toast = (msg, type = 'info') => {
+            const c = $('#toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', error:'circle-xmark', info:'circle-info', warn:'triangle-exclamation' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 3200);
+            setTimeout(() => el.remove(), 3600);
+        };
+
+        const STATUS_LABELS = {
+            active:      { label: 'نشطة',        icon: 'fa-circle-check' },
+            development: { label: 'قيد التطوير', icon: 'fa-screwdriver-wrench' },
+            maintenance: { label: 'صيانة',       icon: 'fa-tools' },
+            disabled:    { label: 'معطّلة',       icon: 'fa-ban' },
+        };
+
+        const state = {
+            all: [],
+            search: '',
+            status: 'all',
+            isAdmin: false,
+        };
+
+        // ---------- Fetch ----------
+        const fetchGangs = async () => {
+            try {
+                const res = await fetch('organization_pages_api.php?action=get_organizations&category=gangs,admin_gangs');
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'تعذّر التحميل');
+                state.all = data.data.organizations || [];
+                state.isAdmin = !!data.data.is_admin;
+            } catch (err) {
+                toast(err.message || 'خطأ في الاتصال', 'error');
+            }
+        };
+
+        // ---------- Render ----------
+        const renderCard = (o) => {
+            const last = o.last_message;
+            const avatar = last ? escapeHTML(last.author_avatar || 'uploads/avatars/default_new.jpeg') : '';
+            const lastHtml = last ? `
+                <div class="last-message">
+                    <img src="${avatar}" alt="" loading="lazy" onerror="this.src='uploads/avatars/default_new.jpeg'">
+                    <div class="last-message-info">
+                        <div class="last-message-top">
+                            <span class="last-author glow-rank-${Number(last.author_rank) || 0}">${escapeHTML(last.author)}</span>
+                            <span class="last-time">${escapeHTML(fmtTimeAgo(last.time))}</span>
+                        </div>
+                        <div class="last-title" title="${escapeHTML(decodeEntities(last.title))}">
+                            ${last.pinned ? '<i class="fas fa-thumbtack" style="color:var(--accent);margin-left:4px"></i>' : ''}
+                            ${escapeHTML(decodeEntities(last.title))}
+                        </div>
+                    </div>
+                </div>
+            ` : `<div class="no-last"><i class="fas fa-inbox" style="margin-left:6px"></i> لا توجد صفحات بعد</div>`;
+
+            const statusKey   = STATUS_LABELS[o.status] ? o.status : 'active';
+            const statusLabel = STATUS_LABELS[statusKey].label;
+            const statusIcon  = STATUS_LABELS[statusKey].icon;
+
+            const adminControlHtml = state.isAdmin ? `
+                <div class="admin-status-control" data-org-id="${escapeHTML(o.id)}">
+                    <span class="mini-label"><i class="fas fa-user-shield"></i> إدارة</span>
+                    <select class="status-select" aria-label="تغيير الحالة" title="تغيير الحالة">
+                        <option value="active"${statusKey==='active'?' selected':''}>نشطة</option>
+                        <option value="development"${statusKey==='development'?' selected':''}>قيد التطوير</option>
+                        <option value="maintenance"${statusKey==='maintenance'?' selected':''}>صيانة</option>
+                        <option value="disabled"${statusKey==='disabled'?' selected':''}>معطّلة</option>
+                    </select>
+                </div>` : '';
+
+            const isAdminEntry = (o.category === 'admin_gangs' || o.category === 'admin_organizations');
+            // For gangs use English name; for admin/gov entries use Arabic name.
+            const titleText = isAdminEntry ? (o.name || o.nameEn) : (o.nameEn || o.name);
+            const cardClass = isAdminEntry ? 'gang-card admin-card' : 'gang-card';
+
+            return `
+                <a class="${cardClass}" href="organization_view.html?org=${encodeURIComponent(o.id)}" data-org="${escapeHTML(o.id)}">
+                    <div class="gang-header">
+                        ${adminControlHtml}
+                        <div class="gang-icon"><i class="fas ${escapeHTML(o.icon || 'fa-skull-crossbones')}"></i></div>
+                        <div class="gang-title">
+                            <h2>${escapeHTML(titleText)}</h2>
+                            <div class="gang-subtitle">${escapeHTML(o.subtitle || 'إدارة العصابات')}</div>
+                        </div>
+                        <span class="gang-badge ${escapeHTML(statusKey)}"><i class="fas ${statusIcon}"></i> ${statusLabel}</span>
+                    </div>
+                    <div class="gang-content">
+                        <p class="gang-description">${escapeHTML(o.description || '')}</p>
+                        <div class="gang-meta">
+                            <div class="chip"><span class="num">${Number(o.stats?.topics) || 0}</span><span class="label">المواضيع</span></div>
+                            <div class="chip"><span class="num">${Number(o.stats?.messages) || 0}</span><span class="label">الرسائل</span></div>
+                        </div>
+                        ${lastHtml}
+                    </div>
+                </a>
+            `;
+        };
+
+        const renderAll = () => {
+            const q   = state.search.trim().toLowerCase();
+            const st  = state.status;
+            const items = state.all.filter(o => {
+                if (st !== 'all' && (o.status || 'active') !== st) return false;
+                if (q && !`${o.name} ${o.nameEn} ${o.subtitle || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            // Split: gangs (top) vs admin section (bottom)
+            const gangItems  = items.filter(o => o.category === 'gangs');
+            const adminItems = items.filter(o => o.category === 'admin_gangs');
+
+            const active = gangItems.filter(o => (o.status || 'active') === 'active');
+            const dev    = gangItems.filter(o => ['development', 'maintenance'].includes(o.status));
+            const off    = gangItems.filter(o => o.status === 'disabled');
+
+            $('#active-grid').innerHTML = active.map(renderCard).join('');
+            $('#dev-grid').innerHTML    = [...dev, ...off].map(renderCard).join('');
+            $('#admin-grid').innerHTML  = adminItems.map(renderCard).join('');
+
+            $('#count-active').textContent = active.length;
+            $('#count-dev').textContent    = dev.length + off.length;
+            $('#count-admin').textContent  = adminItems.length;
+
+            $('#active-grid').previousElementSibling.style.display = active.length ? '' : 'none';
+            $('#active-grid').style.display = active.length ? '' : 'none';
+            $('#dev-title').style.display = (dev.length + off.length) ? '' : 'none';
+            $('#dev-grid').style.display  = (dev.length + off.length) ? '' : 'none';
+            $('#admin-title').style.display = adminItems.length ? '' : 'none';
+            $('#admin-grid').style.display  = adminItems.length ? '' : 'none';
+
+            $('#empty-state').style.display = items.length === 0 ? 'block' : 'none';
+
+            const totals = {
+                total: state.all.length,
+                active: state.all.filter(o => o.status === 'active').length,
+                pages: state.all.reduce((s, o) => s + (Number(o.stats?.topics) || 0), 0),
+                messages: state.all.reduce((s, o) => s + (Number(o.stats?.messages) || 0), 0),
+            };
+            $$('[data-stat]').forEach(el => {
+                const k = el.getAttribute('data-stat');
+                el.textContent = totals[k] ?? 0;
+            });
+        };
+
+        const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+        const bindEvents = () => {
+            $('#search-input').addEventListener('input', debounce(e => {
+                state.search = e.target.value;
+                renderAll();
+            }, 180));
+            $('#status-filter').addEventListener('change', e => {
+                state.status = e.target.value;
+                renderAll();
+            });
+            $('#clear-filters').addEventListener('click', () => {
+                $('#search-input').value = '';
+                $('#status-filter').value = 'all';
+                state.search = '';
+                state.status = 'all';
+                renderAll();
+            });
+
+            ['#active-grid', '#dev-grid', '#admin-grid'].forEach(sel => {
+                const root = $(sel);
+                if (!root) return;
+                root.addEventListener('click', (e) => {
+                    if (e.target.closest('.admin-status-control')) {
+                        e.preventDefault(); e.stopPropagation();
+                    }
+                });
+                root.addEventListener('change', async (e) => {
+                    const sel = e.target.closest('select.status-select');
+                    if (!sel) return;
+                    const wrap = sel.closest('.admin-status-control');
+                    const orgId = wrap?.getAttribute('data-org-id');
+                    if (!orgId) return;
+                    const newStatus = sel.value;
+                    sel.disabled = true;
+                    try {
+                        const fd = new FormData();
+                        fd.append('action', 'set_organization_status');
+                        fd.append('organization_id', orgId);
+                        fd.append('status', newStatus);
+                        const res = await fetch('organization_pages_api.php', { method: 'POST', body: fd });
+                        const data = await res.json();
+                        if (data.success) {
+                            const target = state.all.find(o => o.id === orgId);
+                            if (target) target.status = newStatus;
+                            toast(data.message || 'تم تحديث الحالة', 'success');
+                            renderAll();
+                        } else {
+                            toast(data.message || 'تعذّر التحديث', 'error');
+                            sel.value = state.all.find(o => o.id === orgId)?.status || 'active';
+                        }
+                    } catch (err) {
+                        toast('خطأ في الاتصال', 'error');
+                    } finally {
+                        sel.disabled = false;
+                    }
+                });
+            });
+        };
+
+        // ---------- Init ----------
+        const init = async () => {
+            bindEvents();
+            await fetchGangs();
+            renderAll();
+        };
+        document.addEventListener('DOMContentLoaded', init);
+    })();
+    </script>
+</body>
+</html>
