@@ -144,6 +144,46 @@ function initialize_data_files() {
             file_put_contents($file, json_encode([]));
         }
     }
+    // حماية دفاعية بالعمق: تُكتب تلقائياً حتى لو لم يُحترم .htaccess الجذري
+    // أو نُشر المشروع دون مجلدات data/uploads (فهي مستثناة من git).
+    ensure_protection_htaccess();
+}
+
+/**
+ * يكتب ملفات .htaccess حماية داخل data/ و uploads/ تلقائياً:
+ *  - data/: منع الوصول نهائياً (بيانات حساسة).
+ *  - uploads/: منع تنفيذ أي سكربت (حماية من رفع شِل خبيث) مع السماح بالصور.
+ * تُكتب مرة واحدة فقط (لا تُعاد الكتابة إن وُجدت) فلا تؤثر على الأداء.
+ */
+function ensure_protection_htaccess() {
+    $data_ht = "data/.htaccess";
+    if (is_dir("data") && !file_exists($data_ht)) {
+        @file_put_contents($data_ht,
+            "# حماية تلقائية: منع الوصول لكل ملفات البيانات الحساسة\n" .
+            "Require all denied\n" .
+            "<IfModule !mod_authz_core.c>\n" .
+            "    Order allow,deny\n" .
+            "    Deny from all\n" .
+            "</IfModule>\n"
+        );
+    }
+    $uploads_ht = "uploads/.htaccess";
+    if (is_dir("uploads") && !file_exists($uploads_ht)) {
+        @file_put_contents($uploads_ht,
+            "# حماية تلقائية: منع تنفيذ السكربتات داخل مجلد الرفع\n" .
+            "<FilesMatch \"\\.(php|phtml|php3|php4|php5|php7|pht|cgi|pl|py|sh)$\">\n" .
+            "    Require all denied\n" .
+            "    <IfModule !mod_authz_core.c>\n" .
+            "        Order allow,deny\n" .
+            "        Deny from all\n" .
+            "    </IfModule>\n" .
+            "</FilesMatch>\n" .
+            "# تعطيل محرّك PHP (يعمل فقط مع mod_php؛ مُغلَّف لتفادي خطأ 500 على PHP-FPM)\n" .
+            "<IfModule mod_php.c>\n" .
+            "    php_admin_flag engine off\n" .
+            "</IfModule>\n"
+        );
+    }
 }
 initialize_data_files();
 

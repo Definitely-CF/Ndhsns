@@ -1,0 +1,53 @@
+/* ═══════════════════════════════════════════════════════════════
+   polish.css — تحسينات عامّة آمنة عبر كل الصفحات
+   (إتاحة وصول + اتساق + احترام تفضيلات المستخدم). لا تعتمد على
+   متغيّرات الصفحة فتعمل في أي صفحة. خفيفة ولا تكسر التصاميم القائمة.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* تمرير أنعم على مستوى الصفحة */
+html { scroll-behavior: smooth; }
+
+/* لون تحديد النص بهوية المنتدى */
+::selection { background: rgba(0, 151, 178, 0.35); color: #ffffff; }
+
+/* إزالة وميض النقر الأزرق على الجوال + تحسين الاستجابة للمس */
+* { -webkit-tap-highlight-color: rgba(0, 196, 219, 0.18); }
+a, button, [role="button"], input[type="submit"], .clickable { touch-action: manipulation; }
+
+/* حلقة تركيز واضحة للوحة المفاتيح فقط (لا تظهر عند النقر بالفأرة) */
+:focus-visible {
+    outline: 2px solid #00c4db;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+/* لا نُظهر الحلقة لمستخدمي الفأرة لتفادي إزعاج بصري */
+:focus:not(:focus-visible) { outline: none; }
+
+/* شريط تمرير رشيق ومتّسق (Firefox + WebKit) */
+* { scrollbar-width: thin; scrollbar-color: rgba(0,151,178,0.45) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0,151,178,0.55), rgba(0,196,219,0.35));
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0,196,219,0.8), rgba(0,151,178,0.6));
+    background-clip: padding-box;
+}
+
+/* منع تمدد الصور خارج حاويتها (أمان تخطيط على الجوال) */
+img { max-width: 100%; }
+
+/* احترام تفضيل تقليل الحركة (إتاحة وصول + سلاسة على الأجهزة الضعيفة) */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
