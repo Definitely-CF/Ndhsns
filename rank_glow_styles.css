@@ -1,0 +1,241 @@
+/**
+ * أنماط التوهج الموحدة للرتب - Havana Roleplay
+ * يوفر ألوان توهج ثابتة لجميع الرتب في كل أقسام الموقع
+ */
+
+/* --- أنماط التوهج للأسماء حسب الرتبة --- */
+
+/* مالك السيرفر - توهج ذهبي */
+.glow-rank-4,
+.username-rank-4 {
+    color: #FFD700 !important;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6) !important;
+    font-weight: 600;
+}
+
+/* مبرمج السيرفر - توهج سماوي/أخضر */
+.glow-rank-7,
+.username-rank-7 {
+    color: #00C9FF !important;
+    text-shadow: 0 0 12px rgba(0, 201, 255, 0.8), 0 0 25px rgba(0, 201, 255, 0.5) !important;
+    font-weight: 600;
+}
+
+/* طاقم الإدارة العلوي - توهج أحمر */
+.glow-rank-14,
+.username-rank-14 {
+    color: #ff4d4d !important;
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.8), 0 0 20px rgba(255, 77, 77, 0.5) !important;
+    font-weight: 600;
+}
+
+/* مسؤول الإدارة العامة - توهج أحمر داكن */
+.glow-rank-13,
+.username-rank-13 {
+    color: #d13c3c !important;
+    text-shadow: 0 0 8px rgba(209, 60, 60, 0.7), 0 0 16px rgba(209, 60, 60, 0.4) !important;
+    font-weight: 600;
+}
+
+/* مساعد الإدارة العامة */
+.glow-rank-12,
+.username-rank-12 {
+    color: #a84848 !important;
+    text-shadow: 0 0 6px rgba(168, 72, 72, 0.6) !important;
+    font-weight: 600;
+}
+
+/* مسؤول العصابات - توهج رمادي */
+.glow-rank-15,
+.username-rank-15 {
+    color: #9e9e9e !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4) !important;
+    font-weight: 600;
+}
+
+/* مسؤول المنظمات - توهج أزرق */
+.glow-rank-16,
+.username-rank-16 {
+    color: #0077cc !important;
+    text-shadow: 0 0 8px rgba(0, 119, 204, 0.6) !important;
+    font-weight: 600;
+}
+
+/* قائد الـ FBI - توهج أحمر فاتح */
+.glow-rank-6,
+.username-rank-6 {
+    color: #e57373 !important;
+    text-shadow: 0 0 8px rgba(229, 115, 115, 0.6) !important;
+    font-weight: 600;
+}
+
+/* قائد شرطة لوس سانتوس - توهج أزرق فاتح */
+.glow-rank-5,
+.username-rank-5 {
+    color: #64b5f6 !important;
+    text-shadow: 0 0 8px rgba(100, 181, 246, 0.6) !important;
+    font-weight: 600;
+}
+
+/* قائد عصابة Vagos — توهج أصفر متوهج */
+.glow-rank-17,
+.username-rank-17 {
+    color: #FFD600 !important;
+    text-shadow: 0 0 12px rgba(255, 214, 0, 0.95), 0 0 24px rgba(255, 171, 0, 0.55) !important;
+    font-weight: 700;
+}
+
+/* قائد عصابة Ballas — توهج زهري */
+.glow-rank-18,
+.username-rank-18 {
+    color: #FF59B6 !important;
+    text-shadow: 0 0 12px rgba(255, 89, 182, 0.95), 0 0 24px rgba(173, 20, 87, 0.55) !important;
+    font-weight: 700;
+}
+
+/* قائد عصابة Rifa — توهج أزرق متوهج */
+.glow-rank-19,
+.username-rank-19 {
+    color: #42A5F5 !important;
+    text-shadow: 0 0 12px rgba(66, 165, 245, 0.95), 0 0 24px rgba(13, 71, 161, 0.55) !important;
+    font-weight: 700;
+}
+
+/* قائد عصابة Grove Street — توهج أخضر متوهج */
+.glow-rank-20,
+.username-rank-20 {
+    color: #00E676 !important;
+    text-shadow: 0 0 12px rgba(0, 230, 118, 0.95), 0 0 24px rgba(0, 200, 83, 0.55) !important;
+    font-weight: 700;
+}
+
+/* قائد عصابة Varrios Los Aztecas — توهج أزرق ساطع */
+.glow-rank-21,
+.username-rank-21 {
+    color: #00BFFF !important;
+    text-shadow: 0 0 14px rgba(0, 191, 255, 1), 0 0 28px rgba(0, 145, 234, 0.6) !important;
+    font-weight: 700;
+}
+
+/* إدارة المنتدى - توهج برتقالي/ذهبي */
+.glow-rank-8,
+.username-rank-8 {
+    color: #f9d423 !important;
+    text-shadow: 0 0 10px rgba(248, 54, 0, 0.7), 0 0 20px rgba(249, 212, 35, 0.5) !important;
+    font-weight: 600;
+}
+
+/* فريق الإدارة الرسمي */
+.glow-rank-10,
+.username-rank-10 {
+    color: #8a6a29 !important;
+    text-shadow: 0 0 6px rgba(138, 106, 41, 0.5) !important;
+    font-weight: 600;
+}
+
+/* أدمن السيرفر */
+.glow-rank-11,
+.username-rank-11 {
+    color: #8a6a29 !important;
+    text-shadow: 0 0 6px rgba(138, 106, 41, 0.5) !important;
+    font-weight: 600;
+}
+
+/* فريق الدعم الفني - توهج تركوازي */
+.glow-rank-9,
+.username-rank-9 {
+    color: #4fb3bf !important;
+    text-shadow: 0 0 8px rgba(79, 179, 191, 0.6) !important;
+    font-weight: 600;
+}
+
+/* عضو عادي - بدون توهج */
+.glow-rank-0,
+.username-rank-0 {
+    color: #a0a0a0 !important;
+    text-shadow: none !important;
+    font-weight: 500;
+}
+
+/* VIP (رتبة 22) — لون أساسي ذهبي/ناري، الأنيميشن في vip_flame_styles.css */
+.glow-rank-22,
+.username-rank-22 {
+    color: #FFC107 !important;
+    text-shadow:
+        0 0 10px rgba(255, 152, 0, 0.95),
+        0 0 22px rgba(244, 67, 54, 0.55),
+        0 0 38px rgba(244, 67, 54, 0.3) !important;
+    font-weight: 800;
+}
+
+/* --- أنماط شارات الرتب --- */
+.user-rank-badge {
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.85em;
+    transition: all 0.3s ease;
+}
+
+.user-rank-badge i {
+    font-size: 0.9em;
+}
+
+/* --- أنماط الاسم المتوهج في الرسائل --- */
+.message-username.glowing {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.message-username.glowing:hover {
+    filter: brightness(1.2);
+}
+
+/* --- أنماط آخر رسالة في الأقسام --- */
+.last-message-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    margin-top: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.last-message-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.last-message-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.last-message-author {
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.last-message-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary, #b0b0c0);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.last-message-time {
+    font-size: 0.75rem;
+    color: var(--text-muted, #808090);
+    white-space: nowrap;
+}

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الشكاوي</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="complaints_viewer.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="إدارة الشكاوي">
+    <meta property="og:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="إدارة الشكاوي">
+    <meta name="twitter:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .user-rank-badge {
+            padding: 3px 8px;
+            border-radius: 7px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9em;
+            text-shadow: 0 0 4px rgba(0,0,0,0.2);
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+            text-transform: uppercase;
+        }
+        .status-pending { background-color: #ffc107; color: #000; }
+        .status-on_hold { background-color: #17a2b8; color: #fff; }
+        .status-accepted { background-color: #28a745; color: #fff; }
+        .status-rejected { background-color: #dc3545; color: #fff; }
+
+        .category-pill, .priority-pill {
+            display: inline-block; padding: 2px 8px; border-radius: 6px;
+            font-size: 0.78em; font-weight: 700; margin-top: 4px;
+        }
+        .category-pill { background: rgba(64,128,255,0.1); color: #4080FF; }
+        .priority-pill.low    { background: rgba(79,179,191,0.12); color: #4fb3bf; }
+        .priority-pill.medium { background: rgba(255,193,7,0.12); color: #ffc107; }
+        .priority-pill.high   { background: rgba(252,52,79,0.12); color: #fc344f; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+    </style>
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+<div id="notification-area"></div>
+
+<div class="container">
+    <header class="header">
+        <h1><i class="fas fa-gavel"></i> إدارة الشكاوي</h1>
+    </header>
+    <main id="complaints-panel" style="display: none;">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> العودة للشات</a>
+        <nav class="tabs">
+            <button class="tab-button active" data-status="pending"><i class="fas fa-clock"></i> الشكاوي الحالية</button>
+            <button class="tab-button" data-status="accepted"><i class="fas fa-check-circle"></i> المقبولة</button>
+            <button class="tab-button" data-status="rejected"><i class="fas fa-times-circle"></i> المرفوضة</button>
+        </nav>
+
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>صاحب الشكوى</th>
+                        <th>المشتكى عليه</th>
+                        <th>العنوان</th>
+                        <th>الحالة</th>
+                        <th>التاريخ</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="complaints-list">
+                    <!-- Data will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+        <p id="no-complaints-message" style="text-align:center; padding: 20px; display:none;">لا توجد شكاوي في هذا القسم.</p>
+    </main>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Elements & State ---
+    const getEl = (id) => document.getElementById(id);
+    const complaintsPanel = getEl('complaints-panel');
+    const complaintsListBody = getEl('complaints-list');
+    const noComplaintsMsg = getEl('no-complaints-message');
+    const tabs = document.querySelectorAll('.tab-button');
+    let currentStatusFilter = 'pending';
+
+    // --- Centralized Rank Info ---
+    const getRankInfo = (rank) => {
+        const rankId = parseInt(rank, 10);
+        const ranks = {
+            4: { name: 'مالك السيرفر', icon: 'fa-crown', style: 'color: #000; background-image: linear-gradient(135deg, #FFD700, #FFA500); border-color: #FFD700;' },
+            7: { name: 'مبرمج السيرفر', icon: 'fa-code', style: 'color: #fff; background-image: linear-gradient(135deg, #00C9FF, #92FE9D); border-color: #00C9FF;' },
+            14: { name: 'طاقم الإدارة العلوي', icon: 'fa-user-tie', style: 'color: #fff; background: #c80000; border-color: #ff4d4d;' },
+            13: { name: 'مسؤول الإدارة العامة', icon: 'fa-user-shield', style: 'color: #fff; background: #a11515; border-color: #d13c3c;' },
+            12: { name: 'مساعد الإدارة العامة', icon: 'fa-user-cog', style: 'color: #fff; background: #7a1c1c; border-color: #a84848;' },
+            15: { name: 'مسؤول العصابات', icon: 'fa-skull-crossbones', style: 'color: #fff; background: #434343; border-color: #6e6e6e;' },
+            16: { name: 'مسؤول المنظمات', icon: 'fa-building-user', style: 'color: #fff; background: #00529b; border-color: #0077cc;' },
+            6: { name: 'قائد الـ FBI', icon: 'fa-user-secret', style: 'color: #fff; background-color: #b71c1c; border-color: #e57373;' },
+            5: { name: 'قائد شرطة لوس سانتوس', icon: 'fa-shield-alt', style: 'color: #fff; background-color: #1565c0; border-color: #64b5f6;' },
+            8: { name: 'إدارة المنتدى', icon: 'fa-shield-alt', style: 'color: #fff; background-image: linear-gradient(135deg, #f83600, #f9d423); border-color: #f83600;' },
+            10: { name: 'فريق الإدارة الرسمي', icon: 'fa-sitemap', style: 'color: #e0e0e0; background: #3d2d0c; border-color: #8a6a29;' },
+            11: { name: 'أدمن السيرفر', icon: 'fa-shield-halved', style: 'color: #e0e0e0; background: #3d2d0c; border-color: #8a6a29;' },
+            9: { name: 'فريق الدعم الفني', icon: 'fa-headset', style: 'color: #fff; background: #00838f; border-color: #4fb3bf;' },
+            0: { name: 'عضو', icon: 'fa-user', style: 'color: #a0a0a0; background: rgba(138, 138, 138, 0.1); border-color: #555;' }
+        };
+        return ranks[rankId] || ranks[0];
+    };
+
+    const createRankBadge = (rank) => {
+        const rankInfo = getRankInfo(rank);
+        const badge = document.createElement('span');
+        badge.className = 'user-rank-badge';
+        badge.style.cssText = rankInfo.style;
+        badge.innerHTML = `<i class="fas ${rankInfo.icon}"></i> ${rankInfo.name}`;
+        return badge.outerHTML;
+    };
+
+    // --- API & Notifications ---
+    async function apiCall(formData, endpoint = 'complaints_api.php') {
+        try {
+            const response = await fetch(endpoint, { method: 'POST', body: formData });
+            if (!response.ok) return { success: false, message: 'خطأ في استجابة الخادم.' };
+            return await response.json();
+        } catch (error) {
+            console.error('API Error:', error);
+            return { success: false, message: 'خطأ بالاتصال بالخادم.' };
+        }
+    }
+
+    function showNotification(message, type = 'success', duration = 4000) {
+        const notificationArea = getEl('notification-area');
+        const notif = document.createElement('div');
+        notif.className = `notification ${type}`;
+        notif.textContent = message;
+        notificationArea.appendChild(notif);
+        setTimeout(() => notif.classList.add('show'), 10);
+        setTimeout(() => {
+            notif.classList.remove('show');
+            notif.addEventListener('transitionend', () => notif.remove());
+        }, duration);
+    }
+
+    // --- Core Functions ---
+    async function checkAdminSession() {
+        const formData = new FormData();
+        formData.append('action', 'check_session');
+        const result = await apiCall(formData, 'auth.php');
+        
+        const getPermissionLevel = (rank) => {
+            const rankId = parseInt(rank, 10);
+            if ([4, 7, 14, 13, 12, 15, 16, 10, 11, 8].includes(rankId)) return 1;
+            return 0;
+        };
+
+        if (result.success && getPermissionLevel(result.data.admin_rank) > 0) {
+            complaintsPanel.style.display = 'block';
+            loadComplaints();
+        } else {
+            document.body.innerHTML = '<div style="text-align: center; padding: 50px; font-size: 1.5rem;">غير مصرح لك بالدخول إلى هذه الصفحة.</div>';
+        }
+    }
+
+    async function loadComplaints() {
+        complaintsListBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> جاري التحميل...</td></tr>';
+        noComplaintsMsg.style.display = 'none';
+
+        const formData = new FormData();
+        formData.append('action', 'get_complaints');
+        formData.append('status', currentStatusFilter);
+        const result = await apiCall(formData);
+
+        complaintsListBody.innerHTML = '';
+        if (result.success && result.data.length > 0) {
+            renderComplaintsTable(result.data);
+        } else {
+            noComplaintsMsg.style.display = 'block';
+        }
+    }
+
+    // --- Render Functions ---
+    const categoryLabels = {
+        rdm: 'RDM', vdm: 'VDM', dm: 'DM', cheating: 'غش',
+        rule_break: 'مخالفة قوانين', admin_abuse: 'سوء صلاحيات',
+        bug: 'خطأ تقني', harassment: 'مضايقة',
+        organization: 'منظمة', gang: 'عصابة', other: 'أخرى'
+    };
+    const priorityLabels = { low: 'منخفضة', medium: 'متوسطة', high: 'عالية' };
+    const decodeEntities = (s) => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); return t.value; };
+    const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+    function renderComplaintsTable(complaints) {
+        const statusMap = {
+            pending: { text: 'حالية', class: 'status-pending' },
+            on_hold: { text: 'قيد الانتظار', class: 'status-on_hold' },
+            accepted: { text: 'مقبولة', class: 'status-accepted' },
+            rejected: { text: 'مرفوضة', class: 'status-rejected' },
+        };
+
+        complaints.forEach(complaint => {
+            const complainantRankHTML = createRankBadge(complaint.author_details.admin_rank);
+            const accusedRankHTML = complaint.accused_details ? createRankBadge(complaint.accused_details.admin_rank) : '';
+            const statusInfo = statusMap[complaint.status] || statusMap.pending;
+            const catKey = (complaint.category || 'other');
+            const catLabel = categoryLabels[catKey] || catKey;
+            const prioKey = (complaint.priority || 'medium');
+            const prioLabel = priorityLabels[prioKey] || prioKey;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><div>${escapeHTML(complaint.complainant)}</div>${complainantRankHTML}</td>
+                <td><div>${escapeHTML(decodeEntities(complaint.accused))}</div>${accusedRankHTML || ''}</td>
+                <td>
+                    <div>${escapeHTML(decodeEntities(complaint.title))}</div>
+                    <span class="category-pill">${escapeHTML(catLabel)}</span>
+                    <span class="priority-pill ${prioKey}">أولوية ${escapeHTML(prioLabel)}</span>
+                </td>
+                <td><span class="status-badge ${statusInfo.class}">${statusInfo.text}</span></td>
+                <td>${new Date(complaint.timestamp * 1000).toLocaleDateString('ar-EG')}</td>
+                <td>
+                    <a href="complaints.html?id=${encodeURIComponent(complaint.id)}" target="_blank" class="action-button btn-manage" title="عرض التفاصيل"><i class="fas fa-eye"></i></a>
+                </td>
+            `;
+            complaintsListBody.appendChild(row);
+        });
+    }
+
+    // --- Event Listeners ---
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            currentStatusFilter = tab.dataset.status;
+            loadComplaints();
+        });
+    });
+
+    // --- Initial Load ---
+    checkAdminSession();
+});
+</script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>

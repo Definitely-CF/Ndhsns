@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="الملف الشخصي في مجتمع هافانا رول بلاي.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="profile.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="الملف الشخصي">
+    <meta property="og:description" content="الملف الشخصي في مجتمع هافانا رول بلاي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="الملف الشخصي">
+    <meta name="twitter:description" content="الملف الشخصي في مجتمع هافانا رول بلاي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #272B36; --card-bg: #2A2E39; --input-bg: rgba(0,0,0,0.3);
+            --glass-border: rgba(255, 255, 255, 0.08); --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF; --text-muted: #8A919F; --error-color: #ff5252;
+            --success-color: #4caf50; --online-color: #4caf50; --offline-color: #8A919F;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Tajawal', sans-serif; background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 86, 116, 0.12) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(64, 128, 255, 0.08) 0%, transparent 50%);
+            color: var(--text-primary); display: flex; justify-content: center; align-items: flex-start; padding: 10px;
+        }
+        .container { width: 100%; max-width: 900px; }
+        #notification-area { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 2000; display: flex; flex-direction: column; align-items: center; gap: 10px;}
+        .notification { padding: 12px 20px; border-radius: 10px; color: white; font-weight: 500; min-width: 300px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); opacity: 0; transform: translateY(-20px); transition: all 0.3s ease; }
+        .notification.show { opacity: 1; transform: translateY(0); }
+        .notification.error { background: var(--error-color); } .notification.success { background: var(--success-color); }
+
+        .profile-card { background: var(--card-bg); border-radius: 20px; border: 1px solid var(--glass-border); box-shadow: 0 10px 30px rgba(0,0,0,0.2); overflow: hidden; position: relative; }
+        .admin-view-banner { background: var(--accent-gradient); color: black; padding: 5px 10px; text-align: center; font-weight: bold; font-size: 0.9em; }
+        
+        /* Profile Effect Overlay */
+        .profile-effect-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .profile-effect-overlay.active {
+            opacity: 1;
+        }
+        .profile-effect-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        
+        .profile-header { position: relative; }
+        .profile-cover { width: 100%; height: 200px; object-fit: cover; background-color: var(--input-bg); display: block; }
+        .profile-header-content { position: absolute; bottom: -60px; width: 100%; display: flex; align-items: flex-end; padding: 0 20px; gap: 15px; }
+        .profile-avatar-wrapper { position: relative; flex-shrink: 0; }
+        .profile-avatar { width: 120px; height: 120px; border-radius: 50%; border: 5px solid var(--card-bg); object-fit: cover; background-color: var(--dark-bg); }
+        .status-dot { position: absolute; bottom: 10px; right: 10px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--card-bg); }
+        .status-dot.online { background-color: var(--online-color); } .status-dot.offline { background-color: var(--offline-color); }
+        .profile-info { padding-bottom: 10px; flex-grow: 1; min-width: 0; }
+        .profile-info h2 { font-size: 1.8rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        /* --- Professional Rank Badge --- */
+        .user-rank-badge {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+            margin-top: 5px;
+        }
+        .comment-author .user-rank-badge {
+            font-size: 0.8em;
+            padding: 2px 6px;
+            gap: 4px;
+        }
+
+        .profile-options { position: absolute; top: 10px; left: 10px; }
+        .options-btn { background: rgba(0,0,0,0.4); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1rem;}
+        .options-menu { display: none; position: absolute; left: 0; top: 40px; background: var(--card-bg); border-radius: 10px; list-style: none; padding: 5px; border: 1px solid var(--glass-border); z-index: 10; width: 180px;}
+        .options-menu.show { display: block; }
+        .options-menu li a { display: flex; align-items: center; gap: 8px; padding: 10px 12px; color: var(--text-primary); text-decoration: none; border-radius: 8px;}
+        .options-menu li a:hover { background-color: rgba(0, 86, 116, 0.2); }
+        .options-menu li a i { width: 15px; text-align: center; }
+
+        .profile-body { padding: 80px 20px 20px; }
+        .profile-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; text-align: center; padding: 15px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); margin-bottom: 25px; }
+        .stat a { text-decoration: none; color: inherit; display: block; padding: 10px; border-radius: 10px; transition: background-color 0.2s;}
+        .stat a:hover { background-color: rgba(255,255,255,0.05); }
+        .stat h4 { font-size: 1.5rem; background: var(--accent-gradient); -webkit-background-clip: text; color: transparent; }
+        .stat p { font-size: 0.9rem; color: var(--text-muted); }
+
+        .profile-section { margin-bottom: 25px; }
+        .profile-section h3 { margin-bottom: 15px; padding-bottom: 5px; border-bottom: 2px solid; border-image: var(--primary-gradient) 1; display: inline-block; }
+        .profile-bio p { color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+
+        /* Comments & Replies */
+        .comment-form { display: flex; gap: 10px; margin-bottom: 25px; }
+        .comment-form textarea { flex-grow: 1; height: 45px; resize: none; padding: 10px 15px; border-radius: 25px; border: 1px solid var(--glass-border); background-color: var(--input-bg); color: var(--text-primary); font-size: 1rem; }
+        .comment-form button { flex-shrink: 0; height: 45px; width: 45px; border-radius: 50%; background: var(--primary-gradient); border: none; color: white; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;}
+        .comment-form button:hover { transform: scale(1.1); }
+        .comments-list { display: flex; flex-direction: column; gap: 20px; }
+        .comment-container { animation: fadeIn 0.4s ease; transition: background-color 0.5s ease; }
+        .comment { display: flex; gap: 10px; position: relative; }
+        .comment-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .comment-content { flex-grow: 1; }
+        .comment-body { background: rgba(0,0,0,0.15); padding: 12px; border-radius: 12px; }
+        .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 10px;}
+        .comment-author { display: flex; align-items: center; gap: 8px; }
+        .comment-author a { font-weight: bold; text-decoration: none; color: var(--text-primary); }
+        .comment-actions { display: flex; gap: 8px; }
+        .comment-action-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; transition: color 0.2s; }
+        .comment-action-btn:hover { color: var(--text-primary); }
+        .comment-text { white-space: pre-wrap; word-wrap: break-word; color: var(--text-secondary); line-height: 1.5; }
+        .comment-footer { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .replies { margin-top: 15px; padding-right: 25px; border-right: 2px solid var(--glass-border); display: flex; flex-direction: column; gap: 15px; }
+        .reply-form { display: none; margin-top: 10px; gap: 10px; }
+        .reply-form.active { display: flex; animation: fadeIn 0.3s; }
+
+        .comment-edit-form textarea { width: 100%; margin-bottom: 8px; background: var(--input-bg); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 8px; padding: 8px;}
+        .comment-edit-actions { display: flex; justify-content: flex-end; gap: 8px; }
+        .comment-edit-btn { background-image: var(--primary-gradient); color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem; }
+        .comment-edit-btn.cancel { background: var(--text-muted); }
+
+        .centered-message { text-align: center; padding: 50px; font-size: 1.2rem; color: var(--text-primary); background: var(--card-bg); border-radius: 20px;}
+        
+        /* Modals */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); z-index: 1000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); padding: 20px; border-radius: 15px; width: 90%; max-width: 400px; max-height: 80vh; display: flex; flex-direction: column; border: 1px solid var(--glass-border); box-shadow: 0 5px 25px rgba(0,0,0,0.3); }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; margin-bottom: 15px; }
+        .modal-title { font-size: 1.2rem; font-weight: 700; }
+        .modal-close { background:none; border:none; color: var(--text-primary); font-size: 1.5rem; cursor: pointer;}
+        .modal-body { overflow-y: auto; color: var(--text-secondary); }
+        .modal-footer { display:flex; justify-content: flex-end; gap: 10px; padding-top: 15px; border-top: 1px solid var(--glass-border); margin-top: auto; }
+        .action-button { width: auto; padding: 10px 20px; border: none; color: white; font-size: 1rem; border-radius: 8px; cursor: pointer; }
+        .btn-delete { background: var(--error-color); } .btn-secondary { background: rgba(255,255,255,0.1); }
+        
+        .visitors-list { list-style: none; overflow-y: auto; }
+        .visitor-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; text-decoration: none; color: var(--text-primary);}
+        .visitor-item:hover { background-color: rgba(255,255,255,0.05); }
+        .visitor-item img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover;}
+        .back-to-chat { display: block; text-align: center; margin-top: 20px; color: var(--text-secondary); text-decoration: none; }
+
+        /* Admin Rename Modal */
+        .admin-rename-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-top: 8px;
+        }
+        .admin-rename-input:focus {
+            border-color: #4080FF;
+        }
+        .admin-rename-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+        .admin-rename-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+        .btn-admin-rename {
+            background: linear-gradient(135deg, #4080FF, #005674);
+        }
+        .options-menu li a.admin-action-item {
+            color: #ff9f43;
+        }
+        .options-menu li a.admin-action-item i {
+            color: #ff9f43;
+        }
+        
+        /* User Medals */
+        .user-medals {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        
+        .user-medal {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .user-medal:hover {
+            transform: scale(1.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .medal-tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.8em;
+            white-space: nowrap;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .medal-tooltip.show {
+            opacity: 1;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .container { max-width: 100%; }
+            .profile-card { border-radius: 0; }
+            .profile-cover { height: 150px; }
+            .profile-header-content { bottom: -50px; padding: 0 15px; gap: 10px; }
+            .profile-avatar { width: 100px; height: 100px; border-width: 4px; }
+            .profile-info h2 { font-size: 1.4rem; }
+            .profile-info .user-rank-badge { font-size: 0.9rem; }
+            .profile-body { padding: 65px 15px 15px; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+<div id="notification-area"></div>
+
+<div class="container" id="profile-container" style="display: none;">
+    <!-- Content injected by JS -->
+</div>
+
+<div class="container" id="message-container" style="display: none;">
+    <!-- For loading/error messages -->
+</div>
+
+<!-- Visitors Modal -->
+<div class="modal" id="visitors-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title">زوار الملف الشخصي</h3>
+            <button class="modal-close" data-modal-close>&times;</button>
+        </div>
+        <div class="modal-body">
+            <ul class="visitors-list" id="visitors-list-content"></ul>
+            <p id="visitors-status-msg" style="display:none; text-align:center; padding: 20px;"></p>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Rename Modal -->
+<div class="modal" id="admin-rename-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="fas fa-user-edit" style="color:#ff9f43; margin-left:8px;"></i> تغيير اسم المستخدم</h3>
+            <button class="modal-close" data-modal-close>&times;</button>
+        </div>
+        <div class="modal-body">
+            <label class="admin-rename-label" for="admin-rename-current">المستخدم الحالي:</label>
+            <input type="text" id="admin-rename-current" class="admin-rename-input" readonly style="opacity:0.6; cursor:not-allowed;">
+            <br><br>
+            <label class="admin-rename-label" for="admin-rename-new">الاسم الجديد:</label>
+            <input type="text" id="admin-rename-new" class="admin-rename-input" placeholder="أدخل الاسم الجديد..." maxlength="30" autocomplete="off">
+            <p class="admin-rename-note">
+                <i class="fas fa-info-circle"></i>
+                يجب أن يكون الاسم بين 3 و30 حرفاً، ويحتوي على أحرف وأرقام وشرطات سفلية فقط.<br>
+                سيتم إشعار المستخدم بتغيير اسمه.
+            </p>
+            <p id="admin-rename-error" style="color:var(--error-color); font-size:0.88rem; margin-top:8px; display:none;"></p>
+        </div>
+        <div class="modal-footer">
+            <button class="action-button btn-secondary" data-modal-close>إلغاء</button>
+            <button class="action-button btn-admin-rename" id="admin-rename-confirm-btn">
+                <i class="fas fa-check"></i> تأكيد التغيير
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal" id="confirmation-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 class="modal-title" id="confirmation-title"></h3>
+            <button class="modal-close" data-confirm-action="cancel">&times;</button>
+        </div>
+        <div class="modal-body" id="confirmation-body"></div>
+        <div class="modal-footer">
+             <button class="action-button btn-secondary" data-confirm-action="cancel">إلغاء</button>
+             <button class="action-button btn-delete" data-confirm-action="confirm">تأكيد</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Globals & Elements ---
+    const getEl = (id) => document.getElementById(id);
+    const profileContainer = getEl('profile-container');
+    const messageContainer = getEl('message-container');
+    const confirmationModal = getEl('confirmation-modal');
+    let loggedInUser = null;
+    let viewingUser = null;
+    let currentEffectVideo = null;
+
+    // Function to load and play profile effect
+    const loadProfileEffect = (effectPath) => {
+        const effectOverlay = getEl('profile-effect-overlay');
+        const effectVideo = getEl('profile-effect-video');
+
+        if (effectPath && effectVideo) {
+            effectVideo.src = effectPath;
+            effectVideo.load();
+            
+            // Remove any existing event listeners to prevent duplicates
+            effectVideo.removeEventListener('ended', handleVideoEnd);
+            
+            // Add event listener for when video ends
+            effectVideo.addEventListener('ended', handleVideoEnd);
+            
+            effectVideo.play().catch(error => console.error('Error playing video:', error));
+            effectOverlay.classList.add('active');
+            currentEffectVideo = effectVideo;
+        } else if (effectOverlay) {
+            effectOverlay.classList.remove('active');
+            if (currentEffectVideo) {
+                currentEffectVideo.pause();
+                currentEffectVideo.removeAttribute('src');
+                currentEffectVideo.load();
+                currentEffectVideo = null;
+            }
+        }
+    };
+
+    // Function to handle video end - hide effect and don't repeat
+    const handleVideoEnd = () => {
+        const effectOverlay = getEl('profile-effect-overlay');
+        if (effectOverlay) {
+            effectOverlay.classList.remove('active');
+        }
+        if (currentEffectVideo) {
+            currentEffectVideo.pause();
+            currentEffectVideo.currentTime = 0; // Reset to beginning for next play
+        }
+    };
+
+    // --- Centralized Rank Info ---
+    const getRankInfo = (rank) => {
+        const rankId = parseInt(rank, 10);
+        const ranks = {
+            4: { name: 'مالك السيرفر', icon: 'fa-crown', style: 'color: #000; background-image: linear-gradient(135deg, #FFD700, #FFA500); border-color: #FFD700;' },
+            7: { name: 'مبرمج السيرفر', icon: 'fa-code', style: 'color: #fff; background-image: linear-gradient(135deg, #00C9FF, #92FE9D); border-color: #00C9FF;' },
+            14: { name: 'طاقم الإدارة العلوي', icon: 'fa-user-tie', style: 'color: #fff; background: #c80000; border-color: #ff4d4d;' },
+            13: { name: 'مسؤول الإدارة العامة', icon: 'fa-user-shield', style: 'color: #fff; background: #a11515; border-color: #d13c3c;' },
+            12: { name: 'مساعد الإدارة العامة', icon: 'fa-user-cog', style: 'color: #fff; background: #7a1c1c; border-color: #a84848;' },
+            15: { name: 'مسؤول العصابات', icon: 'fa-skull-crossbones', style: 'color: #fff; background: #434343; border-color: #6e6e6e;' },
+            16: { name: 'مسؤول المنظمات', icon: 'fa-building-user', style: 'color: #fff; background: #00529b; border-color: #0077cc;' },
+            6: { name: 'قائد الـ FBI', icon: 'fa-user-secret', style: 'color: #fff; background-color: #b71c1c; border-color: #e57373;' },
+            5: { name: 'قائد شرطة لوس سانتوس', icon: 'fa-shield-alt', style: 'color: #fff; background-color: #1565c0; border-color: #64b5f6;' },
+            8: { name: 'إدارة المنتدى', icon: 'fa-shield-alt', style: 'color: #fff; background-image: linear-gradient(135deg, #f83600, #f9d423); border-color: #f83600;' },
+            10: { name: 'فريق الإدارة الرسمي', icon: 'fa-sitemap', style: 'color: #e0e0e0; background: #3d2d0c; border-color: #8a6a29;' },
+            11: { name: 'أدمن السيرفر', icon: 'fa-shield-halved', style: 'color: #e0e0e0; background: #3d2d0c; border-color: #8a6a29;' },
+            9: { name: 'فريق الدعم الفني', icon: 'fa-headset', style: 'color: #fff; background: #00838f; border-color: #4fb3bf;' },
+            0: { name: 'عضو', icon: 'fa-user', style: 'color: #a0a0a0; background: rgba(138, 138, 138, 0.1); border-color: #555;' }
+        };
+        return ranks[rankId] || ranks[0];
+    };
+
+    const createRankBadge = (rank, isSmall = false) => {
+        const rankInfo = getRankInfo(rank);
+        const badge = document.createElement('span');
+        badge.className = 'user-rank-badge';
+        badge.style.cssText = rankInfo.style;
+        badge.innerHTML = `<i class="fas ${rankInfo.icon}"></i> ${rankInfo.name}`;
+        if(isSmall) {
+            badge.classList.add('small');
+        }
+        return badge;
+    };
+    
+    // --- API & Notifications ---
+    async function apiCall(endpoint, formData) {
+        try {
+            const url = endpoint.startsWith('./') ? endpoint : './' + endpoint;
+            const response = await fetch(url, { method: 'POST', body: formData });
+            if (!response.ok) {
+                console.error(`Server error for ${url}:`, response.status, await response.text());
+                return { success: false, message: 'خطأ من الخادم.' };
+            }
+            return await response.json();
+        } catch (error) {
+            console.error("API Error:", error);
+            showNotification("خطأ في الاتصال بالخادم.", 'error');
+            return { success: false, message: "خطأ في الاتصال." };
+        }
+    }
+
+    function showNotification(message, type = 'success', duration = 4000) {
+        const notif = document.createElement('div');
+        notif.className = `notification ${type}`;
+        notif.textContent = message;
+        getEl('notification-area').appendChild(notif);
+        setTimeout(() => notif.classList.add('show'), 10);
+        setTimeout(() => {
+            notif.classList.remove('show');
+            notif.addEventListener('transitionend', () => notif.remove());
+        }, duration);
+    }
+
+    let confirmationCallback = null;
+    function showConfirmationModal(title, body, callback) {
+        getEl('confirmation-title').textContent = title;
+        const bodyEl = getEl('confirmation-body');
+        bodyEl.innerHTML = '';
+        if (typeof body === 'string') {
+            bodyEl.innerHTML = body;
+        } else {
+            bodyEl.appendChild(body);
+        }
+        
+        confirmationCallback = callback;
+        confirmationModal.classList.add('active');
+    }
+
+    // --- Core Profile Logic ---
+    async function loadProfile() {
+        messageContainer.innerHTML = '<div class="centered-message"><i class="fas fa-spinner fa-spin fa-2x"></i></div>';
+        messageContainer.style.display = 'block';
+        profileContainer.style.display = 'none';
+
+        const usernameParam = new URLSearchParams(window.location.search).get('user');
+        if (!usernameParam) {
+            messageContainer.innerHTML = '<div class="centered-message">اسم المستخدم غير محدد.</div>';
+            return;
+        }
+
+        const sessionFormData = new FormData();
+        sessionFormData.append('action', 'check_session');
+        const sessionResult = await apiCall('auth.php', sessionFormData);
+        if (sessionResult.success) loggedInUser = sessionResult.data;
+
+        const profileFormData = new FormData();
+        profileFormData.append('username', usernameParam);
+        const result = await apiCall('get_profile.php', profileFormData);
+
+        if (result.success) {
+            populateProfile(result.data);
+            messageContainer.style.display = 'none';
+            profileContainer.style.display = 'block';
+        } else {
+             let msg = result.message;
+             let icon = 'fa-exclamation-triangle';
+             if (result.data?.profile_locked) icon = 'fa-lock';
+             
+             messageContainer.innerHTML = `<div class="centered-message"><h2><i class="fas ${icon}"></i></h2><p>${msg}</p><br><a href="index.html" class="back-to-chat"><i class="fas fa-arrow-left"></i> العودة للدردشة</a></div>`;
+        }
+    }
+
+    function populateProfile(data) {
+        viewingUser = data.username;
+        document.title = `الملف الشخصي - ${viewingUser}`;
+        const isOwner = loggedInUser && loggedInUser.username.toLowerCase() === viewingUser.toLowerCase();
+        const isAdminViewing = loggedInUser && loggedInUser.admin_rank >= 3;
+        
+        const isOnline = (Date.now() / 1000) - data.last_activity < 60;
+        const canComment = loggedInUser && (!data.privacy_settings?.comments_locked || isOwner || isAdminViewing);
+
+        let adminBanner = '';
+        if (data.viewing_as_admin) {
+            adminBanner = `<div class="admin-view-banner"><i class="fas fa-user-shield"></i> أنت تعرض هذا الملف الشخصي كمشرف</div>`;
+        }
+        if (data.privacy_settings?.profile_locked && !isOwner && !isAdminViewing) {
+             adminBanner += `<div class="admin-view-banner" style="background:var(--error-color); color:white;"><i class="fas fa-lock"></i> هذا الملف الشخصي مقفل.</div>`;
+        }
+        if (data.privacy_settings?.comments_locked && !canComment) {
+            adminBanner += `<div class="admin-view-banner" style="background:var(--warn-color); color:black;"><i class="fas fa-comment-slash"></i> التعليقات مقفلة على هذا الحائط.</div>`;
+        }
+
+        const rankBadgeHTML = createRankBadge(data.admin_rank).outerHTML;
+
+        profileContainer.innerHTML = `
+            <div class="profile-card">
+                ${adminBanner}
+               <div class="profile-effect-overlay" id="profile-effect-overlay">
+                    <video class="profile-effect-video" id="profile-effect-video" muted autoplay playsinline></video>
+                </div>
+                <header class="profile-header">
+                    <img src="${data.profile_cover || 'uploads/covers/default.png'}?t=${Date.now()}" class="profile-cover" onerror="this.onerror=null;this.src='uploads/covers/default.png';">
+                    <div class="profile-header-content">
+                        <div class="profile-avatar-wrapper">
+                            <img src="${data.profile_picture || 'uploads/avatars/default.png'}?t=${Date.now()}" class="profile-avatar" onerror="this.onerror=null;this.src='uploads/avatars/default.png';">
+                            <span class="status-dot ${isOnline ? 'online' : 'offline'}" title="${isOnline ? 'متصل' : 'غير متصل'}"></span>
+                        </div>
+                        <div class="profile-info">
+                            <h2>${data.username}</h2>
+                            ${rankBadgeHTML}
+                            <div class="user-medals" id="user-medals"></div>
+                        </div>
+                    </div>
+                    <div class="profile-options">
+                        <button class="options-btn" id="options-btn" aria-label="خيارات"><i class="fas fa-ellipsis-v"></i></button>
+                        <ul class="options-menu" id="options-menu">
+                            <li><a href="#" id="view-visitors-btn"><i class="fas fa-eye"></i> عرض الزوار</a></li>
+                            ${!isOwner && loggedInUser ? `<li><a href="#" id="private-message-btn"><i class="fas fa-envelope"></i> رسالة خاصة</a></li>` : ''}
+                            ${isOwner ? `<li><a href="settings.html"><i class="fas fa-cog"></i> الإعدادات</a></li>` : ''}
+                            ${isAdminViewing && !isOwner ? `<li><a href="#" id="admin-rename-btn" class="admin-action-item"><i class="fas fa-user-edit"></i> تغيير اسم المستخدم</a></li>` : ''}
+                        </ul>
+                    </div>
+                </header>
+                <div class="profile-body">
+                    <div class="profile-stats">
+                        <div class="stat"><a href="user_messages.html?user=${data.username}"><h4>${data.message_count || 0}</h4><p>الرسائل</p></a></div>
+                        <div class="stat"><a href="#"><h4>${data.likes_received || 0}</h4><p>الإعجابات</p></a></div>
+                        <div class="stat"><a href="#"><h4>${new Date(data.join_date).toLocaleDateString('ar-EG')}</h4><p>الانضمام</p></a></div>
+                    </div>
+                    <div class="profile-bio profile-section">
+                        <h3><i class="fas fa-address-card"></i> نبذة تعريفية</h3>
+                        <p>${data.bio || 'لا توجد نبذة تعريفية.'}</p>
+                    </div>
+                    <div class="profile-wall profile-section">
+                        <h3><i class="fas fa-comments"></i> الحائط الشخصي</h3>
+                        ${canComment ? `
+                        <form class="comment-form" id="comment-form">
+                            <textarea placeholder="اكتب تعليقاً..." id="comment-input" required maxlength="300"></textarea>
+                            <button type="submit" aria-label="إرسال التعليق"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                        ` : ''}
+                        <div class="comments-list" id="comments-list"></div>
+                    </div>
+                </div>
+            </div>
+            <a href="index.html" class="back-to-chat"><i class="fas fa-arrow-left"></i> العودة إلى الدردشة</a>
+        `;
+
+        const commentsList = getEl('comments-list');
+        if (data.profile_comments && data.profile_comments.length > 0) {
+            commentsList.innerHTML = ''; // Clear previous comments
+            data.profile_comments.forEach(comment => commentsList.appendChild(createCommentElement(comment)));
+        } else {
+            commentsList.innerHTML = '<p style="text-align:center; color: var(--text-muted); padding: 20px 0;">لا توجد تعليقات على الحائط بعد.</p>';
+        }
+        
+        attachEventListeners();
+        
+        // تحميل وعرض مداليات المستخدم
+        loadUserMedals(data.username);
+        
+        // Handle profile effect
+        if (data.active_effect) {
+            loadProfileEffect(data.active_effect.file_path);
+        } else {
+            loadProfileEffect(null);
+        }
+        
+        const highlightedId = new URLSearchParams(window.location.search).get('highlight_comment');
+        if (highlightedId) {
+            const el = document.querySelector(`[data-comment-id="${highlightedId}"]`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                el.style.backgroundColor = 'rgba(0, 86, 116, 0.2)';
+                setTimeout(() => { el.style.backgroundColor = ''; }, 3000);
+            }
+        }
+    }
+    
+    function createCommentElement(comment) {
+        const commentContainer = document.createElement('div');
+        commentContainer.className = 'comment-container';
+        commentContainer.dataset.commentId = comment.id;
+
+        const isAuthor = loggedInUser && loggedInUser.username.toLowerCase() === comment.author.toLowerCase();
+        const canDelete = loggedInUser && (loggedInUser.username.toLowerCase() === viewingUser.toLowerCase() || isAuthor || loggedInUser.admin_rank >= 3);
+        const rankBadgeHTML = createRankBadge(comment.author_rank, true).outerHTML;
+        
+        let actionsHTML = ``;
+        if (loggedInUser) {
+             actionsHTML += `<a href="#" class="comment-action-btn reply-comment"><i class="fas fa-reply"></i> رد</a>`;
+        }
+        if (isAuthor) {
+            actionsHTML += `<button class="comment-action-btn edit-comment" title="تعديل"><i class="fas fa-pencil-alt"></i></button>`;
+        }
+        if (canDelete) {
+             actionsHTML += `<button class="comment-action-btn delete-comment" title="حذف"><i class="fas fa-trash"></i></button>`;
+        }
+
+        commentContainer.innerHTML = `
+            <div class="comment">
+                <a href="?user=${comment.author}"><img src="${comment.author_avatar}" alt="${comment.author}" class="comment-avatar" onerror="this.onerror=null;this.src='uploads/avatars/default.png';"></a>
+                <div class="comment-content">
+                    <div class="comment-body">
+                        <div class="comment-header">
+                             <div class="comment-author">
+                                 <a href="?user=${comment.author}">${comment.author}</a>
+                                 ${rankBadgeHTML}
+                             </div>
+                        </div>
+                        <p class="comment-text">${comment.text}</p>
+                        <div class="comment-footer">
+                            <div class="comment-actions">${actionsHTML}</div>
+                            <span>${new Date(comment.timestamp * 1000).toLocaleString('ar-EG')}</span>
+                        </div>
+                    </div>
+                    <div class="replies"></div>
+                    <form class="reply-form comment-form"></form>
+                </div>
+            </div>`;
+        
+        if (comment.replies && comment.replies.length > 0) {
+            const repliesContainer = commentContainer.querySelector('.replies');
+            comment.replies.forEach(reply => repliesContainer.appendChild(createCommentElement(reply)));
+        }
+
+        return commentContainer;
+    }
+
+    async function handlePostComment(text, parentId = null, form) {
+        const button = form.querySelector('button');
+        button.disabled = true;
+        const formData = new FormData();
+        formData.append('profile_owner', viewingUser);
+        formData.append('comment_text', text);
+        if (parentId) formData.append('parent_id', parentId);
+        
+        const result = await apiCall('add_profile_comment.php', formData);
+        button.disabled = false; // Re-enable button
+        if (result.success) {
+            showNotification('تم إضافة التعليق بنجاح.', 'success');
+            loadProfile(); // Reload everything to show the new comment
+        } else {
+            showNotification(result.message, 'error');
+        }
+    }
+
+    // --- Event Listeners (unchanged from original file) ---
+    function attachEventListeners() {
+        const optionsBtn = getEl('options-btn');
+        const optionsMenu = getEl('options-menu');
+        if (optionsBtn) {
+            optionsBtn.addEventListener('click', (e) => { e.stopPropagation(); optionsMenu.classList.toggle('show'); });
+            document.addEventListener('click', (e) => {
+                 if (!optionsBtn.contains(e.target)) optionsMenu.classList.remove('show');
+            });
+        }
+
+        const viewVisitorsBtn = getEl('view-visitors-btn');
+        const visitorsModal = getEl('visitors-modal');
+        if(viewVisitorsBtn) {
+            viewVisitorsBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                optionsMenu.classList.remove('show');
+                const formData = new FormData();
+                formData.append('username', viewingUser);
+                const result = await apiCall('get_profile_visitors.php', formData);
+                
+                const listEl = getEl('visitors-list-content');
+                const statusMsg = getEl('visitors-status-msg');
+                listEl.innerHTML = '';
+                statusMsg.style.display = 'none';
+
+                if(result.success && result.data.length > 0) {
+                    result.data.forEach(visitor => {
+                        const item = document.createElement('a');
+                        item.href = `?user=${visitor.username}`;
+                        item.className = 'visitor-item';
+                        item.innerHTML = `<img src="${visitor.avatar}" alt="${visitor.username}" onerror="this.onerror=null;this.src='uploads/avatars/default.png';"><span>${visitor.username}</span>`;
+                        listEl.appendChild(item);
+                    });
+                } else {
+                    statusMsg.textContent = result.success ? 'لم يزر أحد هذا الملف الشخصي بعد.' : result.message;
+                    statusMsg.style.display = 'block';
+                }
+                visitorsModal.classList.add('active');
+            });
+        }
+
+        // معالج زر الرسالة الخاصة
+        const privateMessageBtn = getEl('private-message-btn');
+        if (privateMessageBtn) {
+            privateMessageBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                optionsMenu.classList.remove('show');
+                
+                if (!loggedInUser) {
+                    showNotification('يجب تسجيل الدخول لإرسال رسالة خاصة.', 'error');
+                    return;
+                }
+                
+                // فتح صفحة الرسائل الخاصة مع تحديد المستخدم
+                window.location.href = `private_messages.html?user=${encodeURIComponent(viewingUser)}`;
+            });
+        }
+
+        // --- Admin Rename Button ---
+        const adminRenameBtn = getEl('admin-rename-btn');
+        if (adminRenameBtn) {
+            adminRenameBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                optionsMenu.classList.remove('show');
+
+                // Fill current username
+                const currentInput = getEl('admin-rename-current');
+                const newInput = getEl('admin-rename-new');
+                const errorEl = getEl('admin-rename-error');
+                if (currentInput) currentInput.value = viewingUser;
+                if (newInput) { newInput.value = ''; newInput.focus(); }
+                if (errorEl) { errorEl.style.display = 'none'; errorEl.textContent = ''; }
+
+                const modal = getEl('admin-rename-modal');
+                if (modal) modal.classList.add('active');
+            });
+        }
+
+        // Admin Rename Confirm
+        const adminRenameConfirmBtn = getEl('admin-rename-confirm-btn');
+        if (adminRenameConfirmBtn) {
+            adminRenameConfirmBtn.addEventListener('click', async () => {
+                const newNameInput = getEl('admin-rename-new');
+                const errorEl = getEl('admin-rename-error');
+                const newName = newNameInput ? newNameInput.value.trim() : '';
+
+                // Client-side validation
+                if (!newName) {
+                    if (errorEl) { errorEl.textContent = 'يرجى إدخال الاسم الجديد.'; errorEl.style.display = 'block'; }
+                    return;
+                }
+                if (!/^[a-zA-Z0-9_\u0600-\u06FF]{3,30}$/.test(newName)) {
+                    if (errorEl) { errorEl.textContent = 'الاسم غير صالح. يجب أن يكون 3-30 حرفاً (أحرف، أرقام، شرطة سفلية).'; errorEl.style.display = 'block'; }
+                    return;
+                }
+                if (newName.toLowerCase() === viewingUser.toLowerCase()) {
+                    if (errorEl) { errorEl.textContent = 'الاسم الجديد مطابق للاسم الحالي.'; errorEl.style.display = 'block'; }
+                    return;
+                }
+
+                // Disable button during request
+                adminRenameConfirmBtn.disabled = true;
+                adminRenameConfirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ التنفيذ...';
+                if (errorEl) { errorEl.style.display = 'none'; }
+
+                const formData = new FormData();
+                formData.append('action', 'admin_rename_user');
+                formData.append('username', viewingUser);
+                formData.append('new_name', newName);
+
+                const result = await apiCall('admin_api.php', formData);
+
+                adminRenameConfirmBtn.disabled = false;
+                adminRenameConfirmBtn.innerHTML = '<i class="fas fa-check"></i> تأكيد التغيير';
+
+                if (result.success) {
+                    // Close modal
+                    const modal = getEl('admin-rename-modal');
+                    if (modal) modal.classList.remove('active');
+                    showNotification(result.message, 'success');
+                    // Redirect to new profile URL
+                    setTimeout(() => {
+                        window.location.href = 'profile.html?user=' + encodeURIComponent(newName);
+                    }, 1200);
+                } else {
+                    if (errorEl) { errorEl.textContent = result.message || 'حدث خطأ غير متوقع.'; errorEl.style.display = 'block'; }
+                    showNotification(result.message, 'error');
+                }
+            });
+
+            // Allow pressing Enter in the new name input to confirm
+            const newNameInput = getEl('admin-rename-new');
+            if (newNameInput) {
+                newNameInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        adminRenameConfirmBtn.click();
+                    }
+                });
+            }
+        }
+
+        const commentForm = getEl('comment-form');
+        if (commentForm) {
+            commentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const input = getEl('comment-input');
+                if (!loggedInUser) return showNotification('يجب تسجيل الدخول للتعليق.', 'error');
+                if (!input.value.trim()) return;
+                handlePostComment(input.value.trim(), null, commentForm);
+            });
+        }
+        
+        const commentsList = getEl('comments-list');
+        if(commentsList) {
+            commentsList.addEventListener('click', (e) => {
+                const target = e.target;
+                const commentContainer = target.closest('.comment-container');
+                if (!commentContainer) return;
+
+                if (target.closest('.reply-comment')) {
+                    e.preventDefault();
+                    if (!loggedInUser) return showNotification('يجب تسجيل الدخول للرد.', 'error');
+                    const form = commentContainer.querySelector('.reply-form');
+                    form.classList.toggle('active');
+                    if (form.classList.contains('active')) {
+                        form.innerHTML = `<textarea placeholder="اكتب ردك..." required maxlength="300"></textarea><button type="submit"><i class="fas fa-paper-plane"></i></button>`;
+                        form.querySelector('textarea').focus();
+                    } else {
+                        form.innerHTML = '';
+                    }
+                }
+                if (target.closest('.delete-comment')) {
+                    e.preventDefault();
+                    const bodyContent = document.createElement('div');
+                    bodyContent.innerHTML = `<p>هل أنت متأكد من حذف هذا التعليق؟</p>`;
+                     if(loggedInUser && loggedInUser.admin_rank >= 3 && loggedInUser.username.toLowerCase() !== commentContainer.querySelector('.comment-author a').textContent.toLowerCase()) {
+                         const reasonInput = document.createElement('input');
+                         reasonInput.type = 'text';
+                         reasonInput.id = 'admin-delete-reason';
+                         reasonInput.placeholder = 'سبب الحذف (اختياري, سيصل إشعار)';
+                         reasonInput.style = 'width: 100%; padding: 8px; border-radius: 5px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-primary); margin-top: 10px;';
+                         bodyContent.appendChild(reasonInput);
+                     }
+
+                    showConfirmationModal('تأكيد الحذف', bodyContent, async (confirmed) => {
+                        if (confirmed) {
+                           const reason = document.getElementById('admin-delete-reason')?.value || '';
+                           const formData = new FormData();
+                           formData.append('action', 'delete_comment');
+                           formData.append('profile_owner', viewingUser);
+                           formData.append('comment_id', commentContainer.dataset.commentId);
+                           formData.append('reason', reason);
+                           const result = await apiCall('profile_api.php', formData);
+                           showNotification(result.message, result.success ? 'success' : 'error');
+                           if (result.success) loadProfile();
+                        }
+                    });
+                }
+            });
+
+            commentsList.addEventListener('submit', (e) => {
+                if(e.target.classList.contains('reply-form')) {
+                    e.preventDefault();
+                    const textarea = e.target.querySelector('textarea');
+                    const text = textarea.value.trim();
+                    if(!text) return;
+                    const parentId = e.target.closest('.comment-container').dataset.commentId;
+                    handlePostComment(text, parentId, e.target);
+                }
+            });
+        }
+    }
+
+    document.addEventListener('click', e => {
+        if (e.target.matches('.modal') || e.target.closest('[data-modal-close]')) {
+             e.target.closest('.modal')?.classList.remove('active');
+        }
+    });
+
+    confirmationModal.addEventListener('click', e => {
+        const action = e.target.closest('[data-confirm-action]')?.dataset.confirmAction;
+        if (action === 'cancel') {
+             confirmationModal.classList.remove('active');
+             if (confirmationCallback) { confirmationCallback(false); confirmationCallback = null; }
+        }
+        if (action === 'confirm') {
+             confirmationModal.classList.remove('active');
+             if (confirmationCallback) { confirmationCallback(true); confirmationCallback = null; }
+        }
+    });
+
+    // وظائف المداليات
+    async function loadUserMedals(username) {
+        try {
+            const response = await fetch(`medals_api.php?action=get_user_medals&username=${encodeURIComponent(username)}`);
+            if (response.ok) {
+                const userMedals = await response.json();
+                await displayUserMedals(userMedals);
+            }
+        } catch (error) {
+            console.error('Error loading user medals:', error);
+        }
+    }
+    
+    async function displayUserMedals(userMedalIds) {
+        const medalsContainer = getEl('user-medals');
+        if (!medalsContainer || !userMedalIds || userMedalIds.length === 0) {
+            if (medalsContainer) medalsContainer.innerHTML = '';
+            return;
+        }
+        
+        try {
+            // تحميل بيانات جميع المداليات
+            const response = await fetch('medals_api.php?action=get_medals');
+            if (!response.ok) return;
+            
+            const allMedals = await response.json();
+            const userMedalsData = allMedals.filter(medal => userMedalIds.includes(medal.id));
+            
+            medalsContainer.innerHTML = '';
+            
+            userMedalsData.forEach(medal => {
+                const medalImg = document.createElement('img');
+                medalImg.src = medal.path;
+                medalImg.alt = medal.name;
+                medalImg.className = 'user-medal';
+                medalImg.title = medal.name;
+                
+                // إضافة tooltip عند hover
+                medalImg.addEventListener('mouseenter', (e) => {
+                    showMedalTooltip(e, medal.name);
+                });
+                
+                medalImg.addEventListener('mouseleave', () => {
+                    hideMedalTooltip();
+                });
+                
+                medalsContainer.appendChild(medalImg);
+            });
+        } catch (error) {
+            console.error('Error displaying medals:', error);
+        }
+    }
+    
+    let tooltipElement = null;
+    
+    function showMedalTooltip(event, medalName) {
+        hideMedalTooltip(); // إزالة أي tooltip موجود
+        
+        tooltipElement = document.createElement('div');
+        tooltipElement.className = 'medal-tooltip';
+        tooltipElement.textContent = medalName;
+        document.body.appendChild(tooltipElement);
+        
+        const rect = event.target.getBoundingClientRect();
+        tooltipElement.style.left = rect.left + (rect.width / 2) - (tooltipElement.offsetWidth / 2) + 'px';
+        tooltipElement.style.top = rect.top - tooltipElement.offsetHeight - 8 + 'px';
+        
+        setTimeout(() => {
+            if (tooltipElement) tooltipElement.classList.add('show');
+        }, 10);
+    }
+    
+    function hideMedalTooltip() {
+        if (tooltipElement) {
+            tooltipElement.classList.remove('show');
+            setTimeout(() => {
+                if (tooltipElement) {
+                    tooltipElement.remove();
+                    tooltipElement = null;
+                }
+            }, 300);
+        }
+    }
+
+    loadProfile();
+});
+</script>
+<script src="rank_glow_system.js"></script>
+</body>
+</html>

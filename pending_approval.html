@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابك قيد المراجعة - Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="pending_approval.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="حسابك قيد المراجعة - Havana Roleplay">
+    <meta property="og:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="حسابك قيد المراجعة - Havana Roleplay">
+    <meta name="twitter:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #272B36;
+            --card-bg: #2A2E39;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF;
+            --warning-color: #ffc107;
+            --error-color: #ff5252;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle at 15% 50%, rgba(0, 86, 116, 0.12) 0%, transparent 50%), 
+                              radial-gradient(circle at 85% 30%, rgba(0, 86, 116, 0.15) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+        
+        .icon-container {
+            margin-bottom: 30px;
+        }
+        
+        .icon-container i {
+            font-size: 4rem;
+            color: var(--warning-color);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        
+        .user-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .user-info h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .user-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            justify-content: center;
+        }
+        
+        .btn-logout {
+            background: var(--error-color);
+            color: white;
+        }
+        
+        .btn-logout:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+        }
+        
+        .btn-refresh {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        .btn-refresh:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 86, 116, 0.3);
+        }
+        
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .loading i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-error {
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid rgba(255, 82, 82, 0.3);
+            color: var(--error-color);
+        }
+        
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="icon-container">
+            <i class="fas fa-clock"></i>
+        </div>
+        
+        <h1>حسابك قيد المراجعة</h1>
+        
+        <div class="message">
+            <p>مرحباً بك في منتدى Havana Roleplay!</p>
+            <p>تم إنشاء حسابك بنجاح، ولكنه حالياً قيد المراجعة من قبل فريق الإدارة.</p>
+            <p>سيتم تفعيل حسابك قريباً وستتمكن من الوصول إلى جميع أقسام المنتدى.</p>
+        </div>
+        
+        <div class="user-info">
+            <h3>معلومات الحساب</h3>
+            <p><strong>اسم المستخدم:</strong> <span id="username-display">غير محدد</span></p>
+            <p><strong>تاريخ التسجيل:</strong> <span id="join-date-display">غير محدد</span></p>
+            <p><strong>حالة الحساب:</strong> <span style="color: var(--warning-color);">قيد المراجعة</span></p>
+        </div>
+        
+        <div class="alert alert-error" id="error-alert"></div>
+        <div class="alert alert-success" id="success-alert"></div>
+        
+        <div class="actions">
+            <button class="btn btn-refresh" onclick="checkAccountStatus()">
+                <i class="fas fa-sync-alt"></i>
+                تحديث الحالة
+            </button>
+            <button class="btn btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                تسجيل الخروج
+            </button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <i class="fas fa-spinner"></i>
+            جاري التحقق من حالة الحساب...
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        // تحميل بيانات المستخدم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadUserData();
+        });
+
+        // تحميل بيانات المستخدم
+        async function loadUserData() {
+            try {
+                const response = await fetch('./auth.php', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    currentUser = result.data;
+                    updateUserDisplay();
+                    
+                    // إذا كان الحساب مفعل، توجيه المستخدم للمنتدى
+                    if (result.data.is_active) {
+                        showAlert('تم تفعيل حسابك! سيتم توجيهك للمنتدى...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'forum.html';
+                        }, 2000);
+                    }
+                } else {
+                    // إذا لم تكن هناك جلسة صالحة، توجيه للصفحة الرئيسية
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('خطأ في تحميل بيانات المستخدم:', error);
+                showAlert('حدث خطأ في تحميل بيانات المستخدم', 'error');
+            }
+        }
+
+        // تحديث عرض بيانات المستخدم
+        function updateUserDisplay() {
+            if (currentUser) {
+                document.getElementById('username-display').textContent = currentUser.username;
+                
+                if (currentUser.join_date) {
+                    const joinDate = new Date(currentUser.join_date);
+                    document.getElementById('join-date-display').textContent = joinDate.toLocaleDateString('ar-SA');
+                }
+            }
+        }
+
+        // التحقق من حالة الحساب
+        async function checkAccountStatus() {
+            const loadingElement = document.getElementById('loading');
+            const refreshBtn = document.querySelector('.btn-refresh');
+            
+            try {
+                loadingElement.style.display = 'block';
+                refreshBtn.disabled = true;
+                
+                const response = await fetch('./auth.php', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+                
+                if (result.success && result.data) {
+                    currentUser = result.data;
+                    updateUserDisplay();
+                    
+                    if (result.data.is_active) {
+                        showAlert('تهانينا! تم تفعيل حسابك. سيتم توجيهك للمنتدى...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'forum.html';
+                        }, 2000);
+                    } else {
+                        showAlert('حسابك لا يزال قيد المراجعة. يرجى المحاولة لاحقاً.', 'error');
+                    }
+                } else {
+                    showAlert('حدث خطأ في التحقق من حالة الحساب', 'error');
+                }
+            } catch (error) {
+                console.error('خطأ في التحقق من حالة الحساب:', error);
+                showAlert('حدث خطأ في الاتصال بالخادم', 'error');
+            } finally {
+                loadingElement.style.display = 'none';
+                refreshBtn.disabled = false;
+            }
+        }
+
+        // تسجيل الخروج
+        async function logout() {
+            if (!confirm('هل أنت متأكد من رغبتك في تسجيل الخروج؟')) {
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('action', 'logout');
+
+                const response = await fetch('./auth.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('تم تسجيل الخروج بنجاح', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1500);
+                } else {
+                    showAlert(result.message || 'حدث خطأ في تسجيل الخروج', 'error');
+                }
+            } catch (error) {
+                console.error('خطأ في تسجيل الخروج:', error);
+                showAlert('حدث خطأ في الاتصال بالخادم', 'error');
+            }
+        }
+
+        // عرض رسالة تنبيه
+        function showAlert(message, type) {
+            const alertElement = document.getElementById(type === 'success' ? 'success-alert' : 'error-alert');
+            const otherAlert = document.getElementById(type === 'success' ? 'error-alert' : 'success-alert');
+            
+            // إخفاء الرسالة الأخرى
+            otherAlert.style.display = 'none';
+            
+            // عرض الرسالة الجديدة
+            alertElement.textContent = message;
+            alertElement.style.display = 'block';
+            
+            // إخفاء الرسالة بعد 5 ثوان
+            setTimeout(() => {
+                alertElement.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

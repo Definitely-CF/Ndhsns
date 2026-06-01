@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض المنظمة - منتدى Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="organization_view.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="عرض المنظمة - منتدى Havana Roleplay">
+    <meta property="og:description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="عرض المنظمة - منتدى Havana Roleplay">
+    <meta name="twitter:description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient:  linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #1a1d24;
+            --card-bg: #22252e;
+            --card-bg-hover: #282c36;
+            --input-bg: rgba(0,0,0,0.3);
+            --glass-border: rgba(255,255,255,0.06);
+            --glass-border-hover: rgba(255,255,255,0.12);
+            --text-primary: #E5E9F0;
+            --text-secondary: #A9B0BC;
+            --text-muted: #7A818E;
+            --accent: #4080FF;
+            --success: #2ecc71;
+            --warning: #ff9800;
+            --danger: #ff5252;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 12% 20%, rgba(64,128,255,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 88% 80%, rgba(0,86,116,0.18) 0%, transparent 50%);
+            color: var(--text-primary);
+            padding: 24px 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ---------- Topbar + breadcrumb ---------- */
+        .topbar {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+                linear-gradient(135deg, rgba(0,61,82,0.18) 0%, rgba(64,128,255,0.05) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+        }
+        .topbar-title {
+            display: flex; align-items: center; gap: 11px;
+            min-width: 0; flex: 1;
+        }
+        .topbar-title .icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.05rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(64,128,255,0.28);
+            position: relative;
+        }
+        .topbar-title .icon::after {
+            content: '';
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent 60%);
+            pointer-events: none;
+        }
+        .topbar-title h1 {
+            font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+        .topbar-title .subtitle { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+
+        .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: var(--glass-border-hover); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-primary { background: var(--accent-gradient); border-color: transparent; color: #fff; box-shadow: 0 4px 14px rgba(64,128,255,0.28); }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(64,128,255,0.38); }
+        .btn-danger { color: #ffbcbc; border-color: rgba(255,82,82,0.35); }
+        .btn-danger:hover:not(:disabled) { background: rgba(255,82,82,0.12); }
+
+        .breadcrumb { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .breadcrumb .sep { opacity: 0.5; }
+        .breadcrumb .current { color: var(--accent); font-weight: 600; }
+
+        /* ---------- Stats strip (admin-only) ---------- */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 10px;
+            background: linear-gradient(135deg, rgba(255,193,7,0.06), rgba(255,193,7,0.02));
+            border: 1px dashed rgba(255,193,7,0.30);
+            border-radius: 12px;
+            position: relative;
+        }
+        .stats-strip::before {
+            content: 'إحصائيات (إدارة فقط)';
+            position: absolute;
+            top: -10px; right: 14px;
+            font-size: 0.72rem;
+            color: #ffd54f;
+            background: var(--dark-bg);
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,193,7,0.35);
+            font-weight: 700;
+        }
+        .stat-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .stat-pill i { color: var(--accent); font-size: 1.05rem; width: 28px; text-align: center; }
+        .stat-pill .val { font-size: 1.2rem; font-weight: 800; line-height: 1; }
+        .stat-pill .lbl { font-size: 0.74rem; color: var(--text-secondary); margin-top: 2px; }
+
+        /* ---------- Filter bar ---------- */
+        .filter-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 12px;
+            display: grid;
+            grid-template-columns: 1fr 180px 180px auto;
+            gap: 10px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+        .search-wrap { position: relative; }
+        .search-wrap i { position: absolute; top: 50%; right: 14px; transform: translateY(-50%); color: var(--text-muted); }
+        .search-wrap input {
+            width: 100%;
+            padding: 10px 38px 10px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .search-wrap input:focus { outline: none; border-color: var(--accent); }
+        .filter-bar select {
+            padding: 10px 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+        .filter-bar select:focus { outline: none; border-color: var(--accent); }
+
+        /* ---------- Pages list ---------- */
+        .pages-grid { display: grid; gap: 14px; }
+        .page-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+            cursor: pointer;
+        }
+        .page-card:hover { transform: translateY(-2px); border-color: var(--glass-border-hover); box-shadow: 0 10px 26px rgba(0,0,0,0.28); }
+        .page-card.pinned {
+            border: 1px solid rgba(255,215,0,0.4);
+            box-shadow: 0 0 0 3px rgba(255,215,0,0.08) inset;
+        }
+
+        .page-header {
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-wrap: wrap;
+        }
+        .page-title-wrap { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+        .page-title-wrap h3 {
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .page-pin-icon { color: #ffd700; margin-left: 6px; }
+        .page-category {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .category-info        { background: rgba(76,175,80,0.14); color: #66e391; }
+        .category-news        { background: rgba(33,150,243,0.14); color: #7fb3ff; }
+        .category-announcement{ background: rgba(255,152,0,0.14); color: #ffb04d; }
+        .category-important   { background: rgba(255,82,82,0.14); color: #ff8686; }
+
+        .page-meta { display: flex; gap: 14px; font-size: 0.82rem; color: var(--text-secondary); flex-wrap: wrap; }
+        .page-meta i { margin-left: 4px; color: var(--text-muted); }
+        .page-meta a { color: inherit; text-decoration: none; }
+        .page-meta a:hover { color: var(--text-primary); }
+
+        .page-actions { display: flex; gap: 6px; }
+        .icon-btn {
+            padding: 7px 10px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all .2s ease;
+            font-size: 0.9rem;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); transform: translateY(-1px); }
+        .icon-btn.edit:hover   { color: #7fb3ff; border-color: rgba(64,128,255,0.35); }
+        .icon-btn.delete:hover { color: #ff8686; border-color: rgba(255,82,82,0.35); }
+        .icon-btn.pin.active   { color: #ffd700; border-color: rgba(255,215,0,0.35); }
+
+        .page-body {
+            padding: 14px 18px 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-height: 90px;
+            overflow: hidden;
+            position: relative;
+        }
+        .page-body::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 30px;
+            background: linear-gradient(transparent, var(--card-bg));
+        }
+
+        /* ---------- Empty / skeleton ---------- */
+        .skeleton { background: linear-gradient(90deg, var(--card-bg), var(--card-bg-hover), var(--card-bg)); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: 14px; height: 120px; border: 1px solid var(--glass-border); }
+        @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--card-bg);
+            border: 1px dashed var(--glass-border);
+            border-radius: 16px;
+        }
+        .empty-state i { font-size: 3.5rem; color: var(--text-muted); margin-bottom: 16px; }
+        .empty-state h3 { color: var(--text-primary); margin-bottom: 8px; }
+        .empty-state p { color: var(--text-secondary); font-size: 0.95rem; }
+
+        /* ---------- Modal ---------- */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-backdrop.active { display: flex; animation: fadeIn .2s ease; }
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+        .modal {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 760px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalIn .24s ease;
+        }
+        @keyframes modalIn { from { transform: translateY(10px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+        .modal-header {
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            background: var(--card-bg);
+            z-index: 2;
+        }
+        .modal-header h2 { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+        .modal-header h2 i { color: var(--accent); }
+        .close-btn {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all .2s ease;
+        }
+        .close-btn:hover { background: rgba(255,82,82,0.12); color: var(--danger); border-color: rgba(255,82,82,0.35); }
+
+        .modal-body { padding: 22px; }
+
+        .form-row { display: grid; gap: 8px; margin-bottom: 18px; }
+        .form-row label {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .form-row label .counter { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color .2s, background .2s;
+        }
+        .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--accent); background: rgba(0,0,0,0.5); }
+        .form-row textarea { min-height: 220px; resize: vertical; line-height: 1.7; }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            margin-bottom: 18px;
+            cursor: pointer;
+        }
+        .checkbox-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+        .checkbox-row label { cursor: pointer; font-size: 0.92rem; color: var(--text-primary); flex: 1; }
+
+        .modal-footer {
+            padding: 16px 22px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* ---------- Toasts ---------- */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto;
+            min-width: 260px; max-width: 360px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: toastIn .22s ease;
+        }
+        .toast.success { border-color: rgba(46,204,113,0.4); color: #b6f0cd; }
+        .toast.error   { border-color: rgba(255,82,82,0.4);  color: #ffbcbc; }
+        .toast.info    { border-color: rgba(64,128,255,0.4); color: #bcd4ff; }
+        @keyframes toastIn { from { transform: translateY(-10px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .filter-bar { grid-template-columns: 1fr; }
+            .topbar { flex-direction: column; align-items: stretch; gap: 14px; }
+            .topbar-title { justify-content: flex-start; }
+        }
+        @media (max-width: 520px) {
+            body { padding: 14px 10px; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .page-actions { width: 100%; justify-content: flex-end; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div class="container">
+        <header class="topbar">
+            <div class="topbar-title">
+                <div class="icon" id="org-icon"><i class="fas fa-building"></i></div>
+                <div style="min-width:0;">
+                    <h1 id="org-title">المنظمة</h1>
+                    <div class="subtitle" id="org-subtitle"></div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <a href="organizations.html" class="btn"><i class="fas fa-arrow-right"></i> كل المنظمات</a>
+                <button type="button" id="create-page-btn" class="btn btn-primary" style="display:none;">
+                    <i class="fas fa-plus"></i> إنشاء صفحة
+                </button>
+            </div>
+        </header>
+
+        <nav class="breadcrumb" aria-label="فتات الخبز">
+            <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+            <span class="sep">/</span>
+            <a href="organizations.html">المنظمات</a>
+            <span class="sep">/</span>
+            <span class="current" id="breadcrumb-org">المنظمة</span>
+        </nav>
+
+        <section class="stats-strip" style="display:none">
+            <div class="stat-pill">
+                <i class="fas fa-file-lines"></i>
+                <div>
+                    <div class="val" id="stat-total">0</div>
+                    <div class="lbl">إجمالي الصفحات</div>
+                </div>
+            </div>
+            <div class="stat-pill">
+                <i class="fas fa-thumbtack" style="color:#ffd700"></i>
+                <div>
+                    <div class="val" id="stat-pinned">0</div>
+                    <div class="lbl">الصفحات المثبتة</div>
+                </div>
+            </div>
+            <div class="stat-pill">
+                <i class="fas fa-eye" style="color:#7fb3ff"></i>
+                <div>
+                    <div class="val" id="stat-views">0</div>
+                    <div class="lbl">إجمالي المشاهدات</div>
+                </div>
+            </div>
+            <div class="stat-pill">
+                <i class="fas fa-comments" style="color:#2ecc71"></i>
+                <div>
+                    <div class="val" id="stat-messages">0</div>
+                    <div class="lbl">إجمالي الرسائل</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="بحث في العنوان أو المحتوى" aria-label="بحث">
+            </div>
+            <select id="category-filter" aria-label="تصنيف">
+                <option value="all">كل التصنيفات</option>
+                <option value="معلومات">معلومات</option>
+                <option value="أخبار">أخبار</option>
+                <option value="إعلان">إعلان</option>
+                <option value="مهم">مهم</option>
+            </select>
+            <select id="sort-filter" aria-label="ترتيب">
+                <option value="newest">الأحدث</option>
+                <option value="oldest">الأقدم</option>
+                <option value="most_viewed">الأكثر مشاهدة</option>
+                <option value="most_commented">الأكثر تعليقاً</option>
+            </select>
+            <button type="button" class="btn" id="clear-filters"><i class="fas fa-rotate-right"></i></button>
+        </div>
+
+        <main id="main">
+            <div id="pages-container" class="pages-grid"></div>
+            <div id="empty-state" class="empty-state" style="display:none;">
+                <i class="fas fa-file-circle-question"></i>
+                <h3>لا توجد صفحات</h3>
+                <p id="empty-text">لم يتم إضافة أي صفحات بعد.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create / edit modal -->
+    <div class="modal-backdrop" id="page-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title"><i class="fas fa-file-pen"></i> <span id="modal-title-text">إنشاء صفحة جديدة</span></h2>
+                <button type="button" class="close-btn" id="modal-close" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="page-form" novalidate>
+                <div class="modal-body">
+                    <input type="hidden" id="page-id" value="">
+                    <div class="form-row">
+                        <label for="page-title">
+                            <span>عنوان الصفحة <span style="color:var(--danger)">*</span></span>
+                            <span class="counter"><span id="title-count">0</span>/120</span>
+                        </label>
+                        <input type="text" id="page-title" required minlength="3" maxlength="120" placeholder="مثال: تقرير شهري">
+                    </div>
+                    <div class="form-row">
+                        <label for="page-category">التصنيف</label>
+                        <select id="page-category">
+                            <option value="معلومات">معلومات</option>
+                            <option value="أخبار">أخبار</option>
+                            <option value="إعلان">إعلان</option>
+                            <option value="مهم">مهم</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="page-content">
+                            <span>المحتوى <span style="color:var(--danger)">*</span></span>
+                            <span class="counter"><span id="content-count">0</span>/20000</span>
+                        </label>
+                        <textarea id="page-content" required minlength="10" maxlength="20000" placeholder="اكتب محتوى الصفحة هنا..."></textarea>
+                    </div>
+                    <label class="checkbox-row">
+                        <input type="checkbox" id="page-pinned">
+                        <span>تثبيت الصفحة (ستظهر في الأعلى)</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="cancel-btn">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <i class="fas fa-floppy-disk"></i> <span id="submit-label">حفظ الصفحة</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="rank_glow_system.js"></script>
+    <script>
+    (() => {
+        'use strict';
+
+        // ---------- Helpers ----------
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        const decodeEntities = (s) => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); return t.value; };
+        const stripHtml = (html) => { const d = document.createElement('div'); d.innerHTML = String(html ?? ''); return d.textContent || d.innerText || ''; };
+
+        const fmtTimeAgo = (ts) => {
+            if (!ts) return '';
+            const date = new Date(ts * 1000);
+            const diff = Date.now() - date.getTime();
+            if (diff < 60_000) return 'الآن';
+            if (diff < 3_600_000) return `منذ ${Math.floor(diff / 60_000)} دقيقة`;
+            if (diff < 86_400_000) return `منذ ${Math.floor(diff / 3_600_000)} ساعة`;
+            if (diff < 604_800_000) return `منذ ${Math.floor(diff / 86_400_000)} يوم`;
+            return date.toLocaleDateString('ar-EG');
+        };
+        const fmtDate = (ts) => ts ? new Date(ts * 1000).toLocaleDateString('ar-EG') : '';
+
+        // ---------- Toast ----------
+        const toast = (msg, type = 'info') => {
+            const c = $('#toast-container'); if (!c) return;
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', error:'circle-xmark', info:'circle-info', warn:'triangle-exclamation' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 3200);
+            setTimeout(() => el.remove(), 3600);
+        };
+
+        // ---------- State ----------
+        const state = {
+            orgId: (new URLSearchParams(location.search)).get('org') || 'fbi',
+            orgMeta: null,
+            pages: [],
+            canManage: false,
+            filters: { search: '', category: 'all', sort: 'newest' },
+            editingId: null,
+        };
+
+        // ---------- Data ----------
+        const fetchPages = async () => {
+            const qs = new URLSearchParams({
+                action: 'get_pages',
+                organization_id: state.orgId,
+                search: state.filters.search,
+                category: state.filters.category,
+                sort: state.filters.sort,
+            });
+            const res = await fetch('organization_pages_api.php?' + qs.toString());
+            return res.json();
+        };
+
+        const apiPost = async (payload) => {
+            const fd = new FormData();
+            Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+            const res = await fetch('organization_pages_api.php', { method: 'POST', body: fd });
+            return res.json();
+        };
+
+        // ---------- Rendering ----------
+        const updateHeader = () => {
+            const m = state.orgMeta;
+            if (!m) return;
+            // Gangs use English name; gov / admin entries use Arabic name.
+            const isGang = (m.category === 'gangs');
+            const displayName = isGang ? (m.nameEn || m.name) : (m.name || m.nameEn);
+            const adminSub = (m.category === 'admin_gangs' || m.category === 'admin_organizations') ? 'خاصة بالإدارة' : 'إدارة حكومية';
+            const displaySub  = m.subtitle || (isGang ? 'إدارة العصابات' : adminSub);
+            document.title = `${displayName} - منتدى Havana Roleplay`;
+            $('#org-title').textContent = displayName;
+            $('#org-subtitle').textContent = displaySub;
+            $('#breadcrumb-org').textContent = displayName;
+            $('#org-icon').innerHTML = `<i class="fas ${escapeHTML(m.icon || 'fa-building')}"></i>`;
+        };
+
+        const updateStats = () => {
+            const pages = state.pages;
+            $('#stat-total').textContent    = pages.length;
+            $('#stat-pinned').textContent   = pages.filter(p => p.pinned).length;
+            $('#stat-views').textContent    = pages.reduce((s,p) => s + (Number(p.views) || 0), 0);
+            $('#stat-messages').textContent = pages.reduce((s,p) => s + (Number(p.message_count) || 0), 0);
+        };
+
+        const categoryClass = (cat) => ({
+            'معلومات': 'category-info',
+            'أخبار':   'category-news',
+            'إعلان':   'category-announcement',
+            'مهم':     'category-important',
+        }[cat] || 'category-info');
+
+        const renderPageCard = (p) => {
+            const title = decodeEntities(p.title);
+            const preview = stripHtml(p.content || '').slice(0, 220);
+            const authorRank = Number(p.author_rank) || 0;
+
+            return `
+                <div class="page-card ${p.pinned ? 'pinned' : ''}" data-page-id="${escapeHTML(p.id)}">
+                    <div class="page-header">
+                        <div class="page-title-wrap">
+                            <span class="page-category ${categoryClass(p.category)}">${escapeHTML(p.category || 'معلومات')}</span>
+                            <div style="min-width:0;flex:1;">
+                                <h3>
+                                    ${p.pinned ? '<i class="fas fa-thumbtack page-pin-icon"></i>' : ''}
+                                    ${escapeHTML(title)}
+                                </h3>
+                                <div class="page-meta">
+                                    <span><i class="fas fa-user"></i><a href="profile.html?user=${encodeURIComponent(p.author)}" class="glow-rank-${authorRank}">${escapeHTML(p.author)}</a></span>
+                                    <span><i class="fas fa-calendar"></i>${escapeHTML(fmtDate(p.created_at))}</span>
+                                    <span><i class="fas fa-eye"></i>${Number(p.views)||0} مشاهدة</span>
+                                    <span><i class="fas fa-comments"></i>${Number(p.message_count)||0} رسالة</span>
+                                </div>
+                            </div>
+                        </div>
+                        ${state.canManage ? `
+                            <div class="page-actions" data-no-nav>
+                                <button type="button" class="icon-btn pin ${p.pinned ? 'active' : ''}" data-action="pin" title="${p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}"><i class="fas fa-thumbtack"></i></button>
+                                <button type="button" class="icon-btn edit" data-action="edit" title="تعديل"><i class="fas fa-edit"></i></button>
+                                <button type="button" class="icon-btn delete" data-action="delete" title="حذف"><i class="fas fa-trash"></i></button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="page-body">${escapeHTML(preview)}${preview.length >= 220 ? '…' : ''}</div>
+                </div>
+            `;
+        };
+
+        const renderPages = () => {
+            const cont = $('#pages-container');
+            if (state.pages.length === 0) {
+                cont.innerHTML = '';
+                $('#empty-state').style.display = 'block';
+                $('#empty-text').textContent = state.canManage
+                    ? 'قم بإنشاء أول صفحة لهذه المنظمة.'
+                    : 'لم يتم إضافة أي صفحات بعد.';
+            } else {
+                $('#empty-state').style.display = 'none';
+                cont.innerHTML = state.pages.map(renderPageCard).join('');
+            }
+            updateStats();
+        };
+
+        const renderSkeleton = () => {
+            $('#pages-container').innerHTML = '<div class="skeleton"></div>'.repeat(3);
+            $('#empty-state').style.display = 'none';
+        };
+
+        // ---------- Modal ----------
+        const openModal = (page = null) => {
+            state.editingId = page ? page.id : null;
+            $('#modal-title-text').textContent = page ? 'تعديل الصفحة' : 'إنشاء صفحة جديدة';
+            $('#submit-label').textContent    = page ? 'حفظ التعديلات' : 'حفظ الصفحة';
+            $('#page-id').value       = page ? page.id : '';
+            $('#page-title').value    = page ? decodeEntities(page.title)   : '';
+            $('#page-category').value = page ? (page.category || 'معلومات') : 'معلومات';
+            $('#page-content').value  = page ? (page.content || '')         : '';
+            $('#page-pinned').checked = page ? !!page.pinned                : false;
+            updateCounter('#page-title', '#title-count');
+            updateCounter('#page-content', '#content-count');
+            $('#page-modal').classList.add('active');
+            setTimeout(() => $('#page-title').focus(), 80);
+        };
+
+        const closeModal = () => $('#page-modal').classList.remove('active');
+
+        const updateCounter = (inputSel, countSel) => {
+            const input = $(inputSel);
+            $(countSel).textContent = input.value.length;
+        };
+
+        // ---------- Actions ----------
+        const submitForm = async (ev) => {
+            ev.preventDefault();
+            const title   = $('#page-title').value.trim();
+            const content = $('#page-content').value.trim();
+            if (title.length < 3)  { toast('العنوان قصير جداً', 'warn'); return; }
+            if (content.length < 10) { toast('المحتوى قصير جداً', 'warn'); return; }
+
+            const btn = $('#submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+
+            try {
+                const payload = {
+                    action:          state.editingId ? 'update_page' : 'create_page',
+                    page_id:         state.editingId || '',
+                    organization_id: state.orgId,
+                    title,
+                    content,
+                    category:        $('#page-category').value,
+                    pinned:          $('#page-pinned').checked ? 'true' : 'false',
+                };
+                const data = await apiPost(payload);
+                if (data.success) {
+                    toast(data.message || 'تم الحفظ بنجاح', 'success');
+                    closeModal();
+                    await refresh();
+                } else {
+                    toast(data.message || 'تعذّر الحفظ', 'error');
+                }
+            } catch (err) {
+                console.error(err);
+                toast('خطأ في الاتصال', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fas fa-floppy-disk"></i> <span id="submit-label">${state.editingId ? 'حفظ التعديلات' : 'حفظ الصفحة'}</span>`;
+            }
+        };
+
+        const togglePin = async (pageId) => {
+            const data = await apiPost({ action: 'toggle_pin', page_id: pageId });
+            if (data.success) { toast(data.message || 'تم', 'success'); await refresh(); }
+            else toast(data.message || 'تعذّر التنفيذ', 'error');
+        };
+
+        const deletePage = async (pageId) => {
+            if (!confirm('هل أنت متأكد من حذف هذه الصفحة؟ لا يمكن التراجع.')) return;
+            const data = await apiPost({ action: 'delete_page', page_id: pageId });
+            if (data.success) { toast(data.message || 'تم الحذف', 'success'); await refresh(); }
+            else toast(data.message || 'تعذّر الحذف', 'error');
+        };
+
+        const openEdit = async (pageId) => {
+            try {
+                const res = await fetch(`organization_pages_api.php?action=get_page&page_id=${encodeURIComponent(pageId)}`);
+                const data = await res.json();
+                if (!data.success) return toast(data.message || 'تعذّر تحميل الصفحة', 'error');
+                openModal(data.data.page);
+            } catch (err) {
+                toast('خطأ في الاتصال', 'error');
+            }
+        };
+
+        // ---------- Refresh ----------
+        const refresh = async () => {
+            try {
+                const data = await fetchPages();
+                if (!data.success) { toast(data.message || 'تعذّر التحميل', 'error'); return; }
+                state.pages     = data.data.pages || [];
+                state.canManage = !!data.data.can_manage;
+                state.orgMeta   = data.data.organization;
+                updateHeader();
+                $('#create-page-btn').style.display = state.canManage ? 'inline-flex' : 'none';
+                // Stats are admin-only
+                const statsEl = document.querySelector('.stats-strip');
+                if (statsEl) statsEl.style.display = state.canManage ? 'grid' : 'none';
+                renderPages();
+            } catch (err) {
+                console.error(err);
+                toast('خطأ في الاتصال', 'error');
+            }
+        };
+
+        // ---------- Event binding ----------
+        const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+        const bindEvents = () => {
+            // Filters
+            $('#search-input').addEventListener('input', debounce(e => { state.filters.search = e.target.value; refresh(); }, 200));
+            $('#category-filter').addEventListener('change', e => { state.filters.category = e.target.value; refresh(); });
+            $('#sort-filter').addEventListener('change', e => { state.filters.sort = e.target.value; refresh(); });
+            $('#clear-filters').addEventListener('click', () => {
+                $('#search-input').value = '';
+                $('#category-filter').value = 'all';
+                $('#sort-filter').value = 'newest';
+                state.filters = { search: '', category: 'all', sort: 'newest' };
+                refresh();
+            });
+
+            // Create button
+            $('#create-page-btn').addEventListener('click', () => openModal(null));
+
+            // Modal
+            $('#modal-close').addEventListener('click', closeModal);
+            $('#cancel-btn').addEventListener('click', closeModal);
+            $('#page-modal').addEventListener('click', e => { if (e.target.id === 'page-modal') closeModal(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#page-modal').classList.contains('active')) closeModal(); });
+
+            // Form
+            $('#page-form').addEventListener('submit', submitForm);
+            $('#page-title').addEventListener('input', () => updateCounter('#page-title', '#title-count'));
+            $('#page-content').addEventListener('input', () => updateCounter('#page-content', '#content-count'));
+
+            // Page card interactions (event delegation)
+            $('#pages-container').addEventListener('click', async (e) => {
+                const card = e.target.closest('.page-card');
+                if (!card) return;
+                const pageId = card.getAttribute('data-page-id');
+                const actionBtn = e.target.closest('[data-action]');
+                if (actionBtn) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    const action = actionBtn.getAttribute('data-action');
+                    if (action === 'pin')    togglePin(pageId);
+                    if (action === 'edit')   openEdit(pageId);
+                    if (action === 'delete') deletePage(pageId);
+                    return;
+                }
+                // Default: open page view
+                location.href = `organization_page_view.html?page_id=${encodeURIComponent(pageId)}`;
+            });
+        };
+
+        // ---------- Init ----------
+        const init = async () => {
+            renderSkeleton();
+            bindEvents();
+            await refresh();
+            // Open create modal if ?create=1 is in URL and user can manage
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('create') === '1' && state.canManage) {
+                    openModal(null);
+                    // Clean URL without reloading
+                    params.delete('create');
+                    const qs = params.toString();
+                    const newUrl = window.location.pathname + (qs ? '?' + qs : '');
+                    window.history.replaceState({}, '', newUrl);
+                }
+            } catch (e) { /* no-op */ }
+        };
+
+        document.addEventListener('DOMContentLoaded', init);
+    })();
+    </script>
+</body>
+</html>

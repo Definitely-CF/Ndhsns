@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر النخبة - منتدى Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="متجر هافانا رول بلاي — مؤثرات وميزات حصرية.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="shop.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="متجر النخبة - منتدى Havana Roleplay">
+    <meta property="og:description" content="متجر هافانا رول بلاي — مؤثرات وميزات حصرية.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="متجر النخبة - منتدى Havana Roleplay">
+    <meta name="twitter:description" content="متجر هافانا رول بلاي — مؤثرات وميزات حصرية.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-1: #ffe082;
+            --gold-2: #f9a825;
+            --gold-3: #c98a00;
+            --accent-gradient: linear-gradient(135deg, #f9a825 0%, #c98a00 100%);
+            --dark-bg:  #15120c;
+            --darker-bg: #0d0a05;
+            --card-bg:  #1d1810;
+            --card-bg-hover: #251f15;
+            --glass-border: rgba(255, 224, 130, 0.10);
+            --glass-border-hover: rgba(255, 224, 130, 0.34);
+            --text-primary: #F5EBD2;
+            --text-secondary: #B6A67E;
+            --text-muted: #847660;
+            --accent: #f9a825;
+            --success: #6dbf6d;
+            --danger:  #ff5e6c;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(249,168,37,0.08) 0%, transparent 60%),
+                radial-gradient(circle at 88% 82%, rgba(201,138,0,0.10) 0%, transparent 60%);
+            color: var(--text-primary);
+            padding: 24px 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 1280px; margin: 0 auto; }
+
+        .topbar {
+            background: linear-gradient(135deg, rgba(249,168,37,0.16) 0%, rgba(201,138,0,0.08) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.28);
+        }
+        .topbar h1 {
+            font-size: clamp(1.05rem, 2.1vw, 1.4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffe082 0%, #f9a825 100%);
+            -webkit-background-clip: text; color: transparent;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .topbar h1 .ic {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            background: var(--accent-gradient);
+            display: grid; place-items: center;
+            color: #1a1100; font-size: 0.95rem;
+            -webkit-text-fill-color: #1a1100;
+            flex-shrink: 0;
+        }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 14px; border-radius: 10px;
+            font-size: 0.92rem; font-weight: 600;
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.04);
+            transition: transform .15s ease, background .2s ease, border-color .2s ease;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn:hover:not(:disabled) { background: rgba(255,255,255,0.08); border-color: var(--glass-border-hover); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-primary { background: var(--accent-gradient); border-color: transparent; color: #1a1100; box-shadow: 0 4px 14px rgba(249,168,37,0.32); font-weight: 800; }
+        .btn-primary:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(249,168,37,0.45); }
+        .btn-success { background: linear-gradient(135deg,#43a047,#1b5e20); border-color: transparent; color: #fff; }
+        .btn-danger  { color: #ffbcbc; border-color: rgba(255,82,82,0.32); }
+        .btn-danger:hover:not(:disabled) { background: rgba(255,82,82,0.12); }
+        .btn-icon { padding: 7px 9px; border-radius: 9px; font-size: 0.85rem; }
+
+        .breadcrumb {
+            font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+        .breadcrumb a:hover { color: var(--text-primary); }
+        .breadcrumb .sep { opacity: 0.5; }
+        .breadcrumb .current { color: var(--accent); font-weight: 600; }
+
+        .hero {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.0)),
+                linear-gradient(135deg, rgba(249,168,37,0.16) 0%, rgba(201,138,0,0.04) 100%);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            display: flex; align-items: center; gap: 14px;
+        }
+        .hero .hero-ic {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            background: var(--accent-gradient);
+            display: grid; place-items: center;
+            color: #1a1100; font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(249,168,37,0.35);
+        }
+        .hero h2 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+        .hero p  { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+
+        /* Filter bar */
+        .filter-bar {
+            display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+        }
+        .filter-bar .search-wrap { flex: 1; min-width: 220px; position: relative; }
+        .filter-bar .search-wrap i { position: absolute; inset-inline-start: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .filter-bar input[type="text"] {
+            width: 100%;
+            padding: 9px 12px 9px 38px;
+            background: rgba(0,0,0,0.32);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit; font-size: 0.92rem;
+        }
+        .filter-bar input[type="text"]:focus { outline: none; border-color: var(--accent); }
+
+        .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chip-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            font-size: 0.84rem; font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background .2s, border-color .2s, color .2s;
+        }
+        .chip-btn:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+        .chip-btn.active { background: var(--accent-gradient); border-color: transparent; color: #1a1100; }
+
+        /* Item cards */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        .item-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex; flex-direction: column;
+            transition: transform .22s cubic-bezier(.4,0,.2,1), box-shadow .22s ease, border-color .22s ease;
+            content-visibility: auto;
+            contain-intrinsic-size: 360px;
+            contain: layout paint style;
+        }
+        .item-card.hidden { opacity: 0.55; }
+        .item-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.4); border-color: var(--glass-border-hover); }
+
+        .item-cover {
+            height: 130px;
+            display: grid; place-items: center;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(255,224,130,0.18), transparent 60%),
+                linear-gradient(135deg, rgba(249,168,37,0.18) 0%, rgba(43,30,10,0.45) 100%);
+            border-bottom: 1px solid var(--glass-border);
+            position: relative; overflow: hidden;
+        }
+        .item-cover .icon-glow {
+            font-size: 3.6rem;
+            background: linear-gradient(135deg, #ffe082 0%, #f9a825 100%);
+            -webkit-background-clip: text; color: transparent;
+            filter: drop-shadow(0 6px 18px rgba(249,168,37,0.4));
+        }
+        .item-tag {
+            position: absolute;
+            top: 10px; inset-inline-end: 10px;
+            font-size: 0.7rem; font-weight: 800;
+            padding: 3px 9px; border-radius: 999px;
+            background: rgba(0,0,0,0.55);
+            color: var(--gold-1);
+            border: 1px solid var(--glass-border-hover);
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .item-tag.new   { color: #6dbf6d; border-color: rgba(109,191,109,0.4); }
+        .item-tag.hot   { color: #ff5e6c; border-color: rgba(255,94,108,0.4); }
+        .item-tag.sale  { color: #ffe082; }
+        .admin-badge {
+            position: absolute; top: 10px; inset-inline-start: 10px;
+            font-size: 0.7rem; font-weight: 800;
+            padding: 3px 9px; border-radius: 999px;
+            color: #ff8a8a;
+            background: rgba(255,82,82,0.16);
+            border: 1px solid rgba(255,82,82,0.32);
+        }
+        .item-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .item-title { font-size: 1.02rem; font-weight: 800; color: #fff; }
+        .item-desc  { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.65; flex: 1; white-space: pre-wrap; }
+        .item-meta  { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); }
+        .item-meta span { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 999px; padding: 2px 9px; }
+
+        .item-price-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding-top: 10px; border-top: 1px solid var(--glass-border);
+            margin-top: 4px;
+        }
+        .item-price {
+            font-size: 1.1rem; font-weight: 800; color: var(--gold-1);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .item-price .old {
+            font-size: 0.82rem; color: var(--text-muted);
+            text-decoration: line-through;
+            margin-inline-start: 6px; font-weight: 600;
+        }
+        .item-actions { display: flex; gap: 4px; }
+
+        /* Empty */
+        .empty-state {
+            text-align: center;
+            padding: 60px 24px;
+            background: var(--card-bg);
+            border: 1px dashed var(--glass-border);
+            border-radius: 16px;
+        }
+        .empty-state i { font-size: 3rem; color: var(--accent); margin-bottom: 12px; }
+        .empty-state h3 { color: var(--text-primary); font-size: 1.15rem; margin-bottom: 6px; }
+        .empty-state p { color: var(--text-muted); }
+
+        /* Modal */
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9000; display: none; align-items: flex-start; justify-content: center; padding: 24px 16px; overflow-y: auto; }
+        .modal-backdrop.show { display: flex; }
+        .modal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            width: 100%; max-width: 520px;
+            padding: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+        .modal-card.lg { max-width: 720px; }
+        .modal-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px; }
+        .modal-card h3 i { color: var(--accent); }
+        .modal-foot { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--glass-border); margin-top: 6px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 640px) { .form-grid.two-cols { grid-template-columns: 1fr 1fr; } }
+        .field label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 5px; }
+        .field input, .field textarea, .field select {
+            width: 100%;
+            background: rgba(0,0,0,0.32);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-family: inherit; font-size: 0.92rem;
+            color: var(--text-primary);
+        }
+        .field textarea { min-height: 90px; resize: vertical; }
+        .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+        .field .hint { font-size: 0.76rem; color: var(--text-muted); margin-top: 4px; }
+
+        .icon-grid { display: flex; gap: 5px; flex-wrap: wrap; }
+        .icon-pick {
+            width: 34px; height: 34px;
+            border-radius: 9px;
+            display: grid; place-items: center;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all .18s;
+            font-family: inherit;
+        }
+        .icon-pick:hover { color: var(--text-primary); border-color: var(--glass-border-hover); }
+        .icon-pick.active { background: var(--accent-gradient); color: #1a1100; border-color: transparent; box-shadow: 0 4px 10px rgba(249,168,37,0.4); }
+
+        /* Toast */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto;
+            min-width: 240px; max-width: 360px;
+            padding: 11px 14px; border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.92rem;
+            transition: opacity .25s ease, transform .25s ease;
+        }
+        .toast.success { border-color: rgba(109,191,109,0.4);  color: #c0e9c1; }
+        .toast.info    { border-color: rgba(249,168,37,0.4);   color: #ffe7b8; }
+        .toast.warn    { border-color: rgba(232,166,74,0.4);   color: #ffd9a8; }
+        .toast.error   { border-color: rgba(255,94,108,0.4);   color: #ffc4c8; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .item-card, .item-card:hover { transform: none; transition: none; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <div class="container">
+        <header class="topbar">
+            <h1><span class="ic"><i class="fas fa-gem"></i></span> متجر النخبة</h1>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button id="btn-new-item" class="btn btn-primary" style="display:none">
+                    <i class="fas fa-plus"></i> إضافة منتج
+                </button>
+                <a href="forum.html" class="btn"><i class="fas fa-arrow-right"></i> العودة للمنتدى</a>
+                <a href="wheel.html" class="btn"><i class="fas fa-bullseye"></i> عجلة الحظ</a>
+            </div>
+        </header>
+
+        <nav class="breadcrumb" aria-label="فتات الخبز">
+            <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+            <span class="sep">/</span>
+            <a href="forum.html#cat_default_exclusive">العروض الحصرية</a>
+            <span class="sep">/</span>
+            <span class="current">متجر النخبة</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-ic"><i class="fas fa-gem"></i></div>
+            <div>
+                <h2>عروض وامتيازات حصرية</h2>
+                <p>اختر العنصر الذي يناسبك واطلب الشراء — سيتم مراجعة طلبك من قبل الإدارة وتنفيذه بعد الموافقة. يتم التواصل معك مباشرة لإتمام عملية الدفع.</p>
+            </div>
+        </section>
+
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="ابحث عن منتج..." autocomplete="off">
+            </div>
+            <div class="chips" id="cat-chips"></div>
+        </div>
+
+        <div class="items-grid" id="items-grid"></div>
+        <div id="empty-state" class="empty-state" style="display:none">
+            <i class="fas fa-box-open"></i>
+            <h3 id="empty-title">المتجر فارغ حالياً</h3>
+            <p id="empty-desc">لم تتم إضافة أي منتجات بعد. عُد لاحقاً أو تواصل مع الإدارة.</p>
+        </div>
+    </div>
+
+    <!-- Modal: Item editor (admin) -->
+    <div id="item-modal" class="modal-backdrop">
+        <div class="modal-card lg">
+            <h3 id="item-modal-title"><i class="fas fa-plus"></i> إضافة منتج</h3>
+            <form id="item-form" autocomplete="off">
+                <input type="hidden" id="item-id">
+                <div class="form-grid two-cols">
+                    <div class="field">
+                        <label for="i-name">اسم المنتج *</label>
+                        <input type="text" id="i-name" maxlength="120" required placeholder="مثال: سيارة Lamborghini Aventador">
+                    </div>
+                    <div class="field">
+                        <label for="i-price">السعر *</label>
+                        <input type="number" id="i-price" min="0" required>
+                    </div>
+                    <div class="field">
+                        <label for="i-old-price">السعر القديم (اختياري)</label>
+                        <input type="number" id="i-old-price" min="0">
+                    </div>
+                    <div class="field">
+                        <label for="i-category">الفئة</label>
+                        <select id="i-category">
+                            <option value="vehicles">مركبات</option>
+                            <option value="houses">منازل</option>
+                            <option value="vip">باقات VIP</option>
+                            <option value="weapons">أسلحة</option>
+                            <option value="accessories">إكسسوارات</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="i-tag">شارة (اختياري)</label>
+                        <select id="i-tag">
+                            <option value="">— بدون —</option>
+                            <option value="new">جديد</option>
+                            <option value="hot">الأكثر طلباً</option>
+                            <option value="sale">تخفيض</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="i-status">الحالة</label>
+                        <select id="i-status">
+                            <option value="active">مفعّل</option>
+                            <option value="hidden">مخفي</option>
+                        </select>
+                    </div>
+                    <div class="field" style="grid-column:1/-1">
+                        <label>الأيقونة</label>
+                        <div class="icon-grid" id="icon-grid"></div>
+                        <input type="hidden" id="i-icon" value="fa-cube">
+                    </div>
+                    <div class="field" style="grid-column:1/-1">
+                        <label for="i-desc">الوصف</label>
+                        <textarea id="i-desc" maxlength="2000" placeholder="وصف موجز للمنتج..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> حفظ</button>
+                    <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Buy / purchase request -->
+    <div id="buy-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <h3 id="buy-title"><i class="fas fa-cart-plus"></i> طلب شراء</h3>
+            <p id="buy-desc" style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:10px"></p>
+            <input type="hidden" id="buy-item-id">
+            <div class="field">
+                <label for="buy-contact">طريقة التواصل *</label>
+                <input type="text" id="buy-contact" maxlength="200" placeholder="مثال: Discord: name#1234 أو رقم الواتساب">
+                <div class="hint">الإدارة ستتواصل معك على هذه الطريقة لإتمام عملية الدفع.</div>
+            </div>
+            <div class="field">
+                <label for="buy-message">ملاحظة (اختياري)</label>
+                <textarea id="buy-message" maxlength="1000" placeholder="أي تفاصيل إضافية..."></textarea>
+            </div>
+            <div style="background:rgba(249,168,37,0.10);border:1px solid rgba(249,168,37,0.30);border-radius:10px;padding:10px 12px;font-size:0.86rem;color:#ffe7b8;margin-top:8px;line-height:1.7">
+                <i class="fas fa-circle-info" style="margin-inline-end:6px"></i>
+                هذا طلب شراء فقط — لن يتم خصم أي مبلغ. سيتم مراجعة طلبك ومن ثم التواصل معك من قبل الإدارة.
+            </div>
+            <div class="modal-foot">
+                <button type="button" id="buy-submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+                <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm modal -->
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-card" style="max-width:420px">
+            <h3 id="confirm-title"><i class="fas fa-circle-question"></i> تأكيد</h3>
+            <p id="confirm-text" style="color:var(--text-secondary);line-height:1.7"></p>
+            <div class="modal-foot">
+                <button type="button" id="confirm-ok" class="btn btn-danger"><i class="fas fa-check"></i> تأكيد</button>
+                <button type="button" class="btn" data-close-modal><i class="fas fa-xmark"></i> إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+        const $  = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const escapeHTML = (s) => String(s ?? '')
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        const stripTags = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
+
+        const ICONS = [
+            'fa-cube','fa-car-side','fa-truck-front','fa-car','fa-helicopter','fa-ship',
+            'fa-house-chimney','fa-building','fa-key',
+            'fa-crown','fa-gem','fa-star',
+            'fa-gun','fa-burst','fa-shield-halved',
+            'fa-shirt','fa-ring','fa-hat-wizard','fa-mask','fa-fire'
+        ];
+        const CATEGORIES = [
+            { id: 'all',         name: 'الكل',           icon: 'fa-th-large' },
+            { id: 'vehicles',    name: 'مركبات',         icon: 'fa-car' },
+            { id: 'houses',      name: 'منازل',          icon: 'fa-house' },
+            { id: 'vip',         name: 'باقات VIP',      icon: 'fa-crown' },
+            { id: 'weapons',     name: 'أسلحة',          icon: 'fa-gun' },
+            { id: 'accessories', name: 'إكسسوارات',      icon: 'fa-shirt' },
+            { id: 'other',       name: 'أخرى',           icon: 'fa-tags' },
+        ];
+        const TAG_LABELS = {
+            new:  { label: 'جديد',         icon: 'fa-sparkles' },
+            hot:  { label: 'الأكثر طلباً', icon: 'fa-fire' },
+            sale: { label: 'تخفيض',        icon: 'fa-tag' },
+        };
+
+        const STATE = {
+            isAdmin: false,
+            currentUser: null,
+            items: [],
+            search: '',
+            cat: 'all',
+        };
+
+        const toast = (msg, type='info') => {
+            const c = $('#toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', info:'circle-info', warn:'triangle-exclamation', error:'circle-xmark' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 3200);
+            setTimeout(() => el.remove(), 3600);
+        };
+
+        const fmtPrice = (n) => Number(n || 0).toLocaleString('ar-EG');
+
+        const api = async (action, params = {}, isList = false) => {
+            const fd = new FormData();
+            fd.append('action', action);
+            Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+            try {
+                const r = await fetch('shop_api.php' + (isList ? `?action=${encodeURIComponent(action)}` : ''), {
+                    method: isList ? 'GET' : 'POST',
+                    body:   isList ? null : fd,
+                    credentials: 'same-origin',
+                });
+                if (!r.ok) return { success:false, message:'خطأ في الخادم' };
+                return await r.json();
+            } catch (_) { return { success:false, message:'خطأ في الاتصال' }; }
+        };
+
+        const openModal = (id) => { $('#'+id).classList.add('show'); document.body.style.overflow = 'hidden'; };
+        const closeModal = (id) => { $('#'+id).classList.remove('show'); document.body.style.overflow = ''; };
+
+        const renderChips = () => {
+            $('#cat-chips').innerHTML = CATEGORIES.map(c => `
+                <button type="button" class="chip-btn ${STATE.cat === c.id ? 'active' : ''}" data-cat="${c.id}">
+                    <i class="fas ${c.icon}"></i> ${c.name}
+                </button>
+            `).join('');
+        };
+
+        const renderIconGrid = (current) => {
+            $('#icon-grid').innerHTML = ICONS.map(ic => `
+                <button type="button" class="icon-pick ${ic === current ? 'active' : ''}" data-icon="${ic}"><i class="fas ${ic}"></i></button>
+            `).join('');
+        };
+
+        const renderItem = (it) => {
+            const tagMeta = TAG_LABELS[it.tag];
+            const isHidden = (it.status || 'active') !== 'active';
+            const adminBtns = STATE.isAdmin ? `
+                <button class="btn btn-icon" data-edit-item="${escapeHTML(it.id)}" title="تعديل"><i class="fas fa-pen"></i></button>
+                <button class="btn btn-icon btn-danger" data-delete-item="${escapeHTML(it.id)}" title="حذف"><i class="fas fa-trash"></i></button>` : '';
+            return `
+                <article class="item-card ${isHidden ? 'hidden' : ''}">
+                    <div class="item-cover">
+                        <i class="fas ${escapeHTML(it.icon || 'fa-cube')} icon-glow"></i>
+                        ${tagMeta ? `<span class="item-tag ${escapeHTML(it.tag)}"><i class="fas ${tagMeta.icon}"></i> ${tagMeta.label}</span>` : ''}
+                        ${isHidden ? `<span class="admin-badge"><i class="fas fa-eye-slash"></i> مخفي</span>` : ''}
+                    </div>
+                    <div class="item-body">
+                        <div class="item-title">${escapeHTML(stripTags(it.name))}</div>
+                        ${it.description ? `<div class="item-desc">${escapeHTML(it.description)}</div>` : `<div class="item-desc" style="opacity:.6">— لا يوجد وصف —</div>`}
+                        <div class="item-meta">
+                            <span><i class="fas fa-shield-halved"></i> طلب شراء</span>
+                            <span><i class="fas fa-headset"></i> دعم 24/7</span>
+                        </div>
+                        <div class="item-price-row">
+                            <div class="item-price">
+                                <i class="fas fa-coins"></i> ${fmtPrice(it.price)} $
+                                ${it.old_price ? `<span class="old">${fmtPrice(it.old_price)} $</span>` : ''}
+                            </div>
+                            <div class="item-actions">
+                                ${adminBtns}
+                                <button type="button" class="btn btn-primary buy-btn" data-buy-item="${escapeHTML(it.id)}">
+                                    <i class="fas fa-cart-plus"></i> شراء
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        };
+
+        const renderItems = () => {
+            const q = STATE.search.trim().toLowerCase();
+            const items = STATE.items.filter(it => {
+                if (STATE.cat !== 'all' && it.category !== STATE.cat) return false;
+                if (q && !`${stripTags(it.name)} ${it.description || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+            $('#items-grid').innerHTML = items.map(renderItem).join('');
+            const empty = items.length === 0;
+            $('#empty-state').style.display = empty ? 'block' : 'none';
+            if (empty) {
+                if (STATE.items.length === 0) {
+                    $('#empty-title').textContent = 'المتجر فارغ حالياً';
+                    $('#empty-desc').textContent  = STATE.isAdmin
+                        ? 'ابدأ بإضافة منتجات بالضغط على زر "إضافة منتج" أعلاه.'
+                        : 'لم تتم إضافة أي منتجات بعد. عُد لاحقاً أو تواصل مع الإدارة.';
+                } else {
+                    $('#empty-title').textContent = 'لا توجد نتائج بهذه المعايير';
+                    $('#empty-desc').textContent  = 'جرّب تعديل الفلتر أو البحث.';
+                }
+            }
+        };
+
+        const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+        // ===== Editor (admin) =====
+        const openItemEditor = (item = null) => {
+            $('#item-id').value      = item?.id || '';
+            $('#i-name').value       = item ? stripTags(item.name) : '';
+            $('#i-price').value      = item?.price || '';
+            $('#i-old-price').value  = item?.old_price || '';
+            $('#i-category').value   = item?.category || 'vehicles';
+            $('#i-tag').value        = item?.tag || '';
+            $('#i-status').value     = item?.status || 'active';
+            $('#i-icon').value       = item?.icon || 'fa-cube';
+            $('#i-desc').value       = item?.description || '';
+            renderIconGrid(item?.icon || 'fa-cube');
+            $('#item-modal-title').innerHTML = item
+                ? `<i class="fas fa-pen"></i> تعديل المنتج`
+                : `<i class="fas fa-plus"></i> إضافة منتج`;
+            openModal('item-modal');
+        };
+        $('#item-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const params = {
+                name:        $('#i-name').value.trim(),
+                price:       Number($('#i-price').value) || 0,
+                old_price:   Number($('#i-old-price').value) || 0,
+                category:    $('#i-category').value,
+                tag:         $('#i-tag').value,
+                status:      $('#i-status').value,
+                icon:        $('#i-icon').value || 'fa-cube',
+                description: $('#i-desc').value.trim(),
+            };
+            const id = $('#item-id').value;
+            const action = id ? 'update_item' : 'create_item';
+            if (id) params.id = id;
+            const r = await api(action, params);
+            if (r.success) {
+                toast(r.message || 'تم', 'success');
+                closeModal('item-modal');
+                await loadItems();
+            } else {
+                toast(r.message || 'فشل', 'error');
+            }
+        });
+        $('#icon-grid').addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-icon]');
+            if (!btn) return;
+            const ic = btn.getAttribute('data-icon');
+            $('#i-icon').value = ic;
+            renderIconGrid(ic);
+        });
+
+        // ===== Buy modal =====
+        const openBuyModal = (item) => {
+            if (!STATE.currentUser) {
+                toast('سجّل الدخول أولاً لإرسال طلب الشراء', 'warn');
+                setTimeout(() => location.href = 'login.html', 500);
+                return;
+            }
+            $('#buy-item-id').value = item.id;
+            $('#buy-title').innerHTML = `<i class="fas fa-cart-plus"></i> طلب شراء: ${escapeHTML(stripTags(item.name))}`;
+            $('#buy-desc').innerHTML = `السعر: <strong style="color:var(--gold-1)">${fmtPrice(item.price)} $</strong>`;
+            $('#buy-contact').value = '';
+            $('#buy-message').value = '';
+            openModal('buy-modal');
+        };
+        $('#buy-submit').addEventListener('click', async () => {
+            const id      = $('#buy-item-id').value;
+            const contact = $('#buy-contact').value.trim();
+            const message = $('#buy-message').value.trim();
+            if (contact.length < 3) { toast('أدخل طريقة تواصل صحيحة', 'warn'); return; }
+            const r = await api('create_request', { item_id: id, contact, message });
+            if (r.success) {
+                toast(r.message || 'تم الإرسال', 'success');
+                closeModal('buy-modal');
+            } else {
+                toast(r.message || 'فشل', 'error');
+            }
+        });
+
+        // ===== Confirm helper =====
+        const confirmAsync = (text, okText='تأكيد') => new Promise((resolve) => {
+            $('#confirm-text').textContent = text;
+            $('#confirm-ok').innerHTML = `<i class="fas fa-check"></i> ${escapeHTML(okText)}`;
+            const onOk = () => { cleanup(); resolve(true); };
+            const onCancel = () => { cleanup(); resolve(false); };
+            const cleanup = () => {
+                $('#confirm-ok').removeEventListener('click', onOk);
+                $$('#confirm-modal [data-close-modal]').forEach(b => b.removeEventListener('click', onCancel));
+                closeModal('confirm-modal');
+            };
+            $('#confirm-ok').addEventListener('click', onOk, { once: true });
+            $$('#confirm-modal [data-close-modal]').forEach(b => b.addEventListener('click', onCancel, { once: true }));
+            openModal('confirm-modal');
+        });
+
+        // ===== Event delegation =====
+        document.body.addEventListener('click', async (e) => {
+            const close = e.target.closest('[data-close-modal]');
+            if (close) {
+                const card = close.closest('.modal-backdrop');
+                if (card) card.classList.remove('show');
+                document.body.style.overflow = '';
+                return;
+            }
+            const buyBtn = e.target.closest('[data-buy-item]');
+            if (buyBtn) {
+                const id = buyBtn.getAttribute('data-buy-item');
+                const item = STATE.items.find(i => i.id === id);
+                if (item) openBuyModal(item);
+                return;
+            }
+            const editBtn = e.target.closest('[data-edit-item]');
+            if (editBtn) {
+                const id = editBtn.getAttribute('data-edit-item');
+                const item = STATE.items.find(i => i.id === id);
+                if (item) openItemEditor(item);
+                return;
+            }
+            const delBtn = e.target.closest('[data-delete-item]');
+            if (delBtn) {
+                const id = delBtn.getAttribute('data-delete-item');
+                const ok = await confirmAsync('هل تريد حذف هذا المنتج نهائياً؟', 'حذف');
+                if (!ok) return;
+                const r = await api('delete_item', { id });
+                toast(r.message || (r.success ? 'تم' : 'فشل'), r.success ? 'success' : 'error');
+                if (r.success) await loadItems();
+                return;
+            }
+            const chipBtn = e.target.closest('.chip-btn');
+            if (chipBtn) {
+                STATE.cat = chipBtn.getAttribute('data-cat') || 'all';
+                renderChips();
+                renderItems();
+                return;
+            }
+        });
+
+        $('#search-input').addEventListener('input', debounce(e => {
+            STATE.search = e.target.value;
+            renderItems();
+        }, 180));
+
+        $('#btn-new-item').addEventListener('click', () => openItemEditor(null));
+
+        // ===== Data load =====
+        const loadItems = async () => {
+            const r = await api('list_items', {}, true);
+            if (!r.success) { toast(r.message || 'فشل في الجلب', 'error'); return; }
+            STATE.isAdmin     = !!r.data.is_admin;
+            STATE.currentUser = r.data.current_user;
+            STATE.items       = r.data.items || [];
+            $('#btn-new-item').style.display = STATE.isAdmin ? 'inline-flex' : 'none';
+            renderChips();
+            renderItems();
+        };
+
+        document.addEventListener('DOMContentLoaded', loadItems);
+        if (document.readyState !== 'loading') loadItems();
+    })();
+    </script>
+</body>
+</html>

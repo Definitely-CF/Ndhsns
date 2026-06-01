@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قسم الشكاوي - Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="قسم الشكاوي الرسمي لسيرفر Havana Roleplay – قدم شكواك أو تابع حالتها.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="complaints.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="قسم الشكاوي - Havana Roleplay">
+    <meta property="og:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="قسم الشكاوي - Havana Roleplay">
+    <meta name="twitter:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="reaction_styles.css" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --dark-bg: #1a1d24;
+            --darker-bg: #15171d;
+            --card-bg: #22252e;
+            --card-bg-hover: #282c36;
+            --input-bg: rgba(0,0,0,0.3);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(0, 86, 116, 0.3);
+            --text-primary: #D4D8DF;
+            --text-secondary: #B0B6BF;
+            --text-muted: #8A919F;
+            --like-color: #4080FF;
+            --error-color: #fc344f;
+            --success-color: #04d182;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+
+            --status-pending-bg: rgba(138, 145, 159, 0.12);
+            --status-pending-text: #8A919F;
+            --status-accepted-bg: rgba(4, 209, 130, 0.12);
+            --status-accepted-text: #04d182;
+            --status-rejected-bg: rgba(252, 52, 79, 0.12);
+            --status-rejected-text: #fc344f;
+            --status-on_hold-bg: rgba(255, 193, 7, 0.12);
+            --status-on_hold-text: #ffc107;
+
+            --prio-low-bg:  rgba(79,179,191,0.12); --prio-low-fg:  #4fb3bf;
+            --prio-med-bg:  rgba(255,193,7,0.12);  --prio-med-fg:  #ffc107;
+            --prio-high-bg: rgba(252,52,79,0.12);  --prio-high-fg: #fc344f;
+
+            --xf-thread-bg: #22252e;
+            --xf-thread-hover: #282c36;
+            --xf-header-bg: linear-gradient(135deg, #003d52 0%, #005674 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *:focus-visible { outline: 2px solid var(--like-color); outline-offset: 2px; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(ellipse at 15% 50%, rgba(0, 86, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 30%, rgba(64, 128, 255, 0.05) 0%, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* ===== Top bar ===== */
+        .xf-topbar {
+            background: var(--darker-bg);
+            border-bottom: 2px solid;
+            border-image: var(--primary-gradient) 1;
+            padding: 0 20px;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .xf-topbar-inner {
+            max-width: 1160px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            height: 58px; gap: 14px;
+        }
+        .xf-topbar h1 {
+            font-size: 1.3rem; font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text; color: transparent;
+            display: flex; align-items: center; gap: 10px; white-space: nowrap;
+        }
+        .xf-topbar h1 i { font-size: 1.1rem; }
+        .xf-nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .xf-nav-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 8px 16px; border-radius: 8px;
+            background: rgba(255,255,255,0.06); color: var(--text-secondary);
+            text-decoration: none; font-size: 0.88rem; font-weight: 600;
+            transition: all 0.2s; border: 1px solid transparent; cursor: pointer;
+            white-space: nowrap; font-family: inherit;
+        }
+        .xf-nav-btn:hover { background: rgba(255,255,255,0.12); color: var(--text-primary); }
+        .xf-nav-btn.primary { background: var(--primary-gradient); color: #fff; border: none; }
+        .xf-nav-btn.primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        .xf-nav-btn.danger { background: rgba(252, 52, 79, 0.15); color: var(--error-color); }
+        .xf-nav-btn.danger:hover { background: rgba(252, 52, 79, 0.28); }
+        .xf-nav-btn:disabled { opacity: 0.6; cursor: progress; }
+
+        /* ===== Breadcrumb ===== */
+        .xf-breadcrumb {
+            max-width: 1160px; margin: 0 auto;
+            padding: 12px 20px; font-size: 0.85rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .xf-breadcrumb a { color: var(--like-color); text-decoration: none; }
+        .xf-breadcrumb a:hover { text-decoration: underline; }
+
+        /* ===== Container ===== */
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 20px 60px; }
+
+        /* ===== Hero Stats ===== */
+        .hero-stats {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+            margin-bottom: 18px;
+        }
+        .stat-card {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-radius: 12px; padding: 14px 16px;
+            display: flex; align-items: center; gap: 12px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .stat-card:hover { transform: translateY(-2px); border-color: var(--border-accent); }
+        .stat-icon {
+            width: 42px; height: 42px; border-radius: 10px;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+        }
+        .stat-icon.pending  { background: var(--status-on_hold-bg);  color: var(--status-on_hold-text); }
+        .stat-icon.accepted { background: var(--status-accepted-bg); color: var(--status-accepted-text); }
+        .stat-icon.rejected { background: var(--status-rejected-bg); color: var(--status-rejected-text); }
+        .stat-icon.total    { background: rgba(64,128,255,0.15); color: var(--like-color); }
+        .stat-label { font-size: 0.78rem; color: var(--text-muted); }
+        .stat-value { font-size: 1.35rem; font-weight: 800; color: var(--text-primary); line-height: 1; }
+
+        /* ===== Toolbar ===== */
+        .xf-tabs {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            background: var(--darker-bg);
+            border: 1px solid var(--glass-border); border-bottom: none;
+            border-radius: 12px 12px 0 0; overflow: hidden;
+        }
+        .xf-tab {
+            padding: 14px 12px; background: transparent; border: none;
+            color: var(--text-muted); cursor: pointer; font-family: inherit;
+            font-size: 0.92rem; font-weight: 600;
+            transition: all 0.2s; border-bottom: 3px solid transparent;
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .xf-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.03); }
+        .xf-tab.active { color: var(--text-primary); background: var(--card-bg); border-bottom-color: var(--like-color); }
+        .xf-tab .tab-count {
+            background: rgba(255,255,255,0.08); color: inherit;
+            padding: 1px 8px; border-radius: 10px; font-size: 0.72rem;
+            min-width: 22px; text-align: center; font-weight: 700;
+        }
+        .xf-tab.active .tab-count { background: var(--like-color); color: #fff; }
+
+        .filter-bar {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            padding: 12px 14px;
+            display: grid; grid-template-columns: 1fr 180px 160px auto; gap: 10px;
+            align-items: center;
+        }
+        .filter-bar .search-wrap { position: relative; }
+        .filter-bar .search-wrap i {
+            position: absolute; top: 50%; transform: translateY(-50%); right: 12px;
+            color: var(--text-muted); font-size: 0.85rem; pointer-events: none;
+        }
+        .filter-bar input[type="text"], .filter-bar select {
+            width: 100%; padding: 10px 36px 10px 14px;
+            background: var(--input-bg); color: var(--text-primary);
+            border: 1px solid var(--glass-border); border-radius: 8px;
+            font-family: inherit; font-size: 0.9rem; transition: border-color .2s;
+        }
+        .filter-bar select { padding: 10px 14px; }
+        .filter-bar input[type="text"]:focus,
+        .filter-bar select:focus { border-color: var(--like-color); outline: none; }
+        .filter-bar .clear-filters {
+            padding: 9px 14px; background: rgba(255,255,255,0.06);
+            border: 1px solid var(--glass-border); color: var(--text-secondary);
+            border-radius: 8px; cursor: pointer; font-family: inherit;
+            transition: all .2s; white-space: nowrap;
+        }
+        .filter-bar .clear-filters:hover { background: rgba(255,255,255,0.12); color: var(--text-primary); }
+
+        /* ===== Thread list ===== */
+        .xf-thread-list {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-top: none; border-radius: 0 0 12px 12px; overflow: hidden; margin-bottom: 24px;
+        }
+        .xf-thread-header {
+            display: grid; grid-template-columns: 1fr 110px 90px 90px 100px;
+            padding: 12px 20px; background: rgba(0,0,0,0.15);
+            font-size: 0.78rem; font-weight: 700; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .xf-thread-header span:first-child { text-align: right; }
+        .xf-thread-header span:not(:first-child) { text-align: center; }
+
+        .xf-thread-item {
+            display: grid; grid-template-columns: 1fr 110px 90px 90px 100px;
+            padding: 14px 20px; transition: background 0.2s; cursor: pointer;
+            border-bottom: 1px solid var(--glass-border);
+            align-items: center; gap: 10px;
+        }
+        .xf-thread-item:last-child { border-bottom: none; }
+        .xf-thread-item:hover { background: var(--xf-thread-hover); }
+
+        .xf-thread-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .xf-thread-avatar {
+            width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+            flex-shrink: 0; border: 2px solid var(--glass-border); background: var(--darker-bg);
+        }
+        .xf-thread-info { min-width: 0; flex: 1; }
+        .xf-thread-title {
+            font-size: 1rem; font-weight: 700; color: var(--text-primary);
+            margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .xf-thread-title-text {
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 340px;
+        }
+        .xf-thread-meta {
+            font-size: 0.82rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .xf-thread-meta .author-name { font-weight: 700; cursor: pointer; }
+        .xf-thread-meta .author-name:hover { text-decoration: underline; }
+        .xf-thread-stat { text-align: center; font-size: 0.92rem; color: var(--text-secondary); }
+        .xf-thread-stat small { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+        .xf-thread-date { text-align: center; font-size: 0.82rem; color: var(--text-muted); }
+
+        /* Badges */
+        .status-badge {
+            padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; letter-spacing: 0.3px;
+        }
+        .status-badge.pending  { background: var(--status-pending-bg);  color: var(--status-pending-text); }
+        .status-badge.accepted { background: var(--status-accepted-bg); color: var(--status-accepted-text); }
+        .status-badge.rejected { background: var(--status-rejected-bg); color: var(--status-rejected-text); }
+        .status-badge.on_hold  { background: var(--status-on_hold-bg);  color: var(--status-on_hold-text); }
+        .status-badge.locked   { background: rgba(255,255,255,0.06);     color: var(--text-muted); }
+        .category-badge {
+            padding: 3px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+            background: rgba(64,128,255,0.1); color: var(--like-color); letter-spacing: 0.3px;
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .priority-badge {
+            padding: 3px 9px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
+            letter-spacing: 0.3px; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .priority-badge.low    { background: var(--prio-low-bg);  color: var(--prio-low-fg); }
+        .priority-badge.medium { background: var(--prio-med-bg);  color: var(--prio-med-fg); }
+        .priority-badge.high   { background: var(--prio-high-bg); color: var(--prio-high-fg); }
+
+        /* ===== Single complaint ===== */
+        #single-complaint-view { display: none; }
+        .xf-post {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-radius: 12px; margin-bottom: 16px; overflow: hidden;
+            animation: fadeSlideUp 0.4s ease;
+        }
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .xf-post-status-bar {
+            padding: 12px 20px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; text-align: center; font-size: 0.95rem;
+        }
+        .xf-post-status-bar strong { color: var(--text-primary); }
+        .xf-post-status-bar.accepted { background: var(--status-accepted-bg); color: var(--status-accepted-text); }
+        .xf-post-status-bar.rejected { background: var(--status-rejected-bg); color: var(--status-rejected-text); }
+        .xf-post-status-bar.on_hold  { background: var(--status-on_hold-bg);  color: var(--status-on_hold-text); }
+
+        .xf-post-layout { display: grid; grid-template-columns: 200px 1fr; min-height: 200px; }
+        .xf-post-author {
+            background: var(--darker-bg); padding: 20px 15px; text-align: center;
+            border-left: 1px solid var(--glass-border);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .xf-post-author-avatar {
+            width: 88px; height: 88px; border-radius: 12px; object-fit: cover;
+            border: 3px solid var(--glass-border); transition: transform 0.2s;
+        }
+        .xf-post-author-avatar:hover { transform: scale(1.05); }
+        .xf-post-author-name {
+            font-weight: 700; font-size: 1rem; text-decoration: none;
+            display: block; word-break: break-word;
+        }
+        .xf-post-author-name:hover { text-decoration: underline; }
+        .xf-post-author .user-rank-badge { font-size: 0.75rem; padding: 3px 8px; }
+        .xf-post-author-medals { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 4px; }
+        .user-medal {
+            width: 28px; height: 28px; border-radius: 50%; object-fit: contain;
+            border: 2px solid rgba(255,255,255,0.2); transition: all 0.3s; cursor: pointer;
+        }
+        .user-medal:hover { transform: scale(1.4); border-color: rgba(255,255,255,0.5); }
+
+        .xf-post-body { padding: 20px 25px; display: flex; flex-direction: column; }
+        .xf-post-header-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 12px; margin-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-wrap: wrap; gap: 8px;
+        }
+        .xf-post-timestamp { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .xf-post-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+        .xf-post-content { flex: 1; line-height: 1.8; color: var(--text-secondary); }
+        .xf-post-content h3 { font-size: 1.4rem; font-weight: 800; color: var(--text-primary); margin-bottom: 18px; line-height: 1.4; }
+        .xf-post-content .detail-row {
+            margin-bottom: 12px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+        }
+        .xf-post-content .detail-label {
+            font-weight: 700; color: var(--text-primary); flex-shrink: 0; min-width: 120px;
+        }
+        .xf-post-content .detail-value { color: var(--text-secondary); word-break: break-word; }
+        .edited-note { font-size: 0.78rem; color: var(--text-muted); font-style: italic; }
+
+        .evidence-section { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--glass-border); }
+        .evidence-section h4 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 700; }
+        .evidence-links { display: flex; flex-wrap: wrap; gap: 8px; }
+        .evidence-links a {
+            color: var(--like-color); text-decoration: none; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; background: rgba(64,128,255,0.08);
+            border: 1px solid rgba(64,128,255,0.15); border-radius: 8px;
+            font-size: 0.88rem; transition: all 0.2s;
+        }
+        .evidence-links a:hover { background: rgba(64,128,255,0.18); transform: translateY(-1px); }
+
+        .xf-post-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 25px; background: var(--darker-bg);
+            border-top: 1px solid var(--glass-border);
+            flex-wrap: wrap; gap: 8px;
+        }
+        .xf-post-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+        .xf-action-btn {
+            background: none; border: 1px solid transparent;
+            color: var(--text-muted); cursor: pointer; font-size: 0.88rem;
+            display: inline-flex; align-items: center; gap: 5px;
+            transition: all 0.2s; padding: 6px 10px; border-radius: 6px;
+            font-family: inherit;
+        }
+        .xf-action-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+        .xf-action-btn.liked       { color: var(--like-color) !important; font-weight: 700; }
+        .xf-action-btn.delete-btn:hover  { color: #fff; background: var(--error-color); }
+        .xf-action-btn.accept-btn:hover  { color: #fff; background: var(--success-color); }
+        .xf-action-btn.reject-btn:hover  { color: #fff; background: var(--error-color); }
+        .xf-action-btn.hold-btn:hover    { color: #000; background: var(--warning-color); }
+        .xf-action-btn.withdraw-btn:hover{ color: #fff; background: var(--error-color); }
+        .xf-action-btn.edit-btn:hover    { color: #fff; background: var(--info-color); }
+        .xf-action-btn.share-btn:hover   { color: #fff; background: var(--like-color); }
+        .xf-action-divider { width: 1px; height: 20px; background: var(--glass-border); margin: 0 4px; }
+
+        /* Reactions popover */
+        .reactions-wrap { position: relative; }
+        .reactions-popover {
+            position: absolute; bottom: calc(100% + 8px); right: 0;
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-radius: 30px; padding: 6px; display: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4); z-index: 20;
+        }
+        .reactions-popover.open { display: flex; }
+        .reaction-opt {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: transparent; border: none; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; transition: transform .15s;
+        }
+        .reaction-opt:hover { transform: scale(1.3); background: rgba(255,255,255,0.05); }
+
+        /* Permissions */
+        .permissions-info {
+            background: rgba(255, 193, 7, 0.06);
+            border: 1px solid rgba(255, 193, 7, 0.15);
+            border-right: 3px solid var(--warning-color);
+            padding: 12px 16px; margin: 15px 25px; border-radius: 8px; font-size: 0.88rem;
+        }
+        .permissions-info ul { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+        .permissions-info li { display: flex; align-items: center; justify-content: space-between; }
+        .permissions-info .remove-permission-btn {
+            color: var(--error-color); background: none; border: none;
+            cursor: pointer; font-size: 1.1rem; padding: 2px 6px; border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .permissions-info .remove-permission-btn:hover { background: rgba(252, 52, 79, 0.15); }
+
+        /* ===== Replies ===== */
+        .xf-replies-section { margin-top: 8px; }
+        .xf-replies-header {
+            padding: 12px 20px; background: rgba(0, 86, 116, 0.08);
+            border: 1px solid var(--glass-border); border-radius: 10px 10px 0 0;
+            font-weight: 700; font-size: 0.95rem; color: var(--text-secondary);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .xf-reply {
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-top: none; overflow: hidden; animation: fadeSlideUp 0.3s ease;
+        }
+        .xf-reply:last-of-type { border-radius: 0 0 10px 10px; }
+        .xf-reply-layout { display: grid; grid-template-columns: 140px 1fr; min-height: 100px; }
+        .xf-reply-author {
+            background: var(--darker-bg); padding: 15px 10px; text-align: center;
+            border-left: 1px solid var(--glass-border);
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+        }
+        .xf-reply-avatar { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; border: 2px solid var(--glass-border); background: var(--darker-bg); }
+        .xf-reply-name { font-weight: 700; font-size: 0.88rem; text-decoration: none; word-break: break-word; }
+        .xf-reply-name:hover { text-decoration: underline; }
+        .xf-reply-body { padding: 15px 20px; }
+        .xf-reply-time { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+        .xf-reply-content { line-height: 1.75; color: var(--text-secondary); white-space: pre-wrap; word-break: break-word; }
+        .xf-no-replies {
+            padding: 30px; text-align: center; color: var(--text-muted);
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            border-top: none; border-radius: 0 0 10px 10px;
+        }
+
+        /* Reply form */
+        .xf-reply-form {
+            margin-top: 16px; background: var(--card-bg);
+            border: 1px solid var(--glass-border); border-radius: 10px; overflow: hidden;
+        }
+        .xf-reply-form h4 {
+            padding: 12px 20px; background: rgba(0, 86, 116, 0.08);
+            font-size: 0.95rem; font-weight: 700; color: var(--text-secondary);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .xf-reply-form-body { padding: 20px; }
+        .xf-reply-form textarea {
+            width: 100%; padding: 14px 16px; border-radius: 10px;
+            border: 1px solid var(--glass-border); background: var(--input-bg);
+            color: var(--text-primary); font-size: 0.95rem; font-family: inherit;
+            min-height: 100px; resize: vertical; margin-bottom: 10px; transition: border-color 0.2s;
+        }
+        .xf-reply-form textarea:focus { border-color: var(--like-color); outline: none; }
+        .reply-form-footer { display:flex; justify-content: space-between; align-items:center; gap: 12px; flex-wrap: wrap; }
+        .reply-form-footer .counter { font-size: 0.8rem; color: var(--text-muted); }
+        .xf-reply-form .submit-btn {
+            padding: 10px 24px; border: none; background: var(--primary-gradient);
+            color: #fff; font-size: 0.95rem; font-weight: 700; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .xf-reply-form .submit-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+        .xf-reply-form .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .xf-locked-notice {
+            padding: 16px 20px; text-align: center; color: var(--text-muted);
+            background: rgba(0,0,0,0.15); border-radius: 10px; margin-top: 16px;
+            display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.92rem;
+        }
+
+        /* ===== Loader & empty ===== */
+        #loader, #no-content-message {
+            text-align: center; padding: 60px 20px; font-size: 1.1rem; color: var(--text-muted);
+        }
+        #loader i { font-size: 2rem; }
+        .empty-icon { font-size: 3.2rem; margin-bottom: 15px; opacity: 0.3; }
+        .xf-skeleton {
+            height: 72px; background: linear-gradient(90deg, var(--card-bg) 25%, rgba(255,255,255,0.05) 50%, var(--card-bg) 75%);
+            background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+        /* ===== Modals ===== */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; backdrop-filter: blur(6px); overflow-y: auto; padding: 20px;
+        }
+        .modal-content {
+            background: var(--card-bg); padding: 28px; border-radius: 14px;
+            text-align: right; border: 1px solid var(--glass-border);
+            animation: modalIn 0.28s; width: 100%; max-width: 620px; margin: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 15px; border-bottom: 1px solid var(--glass-border); }
+        .modal-header h2 { margin: 0; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; font-weight: 800; }
+        .modal-close-btn { background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer; transition: color 0.2s; padding: 4px 10px; border-radius: 6px; line-height: 1; }
+        .modal-close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+        .modal-buttons { margin-top: 22px; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+        .modal-buttons button {
+            padding: 10px 22px; border: none; border-radius: 8px; cursor: pointer;
+            font-size: 0.95rem; font-family: inherit; font-weight: 700; transition: all 0.2s;
+        }
+        .modal-confirm-btn { background: var(--primary-gradient); color: white; }
+        .modal-confirm-btn:hover { filter: brightness(1.15); }
+        .modal-confirm-btn.danger { background: linear-gradient(135deg, #fc344f 0%, #c1173b 100%); }
+        .modal-cancel-btn { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+        .modal-cancel-btn:hover { background: rgba(255,255,255,0.12); }
+
+        /* ===== Form ===== */
+        fieldset { border: none; padding: 0; margin: 0; }
+        fieldset legend {
+            font-weight: 800; color: var(--text-primary); margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px; font-size: 0.95rem;
+        }
+        .form-step { animation: fadeSlideUp 0.4s ease; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 7px; font-size: 0.92rem; color: var(--text-secondary); font-weight: 700; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 12px 15px; border-radius: 10px;
+            border: 1px solid var(--glass-border); background: var(--input-bg);
+            color: var(--text-primary); font-size: 0.95rem; font-family: inherit;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--like-color); box-shadow: 0 0 0 3px rgba(64,128,255,0.1); outline: none;
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .input-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+        .input-hint .counter { color: var(--text-muted); font-weight: 600; }
+        .input-hint .counter.warn { color: var(--warning-color); }
+        .input-hint .counter.error { color: var(--error-color); }
+        .static-info { padding: 12px 15px; background: var(--input-bg); border-radius: 10px; border: 1px solid var(--glass-border); color: var(--text-secondary); }
+        .evidence-input-group { display: flex; gap: 10px; }
+        .evidence-input-group input { flex-grow: 1; }
+        .evidence-input-group button {
+            flex-shrink: 0; padding: 0 18px; border: none;
+            background: var(--like-color); color: white;
+            border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 700; transition: all 0.2s;
+        }
+        .evidence-input-group button:hover { filter: brightness(1.15); }
+        #evidence-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+        #evidence-list li {
+            background: var(--input-bg); padding: 8px 12px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.88rem; gap: 10px;
+        }
+        #evidence-list li .ev-label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); min-width: 0; }
+        #evidence-list li .ev-url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
+        #evidence-list .remove-evidence { background: none; border: none; color: var(--error-color); cursor: pointer; font-size: 1.1rem; flex-shrink: 0; }
+        .form-group-checkbox {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 12px; background: var(--input-bg); border-radius: 8px;
+            border: 1px solid var(--glass-border); cursor: pointer;
+        }
+        .form-group-checkbox input { width: auto; margin-top: 3px; }
+        .form-group-checkbox label { margin: 0; cursor: pointer; font-weight: 500; color: var(--text-secondary); }
+        .form-error {
+            display: none; padding: 12px 15px; margin-top: 14px;
+            background: rgba(252,52,79,0.1); border: 1px solid rgba(252,52,79,0.3);
+            color: var(--error-color); border-radius: 8px; font-weight: 700;
+        }
+        .form-error.visible { display: block; }
+        .complaint-title-display {
+            padding: 10px 16px; background: rgba(0,86,116,0.1);
+            border: 1px dashed rgba(64,128,255,0.2); border-radius: 10px; margin-bottom: 20px;
+        }
+        .complaint-title-display h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+
+        .rules-box {
+            background: rgba(255,193,7,0.06); border: 1px solid rgba(255,193,7,0.2);
+            border-right: 3px solid var(--warning-color);
+            padding: 12px 14px; margin-bottom: 12px; border-radius: 8px;
+            font-size: 0.86rem; color: var(--text-secondary); line-height: 1.7;
+        }
+        .rules-box strong { color: var(--warning-color); }
+        .rules-box ul { margin-top: 6px; padding-right: 18px; }
+
+        /* ===== Toasts ===== */
+        .toast-container {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; gap: 8px; z-index: 10000;
+            pointer-events: none;
+        }
+        .toast {
+            pointer-events: auto; min-width: 260px; max-width: 420px;
+            padding: 12px 16px; border-radius: 10px;
+            background: var(--card-bg); border: 1px solid var(--glass-border);
+            color: var(--text-primary); display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.45); animation: toastIn .25s ease;
+            font-weight: 600; font-size: 0.92rem;
+        }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+        .toast.success { border-color: rgba(4,209,130,0.45); }
+        .toast.success i { color: var(--success-color); }
+        .toast.error   { border-color: rgba(252,52,79,0.45); }
+        .toast.error   i { color: var(--error-color); }
+        .toast.info    { border-color: rgba(64,128,255,0.45); }
+        .toast.info    i { color: var(--like-color); }
+        .toast.warn    { border-color: rgba(255,193,7,0.45); }
+        .toast.warn    i { color: var(--warning-color); }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 860px) {
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .filter-bar { grid-template-columns: 1fr 1fr; }
+            .filter-bar .clear-filters { grid-column: span 2; }
+            .xf-thread-header { grid-template-columns: 1fr 60px 80px; }
+            .xf-thread-header span:nth-child(3) { display: none; }
+            .xf-thread-item  { grid-template-columns: 1fr 60px 80px; }
+            .xf-thread-item .xf-thread-stat:nth-of-type(2) { display: none; }
+            .xf-thread-title-text { max-width: 180px; }
+            .xf-post-layout { grid-template-columns: 1fr; }
+            .xf-post-author { border-left: none; border-bottom: 1px solid var(--glass-border); flex-direction: row; justify-content: flex-start; text-align: right; gap: 14px; padding: 15px; }
+            .xf-post-author-avatar { width: 64px; height: 64px; }
+            .xf-reply-layout { grid-template-columns: 1fr; }
+            .xf-reply-author { border-left: none; border-bottom: 1px solid var(--glass-border); flex-direction: row; justify-content: flex-start; gap: 10px; padding: 12px 15px; text-align: right; }
+            .xf-tab { font-size: 0.82rem; padding: 12px 6px; }
+            .xf-tab .tab-count { display: inline-block; font-size: 0.65rem; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .xf-topbar-inner { height: auto; padding: 10px 0; flex-wrap: wrap; }
+            .xf-nav-links { width: 100%; justify-content: center; }
+            .xf-nav-btn span { display: none; }
+            .xf-nav-btn i { margin: 0; }
+            .xf-nav-btn.primary span { display: inline; }
+            .hero-stats { grid-template-columns: 1fr 1fr; }
+            .xf-tab { font-size: 0.78rem; }
+            .xf-tab .tab-count { display: none; }
+        }
+
+        .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="xf-topbar">
+        <div class="xf-topbar-inner">
+            <h1><i class="fas fa-gavel"></i> <span>قسم الشكاوي</span></h1>
+            <div class="xf-nav-links">
+                <a href="#" class="xf-nav-btn" id="back-to-list-btn" style="display: none;"><i class="fas fa-arrow-right"></i> <span>القائمة</span></a>
+                <button id="main-action-btn" class="xf-nav-btn primary" disabled><i class="fas fa-spinner fa-spin"></i></button>
+                <div id="admin-controls" style="display:none;">
+                    <button id="clear-complaints-btn" class="xf-nav-btn danger" title="حذف جميع الشكاوي في التاب الحالي"><i class="fas fa-trash-alt"></i> <span>حذف الكل</span></button>
+                </div>
+                <a href="index.html" class="xf-nav-btn" id="back-to-main-btn"><i class="fas fa-home"></i> <span>الرئيسية</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div class="xf-breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <i class="fas fa-chevron-left" style="font-size:0.65rem;"></i>
+        <span>قسم الشكاوي</span>
+    </div>
+
+    <div class="container">
+        <div id="main-view">
+
+            <!-- Hero Stats -->
+            <div class="hero-stats" id="hero-stats" aria-live="polite">
+                <div class="stat-card"><span class="stat-icon pending"><i class="fas fa-clock"></i></span><div><div class="stat-label">قيد المراجعة</div><div class="stat-value" data-stat="pending">—</div></div></div>
+                <div class="stat-card"><span class="stat-icon accepted"><i class="fas fa-check"></i></span><div><div class="stat-label">مقبولة</div><div class="stat-value" data-stat="accepted">—</div></div></div>
+                <div class="stat-card"><span class="stat-icon rejected"><i class="fas fa-times"></i></span><div><div class="stat-label">مرفوضة</div><div class="stat-value" data-stat="rejected">—</div></div></div>
+                <div class="stat-card"><span class="stat-icon total"><i class="fas fa-inbox"></i></span><div><div class="stat-label">الإجمالي</div><div class="stat-value" data-stat="total">—</div></div></div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="xf-tabs" id="tabs-container" role="tablist">
+                <button class="xf-tab active" data-status="pending"  role="tab"><i class="fas fa-clock"></i> الحالية <span class="tab-count" data-count="pending">0</span></button>
+                <button class="xf-tab" data-status="accepted" role="tab"><i class="fas fa-check-circle"></i> المقبولة <span class="tab-count" data-count="accepted">0</span></button>
+                <button class="xf-tab" data-status="rejected" role="tab"><i class="fas fa-times-circle"></i> المرفوضة <span class="tab-count" data-count="rejected">0</span></button>
+            </div>
+
+            <!-- Filter bar -->
+            <div class="filter-bar">
+                <div class="search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="search-input" placeholder="بحث بالعنوان أو اسم مستخدم..." aria-label="بحث">
+                </div>
+                <select id="category-filter" aria-label="تصنيف">
+                    <option value="all">كل التصنيفات</option>
+                </select>
+                <select id="sort-select" aria-label="ترتيب">
+                    <option value="newest">الأحدث</option>
+                    <option value="oldest">الأقدم</option>
+                    <option value="most_liked">الأكثر تفاعلاً</option>
+                    <option value="most_replies">الأكثر ردوداً</option>
+                </select>
+                <button type="button" class="clear-filters" id="clear-filters-btn" title="إعادة ضبط"><i class="fas fa-rotate-right"></i> مسح</button>
+            </div>
+
+            <!-- Thread list -->
+            <div class="xf-thread-list">
+                <div class="xf-thread-header">
+                    <span>الشكوى</span>
+                    <span>الأولوية</span>
+                    <span>الردود</span>
+                    <span>الإعجابات</span>
+                    <span>التاريخ</span>
+                </div>
+                <div id="complaints-list-container"></div>
+                <div id="loader" style="display:none;"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
+                <div id="no-content-message" style="display: none;">
+                    <div class="empty-icon"><i class="fas fa-folder-open"></i></div>
+                    <p>لا توجد شكاوي في هذا القسم.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="single-complaint-view" aria-live="polite"></div>
+    </div>
+
+    <!-- Complaint Form Modal -->
+    <div id="complaint-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="complaint-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="complaint-modal-title"><i class="fas fa-pen-to-square"></i> <span id="complaint-modal-action">تقديم شكوى</span></h2>
+                <button type="button" class="modal-close-btn" aria-label="إغلاق">&times;</button>
+            </div>
+            <form id="complaint-form" novalidate autocomplete="off">
+                <div id="complaint-step-1" class="form-step">
+                    <div class="rules-box">
+                        <strong><i class="fas fa-info-circle"></i> قوانين تقديم الشكوى</strong>
+                        <ul>
+                            <li>قدّم الأدلة (فيديو، لقطات شاشة) لزيادة مصداقية الشكوى.</li>
+                            <li>لن يتم قبول الشكاوي الكاذبة أو الاستفزازية.</li>
+                            <li>اكتب بوضوح وبدون ألفاظ غير لائقة.</li>
+                        </ul>
+                    </div>
+                    <fieldset>
+                        <div class="form-group">
+                            <label for="complaint-reason">أولاً، ما هو عنوان الشكوى؟ <span style="color:var(--error-color)">*</span></label>
+                            <input type="text" id="complaint-reason" name="reason" required placeholder="مثال: مخالفة قوانين السير، RDM..." maxlength="150">
+                            <p class="input-hint"><span>اكتب سبباً واضحاً ومختصراً.</span><span class="counter" data-counter-for="complaint-reason">0/150</span></p>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="complaint-category">التصنيف</label>
+                                <select id="complaint-category" name="category"></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="complaint-priority">الأولوية</label>
+                                <select id="complaint-priority" name="priority">
+                                    <option value="low">منخفضة</option>
+                                    <option value="medium" selected>متوسطة</option>
+                                    <option value="high">عالية</option>
+                                </select>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="modal-buttons" style="justify-content: space-between;">
+                        <button type="button" class="modal-cancel-btn">إلغاء</button>
+                        <button type="button" id="complaint-form-next" class="modal-confirm-btn">التالي <i class="fas fa-arrow-left"></i></button>
+                    </div>
+                </div>
+
+                <div id="complaint-step-2" class="form-step" style="display:none;">
+                    <div id="complaint-title-display" class="complaint-title-display">
+                        <h3></h3>
+                    </div>
+                    <fieldset>
+                        <div class="form-group">
+                            <label>اسمك (مقدم الشكوى)</label>
+                            <div id="complainant-name" class="static-info"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="accused-name">اسم المشتكى عليه <span style="color:var(--error-color)">*</span></label>
+                            <input type="text" id="accused-name" name="accused" required placeholder="FirstName_LastName" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="complaint-explanation">شرح الشكوى بالتفصيل <span style="color:var(--error-color)">*</span></label>
+                            <textarea id="complaint-explanation" name="explanation" required placeholder="اشرح الموقف بالتفصيل وكيف حدث..." maxlength="5000"></textarea>
+                            <p class="input-hint"><span>اكتب 15 حرفاً على الأقل.</span><span class="counter" data-counter-for="complaint-explanation">0/5000</span></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="incident-date">تاريخ حدوث الموقف <span style="color:var(--error-color)">*</span></label>
+                            <input type="text" id="incident-date" name="incident_date" required placeholder="YYYY/MM/DD" pattern="\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}">
+                            <p class="input-hint">الصيغة: سنة/شهر/يوم (مثال: 2025/08/25)</p>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend><i class="fas fa-paperclip"></i> الأدلة</legend>
+                        <div class="form-group">
+                             <label for="evidence-link-input">رابط الدليل (صورة أو فيديو)</label>
+                             <div class="evidence-input-group">
+                                <input type="url" id="evidence-link-input" placeholder="https://youtube.com/watch?v=...">
+                                <button type="button" id="add-evidence-btn">إضافة</button>
+                             </div>
+                             <p class="input-hint">حد أقصى <strong>10</strong> روابط لكل شكوى.</p>
+                             <ul id="evidence-list"></ul>
+                             <input type="hidden" name="evidence_links" id="evidence-links-hidden">
+                        </div>
+                    </fieldset>
+                     <fieldset>
+                        <legend><i class="fas fa-shield-alt"></i> الإقرار</legend>
+                         <label class="form-group-checkbox">
+                            <input type="checkbox" id="rules-read" name="rules-read" value="true" required>
+                            <span>أقر بأنني قرأت قوانين تقديم الشكاوى وأتحمل مسؤولية صحة المعلومات. علماً بأن الشكوى الكاذبة قد تعرضني للعقوبة.</span>
+                        </label>
+                    </fieldset>
+                    <div id="form-error" class="form-error"></div>
+                    <div class="modal-buttons" style="justify-content: space-between;">
+                        <button type="button" id="complaint-form-back" class="modal-cancel-btn"><i class="fas fa-arrow-right"></i> رجوع</button>
+                        <button type="submit" class="modal-confirm-btn"><i class="fas fa-paper-plane"></i> <span id="complaint-submit-label">إرسال الشكوى</span></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Info / Confirm Modal -->
+    <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-content" style="max-width: 480px;">
+            <h2 id="info-modal-title" style="text-align:center; font-weight:800;"></h2>
+            <p id="info-modal-text" style="text-align:center; margin-top: 15px; line-height: 1.7;"></p>
+            <div class="modal-buttons" style="justify-content:center; gap: 15px;">
+                <button type="button" id="info-modal-cancel-btn" class="modal-cancel-btn">إلغاء</button>
+                <button type="button" id="info-modal-confirm-btn" class="modal-confirm-btn">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="prompt-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="modal-header">
+                <h2 id="prompt-modal-title"><i class="fas fa-user-plus"></i> إدخال</h2>
+                <button type="button" class="modal-close-btn" aria-label="إغلاق">&times;</button>
+            </div>
+            <p id="prompt-modal-text" style="margin-bottom: 12px; color: var(--text-secondary);"></p>
+            <input type="text" id="prompt-modal-input" class="form-group-input" style="width:100%; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--input-bg); color: var(--text-primary); font-family: inherit;" placeholder="...">
+            <div class="modal-buttons">
+                <button type="button" id="prompt-modal-cancel-btn" class="modal-cancel-btn">إلغاء</button>
+                <button type="button" id="prompt-modal-confirm-btn" class="modal-confirm-btn">تأكيد</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script src="rank_glow_system.js"></script>
+<script>
+/* ==============================================================
+   Complaints Page – Enhanced Controller (v2)
+   ============================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ---------- Constants ----------
+    const CATEGORIES = [
+        { id: 'all',          label: 'كل التصنيفات', icon: 'fa-tags' },
+        { id: 'rdm',          label: 'RDM – قتل عشوائي', icon: 'fa-crosshairs' },
+        { id: 'vdm',          label: 'VDM – دهس متعمد', icon: 'fa-car-burst' },
+        { id: 'dm',           label: 'DM – اعتداء', icon: 'fa-hand-fist' },
+        { id: 'cheating',     label: 'غش / هاكات', icon: 'fa-robot' },
+        { id: 'rule_break',   label: 'مخالفة قوانين', icon: 'fa-book' },
+        { id: 'admin_abuse',  label: 'سوء استخدام صلاحيات', icon: 'fa-user-shield' },
+        { id: 'bug',          label: 'خطأ تقني / بق', icon: 'fa-bug' },
+        { id: 'harassment',   label: 'مضايقة / إساءة', icon: 'fa-triangle-exclamation' },
+        { id: 'organization', label: 'متعلقة بمنظمة', icon: 'fa-building' },
+        { id: 'gang',         label: 'متعلقة بعصابة', icon: 'fa-skull-crossbones' },
+        { id: 'other',        label: 'أخرى', icon: 'fa-ellipsis' }
+    ];
+    const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+    const STATUS_MAP = {
+        pending:  { text: 'قيد المراجعة', class: 'pending',  icon: 'fa-clock' },
+        accepted: { text: 'مقبولة',        class: 'accepted', icon: 'fa-check-circle' },
+        rejected: { text: 'مرفوضة',        class: 'rejected', icon: 'fa-times-circle' },
+        on_hold:  { text: 'في الحسبان',    class: 'on_hold',  icon: 'fa-pause-circle' }
+    };
+    const PRIORITY_MAP = {
+        low:    { text: 'منخفضة', class: 'low',    icon: 'fa-arrow-down' },
+        medium: { text: 'متوسطة', class: 'medium', icon: 'fa-equals' },
+        high:   { text: 'عالية',  class: 'high',   icon: 'fa-arrow-up' }
+    };
+    const REACTIONS = [
+        { id: 'heart', emoji: '❤️', label: 'أعجبني' },
+        { id: 'like',  emoji: '👍', label: 'جيد' },
+        { id: 'clap',  emoji: '👏', label: 'تصفيق' },
+        { id: 'laugh', emoji: '😂', label: 'مضحك' }
+    ];
+    const EDIT_WINDOW_SEC = 15 * 60;
+
+    // ---------- Element cache ----------
+    const $ = (id) => document.getElementById(id);
+    const qs = (sel, scope = document) => scope.querySelector(sel);
+    const elements = {
+        mainView:          $('main-view'),
+        singleView:        $('single-complaint-view'),
+        mainBtn:           $('main-action-btn'),
+        adminControls:     $('admin-controls'),
+        clearBtn:          $('clear-complaints-btn'),
+        loader:            $('loader'),
+        listContainer:     $('complaints-list-container'),
+        noContent:         $('no-content-message'),
+        tabs:              $('tabs-container'),
+        backToListBtn:     $('back-to-list-btn'),
+        backToMainBtn:     $('back-to-main-btn'),
+        heroStats:         $('hero-stats'),
+        searchInput:       $('search-input'),
+        categoryFilter:    $('category-filter'),
+        sortSelect:        $('sort-select'),
+        clearFiltersBtn:   $('clear-filters-btn'),
+
+        // Modals
+        complaintModal:    $('complaint-modal'),
+        infoModal:         $('info-modal'),
+        infoTitle:         $('info-modal-title'),
+        infoText:          $('info-modal-text'),
+        infoConfirm:       $('info-modal-confirm-btn'),
+        infoCancel:        $('info-modal-cancel-btn'),
+        promptModal:       $('prompt-modal'),
+        promptTitle:       $('prompt-modal-title'),
+        promptText:        $('prompt-modal-text'),
+        promptInput:       $('prompt-modal-input'),
+        promptConfirm:     $('prompt-modal-confirm-btn'),
+        promptCancel:      $('prompt-modal-cancel-btn'),
+
+        // Form
+        form:              $('complaint-form'),
+        formError:         $('form-error'),
+        step1:             $('complaint-step-1'),
+        step2:             $('complaint-step-2'),
+        modalAction:       $('complaint-modal-action'),
+        submitLabel:       $('complaint-submit-label'),
+        nextBtn:           $('complaint-form-next'),
+        backBtn:           $('complaint-form-back'),
+        reasonInput:       $('complaint-reason'),
+        titleDisplay:      qs('#complaint-title-display h3'),
+        complainantName:   $('complainant-name'),
+        accusedInput:      $('accused-name'),
+        explanationInput:  $('complaint-explanation'),
+        incidentDate:      $('incident-date'),
+        categorySelect:    $('complaint-category'),
+        prioritySelect:    $('complaint-priority'),
+        rulesChk:          $('rules-read'),
+        evidenceInput:     $('evidence-link-input'),
+        addEvidenceBtn:    $('add-evidence-btn'),
+        evidenceList:      $('evidence-list'),
+        evidenceHidden:    $('evidence-links-hidden'),
+
+        toastContainer:    $('toast-container')
+    };
+
+    // ---------- State ----------
+    const state = {
+        currentUser: null,
+        statusFilter: 'pending',
+        categoryFilter: 'all',
+        sort: 'newest',
+        searchQuery: '',
+        complaints: [],
+        confirmCallback: null,
+        promptCallback: null,
+        evidenceLinks: [],
+        editingId: null,
+        stats: { status: {}, categories: {} }
+    };
+
+    // ---------- Helpers ----------
+    const rankInfo = (rankId) =>
+        window.getRankGlowInfo ? window.getRankGlowInfo(rankId)
+            : { name: 'عضو', nameColor: '#a0a0a0', glowColor: 'transparent', badgeStyle: '', textGlow: 'none', icon: 'fa-user' };
+
+    const getPermLevel = (rankId) => {
+        const r = parseInt(rankId, 10);
+        const map = { 4:6, 7:5, 14:4, 13:3, 12:2, 15:2, 16:2, 6:1, 5:1, 8:1, 10:1, 11:1, 9:1 };
+        return map[r] || 0;
+    };
+
+    const escapeHTML = (s) => {
+        if (s == null) return '';
+        return String(s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+
+    /** Decode server-side htmlspecialchars back to plain text for display inside textContent. */
+    const decodeEntities = (s) => {
+        if (s == null) return '';
+        const t = document.createElement('textarea');
+        t.innerHTML = String(s);
+        return t.value;
+    };
+
+    const fmtDate = (ts) => new Date(ts * 1000).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+    const fmtShort = (ts) => new Date(ts * 1000).toLocaleDateString('ar-EG', { month: 'short', day: 'numeric' });
+
+    // Toast notifications
+    const toast = (message, type = 'info', duration = 3500) => {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        const icon = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info', warn: 'fa-triangle-exclamation' }[type] || 'fa-circle-info';
+        el.innerHTML = `<i class="fas ${icon}"></i><span></span>`;
+        el.querySelector('span').textContent = message;
+        elements.toastContainer.appendChild(el);
+        setTimeout(() => {
+            el.style.transition = 'opacity .25s ease, transform .25s ease';
+            el.style.opacity = '0'; el.style.transform = 'translateY(-6px)';
+            setTimeout(() => el.remove(), 260);
+        }, duration);
+    };
+
+    // ---------- Modals ----------
+    const showModal = (modal) => {
+        modal.style.display = 'flex';
+        const focusable = modal.querySelector('input, textarea, select, button');
+        if (focusable) setTimeout(() => focusable.focus(), 30);
+    };
+    const hideModal = (modal) => { modal.style.display = 'none'; };
+
+    const showInfo = (text, title = 'تنبيه', withConfirm = false, onConfirm = null) => {
+        elements.infoTitle.textContent = title;
+        elements.infoText.textContent = text;
+        state.confirmCallback = onConfirm;
+        elements.infoConfirm.style.display = withConfirm ? 'inline-block' : 'none';
+        elements.infoConfirm.className = 'modal-confirm-btn' + (withConfirm && /حذف|سحب/.test(title) ? ' danger' : '');
+        elements.infoCancel.textContent = withConfirm ? 'إلغاء' : 'حسناً';
+        showModal(elements.infoModal);
+    };
+
+    const showPrompt = (text, title, placeholder, onConfirm) => {
+        elements.promptTitle.innerHTML = `<i class="fas fa-keyboard"></i> ${escapeHTML(title)}`;
+        elements.promptText.textContent = text;
+        elements.promptInput.placeholder = placeholder || '';
+        elements.promptInput.value = '';
+        state.promptCallback = onConfirm;
+        showModal(elements.promptModal);
+    };
+
+    // ---------- API ----------
+    const apiCall = async (formData, showToastOnError = true) => {
+        try {
+            const res = await fetch('complaints_api.php', { method: 'POST', body: formData, credentials: 'same-origin' });
+            if (!res.ok) {
+                const err = await res.json().catch(() => ({ message: `خطأ في الخادم: ${res.statusText}` }));
+                throw new Error(err.message || `خطأ ${res.status}`);
+            }
+            return await res.json();
+        } catch (e) {
+            console.error('API Error:', e);
+            if (showToastOnError) toast(e.message || 'خطأ في الاتصال بالخادم.', 'error');
+            return { success: false, message: e.message };
+        }
+    };
+
+    // ---------- Rendering ----------
+    const parseEvidence = (evidenceText) => {
+        if (!evidenceText || evidenceText === 'لا يوجد دليل مقدم.') {
+            return '<p style="color:var(--text-muted);">لا يوجد دليل مقدم.</p>';
+        }
+        const decoded = decodeEntities(evidenceText);
+        return decoded.split(' | ').map(part => {
+            const colonIdx = part.indexOf(': ');
+            if (colonIdx < 0) return '';
+            const label = part.substring(0, colonIdx).trim();
+            const url = part.substring(colonIdx + 2).trim();
+            const icon = label.includes('فيديو') ? 'fa-video' : 'fa-image';
+            let safeHref;
+            try { const u = new URL(url); if (!/^https?:$/.test(u.protocol)) return ''; safeHref = u.href; } catch { return ''; }
+            return `<a href="${escapeHTML(safeHref)}" target="_blank" rel="noopener noreferrer"><i class="fas ${icon}"></i> ${escapeHTML(label)}</a>`;
+        }).join('');
+    };
+
+    const renderThreadItem = (c) => {
+        const status = STATUS_MAP[c.status] || STATUS_MAP.pending;
+        const cat = CATEGORY_MAP[c.category] || CATEGORY_MAP.other;
+        const prio = PRIORITY_MAP[c.priority] || PRIORITY_MAP.medium;
+        const author = c.author_details || { username: 'مستخدم', avatar: 'uploads/avatars/default.png', admin_rank: 0 };
+        const rank = rankInfo(author.admin_rank);
+        const repliesCount = Array.isArray(c.replies) ? c.replies.length : 0;
+        const likesCount = Array.isArray(c.reactions) ? c.reactions.length : 0;
+        const lockIcon = c.is_locked ? '<i class="fas fa-lock" title="مغلقة" style="color:var(--text-muted);font-size:0.8rem;"></i>' : '';
+        const titleText = decodeEntities(c.title || '');
+        const accusedText = decodeEntities(c.accused || '');
+
+        const el = document.createElement('div');
+        el.className = 'xf-thread-item';
+        el.dataset.id = c.id;
+        el.setAttribute('role', 'button');
+        el.tabIndex = 0;
+        el.innerHTML = `
+            <div class="xf-thread-main">
+                <img src="${escapeHTML(author.avatar || 'uploads/avatars/default.png')}" class="xf-thread-avatar" onerror="this.src='uploads/avatars/default.png'" alt="">
+                <div class="xf-thread-info">
+                    <div class="xf-thread-title">
+                        <span class="xf-thread-title-text" title="${escapeHTML(titleText)}">${escapeHTML(titleText)}</span>
+                        <span class="status-badge ${status.class}"><i class="fas ${status.icon}"></i> ${status.text}</span>
+                        <span class="category-badge" title="${escapeHTML(cat.label)}"><i class="fas ${cat.icon}"></i> ${escapeHTML(cat.label.split(' – ')[0] || cat.label)}</span>
+                        ${lockIcon}
+                    </div>
+                    <div class="xf-thread-meta">
+                        <span class="author-name" style="color:${rank.nameColor};text-shadow:${rank.textGlow};">${escapeHTML(author.username)}</span>
+                        <span style="opacity:0.4;">·</span>
+                        <span>ضد: ${escapeHTML(accusedText)}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="xf-thread-stat"><span class="priority-badge ${prio.class}"><i class="fas ${prio.icon}"></i> ${prio.text}</span></div>
+            <div class="xf-thread-stat">${repliesCount}<small>ردود</small></div>
+            <div class="xf-thread-stat">${likesCount}<small>إعجاب</small></div>
+            <div class="xf-thread-date">${fmtShort(c.timestamp)}</div>
+        `;
+        return el;
+    };
+
+    const renderDetail = (c) => {
+        const author = c.author_details || { username: 'مستخدم محذوف', avatar: 'uploads/avatars/default.png', admin_rank: 0 };
+        const userPerm = state.currentUser ? getPermLevel(state.currentUser.admin_rank) : 0;
+        const isAdmin = userPerm >= 1;
+        const isOwner = state.currentUser && strcasecmp(state.currentUser.username, c.complainant) === 0;
+        const isLiked = state.currentUser && (c.reactions || []).some(r => strcasecmp(r.username, state.currentUser.username) === 0);
+        const ownReaction = (c.reactions || []).find(r => state.currentUser && strcasecmp(r.username, state.currentUser.username) === 0);
+        const ownReactionEmoji = ownReaction ? (REACTIONS.find(x => x.id === ownReaction.type)?.emoji || '❤️') : '';
+        const rank = rankInfo(author.admin_rank);
+        const cat = CATEGORY_MAP[c.category] || CATEGORY_MAP.other;
+        const prio = PRIORITY_MAP[c.priority] || PRIORITY_MAP.medium;
+        const titleText = decodeEntities(c.title || '');
+        const accusedText = decodeEntities(c.accused || '');
+        const explanationText = decodeEntities(c.explanation || '');
+
+        // Status bar
+        let statusBar = '';
+        if (c.status !== 'pending' && c.processed_by) {
+            const st = STATUS_MAP[c.status];
+            if (st) {
+                const text = c.status === 'accepted' ? 'قبلت' : c.status === 'rejected' ? 'رفضت' : 'وضعت في الحسبان';
+                statusBar = `<div class="xf-post-status-bar ${st.class}"><i class="fas ${st.icon}"></i> ${text} بواسطة <strong>${escapeHTML(c.processed_by)}</strong></div>`;
+            }
+        }
+
+        // Badges
+        const lockBadge = c.is_locked ? '<span class="status-badge locked"><i class="fas fa-lock"></i> مغلقة</span>' : '';
+        const publicBadge = c.is_public ? '<span class="status-badge" style="background:rgba(64,128,255,0.12);color:var(--like-color);"><i class="fas fa-users"></i> عام</span>' : '';
+
+        // Incident date formatting
+        let incident = 'غير محدد';
+        if (c.incident_date) {
+            const str = c.incident_date.replace(/-/g, '/');
+            const d = new Date(str);
+            incident = isNaN(d.getTime()) ? c.incident_date : d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Actions
+        const canWithdraw = isOwner && c.status === 'pending' && (c.replies || []).length === 0;
+        const canEdit = isOwner && c.status === 'pending' && (c.replies || []).length === 0 && (Date.now() / 1000 - (c.timestamp || 0)) < EDIT_WINDOW_SEC;
+
+        let adminActions = '';
+        if (isAdmin) {
+            adminActions = `
+                <button class="xf-action-btn accept-btn" data-act="accept"  title="قبول"><i class="fas fa-check"></i></button>
+                <button class="xf-action-btn reject-btn" data-act="reject"  title="رفض"><i class="fas fa-times"></i></button>
+                <button class="xf-action-btn hold-btn"   data-act="hold"    title="في الحسبان"><i class="fas fa-pause-circle"></i></button>
+                <div class="xf-action-divider"></div>
+                <button class="xf-action-btn lock-btn"          data-act="lock"           title="${c.is_locked ? 'فتح القفل' : 'قفل'}"><i class="fas ${c.is_locked ? 'fa-lock-open' : 'fa-lock'}"></i></button>
+                <button class="xf-action-btn toggle-public-btn" data-act="toggle_public"  title="${c.is_public ? 'إغلاق للجميع' : 'فتح للجميع'}"><i class="fas ${c.is_public ? 'fa-user-lock' : 'fa-users'}"></i></button>
+                <button class="xf-action-btn allow-user-btn"    data-act="allow_user"     title="السماح لمستخدم"><i class="fas fa-user-plus"></i></button>
+                <div class="xf-action-divider"></div>
+                ${userPerm >= 3 ? '<button class="xf-action-btn delete-btn" data-act="delete" title="حذف"><i class="fas fa-trash-alt"></i></button>' : ''}
+            `;
+        }
+
+        let ownerActions = '';
+        if (canEdit)     ownerActions += '<button class="xf-action-btn edit-btn"     data-act="edit"     title="تعديل"><i class="fas fa-pen"></i> تعديل</button>';
+        if (canWithdraw) ownerActions += '<button class="xf-action-btn withdraw-btn" data-act="withdraw" title="سحب الشكوى"><i class="fas fa-circle-xmark"></i> سحب</button>';
+
+        // Permissions box
+        let permissionsHTML = '';
+        if (isAdmin && (c.is_public || (c.allowed_repliers && c.allowed_repliers.length))) {
+            let items = '';
+            if (c.is_public) items += '<li><i class="fas fa-users" style="color:var(--warning-color);"></i> الردود مفتوحة للجميع</li>';
+            if (c.allowed_repliers && c.allowed_repliers.length) {
+                items += c.allowed_repliers.map(u => `
+                    <li><span><i class="fas fa-user" style="color:var(--like-color);"></i> ${escapeHTML(u)}</span>
+                    <button class="remove-permission-btn" data-username="${escapeHTML(u)}" title="إزالة">&times;</button></li>
+                `).join('');
+            }
+            permissionsHTML = `<div class="permissions-info"><strong><i class="fas fa-shield-alt"></i> صلاحيات الرد:</strong><ul>${items}</ul></div>`;
+        }
+
+        // Replies
+        let repliesHTML = '';
+        if (c.replies && c.replies.length) {
+            repliesHTML = c.replies.map(r => {
+                const ra = r.author_details || { username: 'مستخدم', avatar: 'uploads/avatars/default.png', admin_rank: 1 };
+                const rrank = rankInfo(ra.admin_rank);
+                const content = decodeEntities(r.content || '');
+                return `
+                <div class="xf-reply">
+                    <div class="xf-reply-layout">
+                        <div class="xf-reply-author">
+                            <img src="${escapeHTML(ra.avatar)}" class="xf-reply-avatar" onerror="this.src='uploads/avatars/default.png'" alt="">
+                            <div class="xf-reply-author-info">
+                                <a href="profile.html?user=${encodeURIComponent(ra.username)}" class="xf-reply-name" style="color:${rrank.nameColor};text-shadow:${rrank.textGlow};">${escapeHTML(ra.username)}</a>
+                                <span class="user-rank-badge" style="${rrank.badgeStyle};font-size:0.7rem;padding:2px 6px;"><i class="fas ${rrank.icon}"></i> ${escapeHTML(rrank.name)}</span>
+                            </div>
+                        </div>
+                        <div class="xf-reply-body">
+                            <div class="xf-reply-time"><i class="far fa-clock"></i> ${fmtDate(r.timestamp)}</div>
+                            <div class="xf-reply-content">${escapeHTML(content)}</div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        } else {
+            repliesHTML = '<div class="xf-no-replies"><i class="fas fa-comments" style="opacity:0.3;margin-left:8px;"></i> لا توجد ردود بعد.</div>';
+        }
+
+        // Reply form
+        const canAny = c.is_public && state.currentUser;
+        const isAllowed = state.currentUser && (c.allowed_repliers || []).some(u => strcasecmp(u, state.currentUser.username) === 0);
+        const canReply = (isAdmin || canAny || isAllowed || isOwner) && !c.is_locked;
+        let replyForm = '';
+        if (canReply) {
+            replyForm = `
+                <div class="xf-reply-form">
+                    <h4><i class="fas fa-reply"></i> إضافة رد</h4>
+                    <div class="xf-reply-form-body">
+                        <form class="reply-form-inner" data-id="${c.id}">
+                            <textarea name="reply_content" placeholder="اكتب ردك هنا..." required maxlength="2000"></textarea>
+                            <div class="reply-form-footer">
+                                <span class="counter" data-reply-counter>0/2000</span>
+                                <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال الرد</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>`;
+        } else if (c.is_locked) {
+            replyForm = '<div class="xf-locked-notice"><i class="fas fa-lock"></i> هذه الشكوى مغلقة، لا يمكن إضافة ردود جديدة.</div>';
+        } else if (!state.currentUser) {
+            replyForm = '<div class="xf-locked-notice"><i class="fas fa-sign-in-alt"></i> الرجاء تسجيل الدخول للرد.</div>';
+        }
+
+        const editedNote = c.edited_at ? `<span class="edited-note">· تم التعديل ${fmtDate(c.edited_at)}</span>` : '';
+
+        // Reactions summary
+        const summary = {};
+        (c.reactions || []).forEach(r => { summary[r.type] = (summary[r.type] || 0) + 1; });
+        const totalReactions = (c.reactions || []).length;
+
+        return `
+            <div class="xf-post" id="complaint-${c.id}" data-id="${c.id}">
+                ${statusBar}
+                <div class="xf-post-layout">
+                    <div class="xf-post-author">
+                        <a href="profile.html?user=${encodeURIComponent(author.username)}">
+                            <img src="${escapeHTML(author.avatar || 'uploads/avatars/default.png')}" class="xf-post-author-avatar" onerror="this.src='uploads/avatars/default.png'" alt="">
+                        </a>
+                        <div class="xf-post-author-info">
+                            <a href="profile.html?user=${encodeURIComponent(author.username)}" class="xf-post-author-name" style="color:${rank.nameColor};text-shadow:${rank.textGlow};">${escapeHTML(author.username)}</a>
+                            <span class="user-rank-badge" style="${rank.badgeStyle}"><i class="fas ${rank.icon}"></i> ${escapeHTML(rank.name)}</span>
+                            <div class="xf-post-author-medals" data-username="${escapeHTML(author.username)}"></div>
+                        </div>
+                    </div>
+                    <div class="xf-post-body">
+                        <div class="xf-post-header-row">
+                            <div class="xf-post-timestamp"><i class="far fa-clock"></i> ${fmtDate(c.timestamp)} ${editedNote}</div>
+                            <div class="xf-post-badges">
+                                <span class="category-badge"><i class="fas ${cat.icon}"></i> ${escapeHTML(cat.label)}</span>
+                                <span class="priority-badge ${prio.class}"><i class="fas ${prio.icon}"></i> أولوية ${prio.text}</span>
+                                ${lockBadge} ${publicBadge}
+                            </div>
+                        </div>
+                        <div class="xf-post-content">
+                            <h3>${escapeHTML(titleText)}</h3>
+                            <div class="detail-row"><span class="detail-label"><i class="fas fa-user-slash"></i> المشتكى عليه:</span><span class="detail-value">${escapeHTML(accusedText)}</span></div>
+                            <div class="detail-row"><span class="detail-label"><i class="far fa-calendar-alt"></i> تاريخ الموقف:</span><span class="detail-value">${incident}</span></div>
+                            <div class="detail-row" style="flex-direction:column;gap:6px;">
+                                <span class="detail-label"><i class="fas fa-align-left"></i> شرح الموقف:</span>
+                                <div class="detail-value" style="line-height:1.8;white-space:pre-wrap;word-break:break-word;">${escapeHTML(explanationText)}</div>
+                            </div>
+                            <div class="evidence-section">
+                                <h4><i class="fas fa-paperclip"></i> الأدلة المرفقة</h4>
+                                <div class="evidence-links">${parseEvidence(c.evidence)}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                ${permissionsHTML}
+                <div class="xf-post-footer">
+                    <div class="xf-post-actions reactions-wrap">
+                        <button class="xf-action-btn like-btn ${isLiked ? 'liked' : ''}" data-act="like" title="إعجاب">
+                            <span class="like-emoji">${ownReactionEmoji || '<i class="fas fa-thumbs-up"></i>'}</span>
+                            <span class="like-count">${totalReactions}</span>
+                        </button>
+                        <div class="reactions-popover" role="menu">
+                            ${REACTIONS.map(r => `<button type="button" class="reaction-opt" data-reaction="${r.id}" title="${r.label}">${r.emoji}</button>`).join('')}
+                        </div>
+                        <button class="xf-action-btn share-btn" data-act="share" title="نسخ الرابط"><i class="fas fa-link"></i></button>
+                        ${ownerActions}
+                    </div>
+                    <div class="xf-post-actions">${adminActions}</div>
+                </div>
+            </div>
+
+            <div class="xf-replies-section">
+                <div class="xf-replies-header"><i class="fas fa-comments"></i> الردود (${(c.replies || []).length})</div>
+                ${repliesHTML}
+            </div>
+            ${replyForm}
+        `;
+    };
+
+    // case-insensitive string equality helper
+    const strcasecmp = (a, b) => String(a ?? '').toLowerCase() === String(b ?? '').toLowerCase() ? 0 : 1;
+
+    // ---------- Data loading ----------
+    const renderSkeleton = () => {
+        elements.loader.style.display = 'none';
+        elements.listContainer.innerHTML =
+            '<div class="xf-skeleton"></div>'.repeat(4);
+    };
+
+    const loadStats = async () => {
+        const fd = new FormData();
+        fd.append('action', 'get_stats');
+        const r = await apiCall(fd, false);
+        if (r && r.success && r.data) {
+            state.stats = r.data;
+            const s = r.data.status || {};
+            elements.heroStats.querySelectorAll('[data-stat]').forEach(el => {
+                const k = el.dataset.stat;
+                el.textContent = (s[k] ?? 0).toLocaleString('ar-EG');
+            });
+            elements.tabs.querySelectorAll('[data-count]').forEach(el => {
+                el.textContent = (s[el.dataset.count] ?? 0).toLocaleString('ar-EG');
+            });
+        }
+    };
+
+    const loadComplaints = async () => {
+        renderSkeleton();
+        elements.noContent.style.display = 'none';
+
+        const fd = new FormData();
+        fd.append('action', 'get_complaints');
+        fd.append('status', state.statusFilter);
+        if (state.categoryFilter && state.categoryFilter !== 'all') fd.append('category', state.categoryFilter);
+        if (state.searchQuery) fd.append('search', state.searchQuery);
+        fd.append('sort', state.sort);
+
+        const r = await apiCall(fd);
+        elements.listContainer.innerHTML = '';
+        if (r && r.success && Array.isArray(r.data) && r.data.length) {
+            state.complaints = r.data;
+            const frag = document.createDocumentFragment();
+            r.data.forEach(c => frag.appendChild(renderThreadItem(c)));
+            elements.listContainer.appendChild(frag);
+        } else {
+            state.complaints = [];
+            const msg = {
+                pending:  'لا توجد شكاوي حالية أو قيد الحسبان.',
+                accepted: 'لا توجد شكاوي مقبولة في الأرشيف.',
+                rejected: 'لا توجد شكاوي مرفوضة في الأرشيف.'
+            }[state.statusFilter] || 'لا توجد شكاوي.';
+            elements.noContent.querySelector('p').textContent = msg;
+            elements.noContent.style.display = 'block';
+        }
+    };
+
+    const showListView = () => {
+        elements.mainView.style.display = 'block';
+        elements.singleView.style.display = 'none';
+        elements.singleView.innerHTML = '';
+        elements.backToListBtn.style.display = 'none';
+        elements.backToMainBtn.style.display = 'inline-flex';
+        history.replaceState(null, '', 'complaints.html');
+        loadStats();
+        loadComplaints();
+    };
+
+    const showDetailView = (id) => {
+        const c = state.complaints.find(x => x.id === id);
+        if (!c) {
+            // Fetch fresh if not in current list
+            const fd = new FormData(); fd.append('action', 'get_complaint_by_id'); fd.append('complaint_id', id);
+            apiCall(fd).then(r => {
+                if (r.success && r.data) {
+                    state.complaints.push(r.data);
+                    showDetailView(id);
+                } else {
+                    toast('لم يتم العثور على الشكوى.', 'error');
+                    showListView();
+                }
+            });
+            return;
+        }
+        elements.mainView.style.display = 'none';
+        elements.singleView.innerHTML = renderDetail(c);
+        elements.singleView.style.display = 'block';
+        elements.backToListBtn.style.display = 'inline-flex';
+        elements.backToMainBtn.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.title = `${decodeEntities(c.title || 'شكوى')} · قسم الشكاوي`;
+    };
+
+    const updateComplaintData = (id, updated) => {
+        const idx = state.complaints.findIndex(c => c.id === id);
+        if (idx >= 0) state.complaints[idx] = updated;
+        else state.complaints.push(updated);
+        showDetailView(id);
+    };
+
+    // ---------- Form logic ----------
+    const initCategories = () => {
+        elements.categorySelect.innerHTML = CATEGORIES.filter(c => c.id !== 'all')
+            .map(c => `<option value="${c.id}" ${c.id === 'other' ? 'selected' : ''}>${c.label}</option>`).join('');
+        elements.categoryFilter.innerHTML = CATEGORIES
+            .map(c => `<option value="${c.id}">${c.label}</option>`).join('');
+    };
+
+    const updateCounter = (inputEl) => {
+        const counter = document.querySelector(`[data-counter-for="${inputEl.id}"]`);
+        if (!counter) return;
+        const len = inputEl.value.length;
+        const max = parseInt(inputEl.maxLength, 10) || 0;
+        counter.textContent = `${len}/${max}`;
+        counter.classList.toggle('warn', max && len > max * 0.8 && len < max);
+        counter.classList.toggle('error', max && len >= max);
+    };
+
+    const openComplaintModal = (editing = null) => {
+        elements.form.reset();
+        elements.formError.classList.remove('visible');
+        elements.step1.style.display = 'block';
+        elements.step2.style.display = 'none';
+        state.evidenceLinks = [];
+        state.editingId = editing ? editing.id : null;
+        refreshEvidenceList();
+
+        if (state.currentUser) elements.complainantName.textContent = state.currentUser.username;
+        else elements.complainantName.textContent = 'غير مسجل';
+
+        if (editing) {
+            elements.modalAction.textContent = 'تعديل الشكوى';
+            elements.submitLabel.textContent = 'حفظ التعديلات';
+            elements.reasonInput.value = decodeEntities(editing.title || '');
+            elements.accusedInput.value = decodeEntities(editing.accused || '');
+            elements.accusedInput.readOnly = true;
+            elements.explanationInput.value = decodeEntities(editing.explanation || '');
+            elements.incidentDate.value = editing.incident_date || '';
+            elements.incidentDate.readOnly = true;
+            elements.categorySelect.value = editing.category || 'other';
+            elements.prioritySelect.value = editing.priority || 'medium';
+            elements.rulesChk.checked = true;
+        } else {
+            elements.modalAction.textContent = 'تقديم شكوى';
+            elements.submitLabel.textContent = 'إرسال الشكوى';
+            elements.accusedInput.readOnly = false;
+            elements.incidentDate.readOnly = false;
+        }
+
+        updateCounter(elements.reasonInput);
+        updateCounter(elements.explanationInput);
+        showModal(elements.complaintModal);
+    };
+
+    const goToStep2 = () => {
+        const title = elements.reasonInput.value.trim();
+        if (title.length < 4) { elements.formError.textContent = 'العنوان قصير جداً (٤ أحرف على الأقل).'; elements.formError.classList.add('visible'); return; }
+        elements.titleDisplay.textContent = title;
+        elements.step1.style.display = 'none';
+        elements.step2.style.display = 'block';
+        elements.formError.classList.remove('visible');
+    };
+    const goToStep1 = () => { elements.step2.style.display = 'none'; elements.step1.style.display = 'block'; };
+
+    const addEvidenceLink = () => {
+        const url = elements.evidenceInput.value.trim();
+        if (!url) return;
+        try {
+            const u = new URL(url);
+            if (!/^https?:$/.test(u.protocol)) throw new Error('protocol');
+            if (state.evidenceLinks.length >= 10) { toast('الحد الأقصى 10 أدلة.', 'warn'); return; }
+            state.evidenceLinks.push(u.href);
+            refreshEvidenceList();
+            elements.evidenceInput.value = '';
+            elements.evidenceInput.focus();
+        } catch {
+            toast('الرابط غير صالح.', 'error');
+        }
+    };
+
+    const refreshEvidenceList = () => {
+        elements.evidenceList.innerHTML = '';
+        state.evidenceLinks.forEach((link, i) => {
+            const li = document.createElement('li');
+            const isVideo = /(youtube\.com|youtu\.be|streamable\.com|twitch\.tv|medal\.tv|vimeo\.com)/i.test(link);
+            const icon = isVideo ? 'fa-video' : 'fa-image';
+            li.innerHTML = `
+                <span class="ev-label"><i class="fas ${icon}" style="color:var(--like-color);"></i> <span class="ev-url" title="${escapeHTML(link)}"></span></span>
+                <button type="button" class="remove-evidence" data-index="${i}" title="إزالة">&times;</button>`;
+            li.querySelector('.ev-url').textContent = link;
+            elements.evidenceList.appendChild(li);
+        });
+        elements.evidenceHidden.value = state.evidenceLinks.join('|');
+    };
+
+    const validateForm = () => {
+        const showErr = (msg) => { elements.formError.textContent = msg; elements.formError.classList.add('visible'); return false; };
+        elements.formError.classList.remove('visible');
+        if (elements.reasonInput.value.trim().length < 4) return showErr('العنوان قصير جداً (٤ أحرف على الأقل).');
+        if (!elements.accusedInput.value.trim())         return showErr('الرجاء إدخال اسم المشتكى عليه.');
+        if (elements.explanationInput.value.trim().length < 15) return showErr('الشرح قصير جداً (15 حرفاً على الأقل).');
+        const dateValue = elements.incidentDate.value.trim();
+        if (!dateValue) return showErr('يرجى تحديد تاريخ الموقف.');
+        if (!/^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}$/.test(dateValue)) return showErr('صيغة التاريخ غير صحيحة. استخدم YYYY/MM/DD.');
+        if (!elements.rulesChk.checked) return showErr('يجب الإقرار بقراءة القوانين للمتابعة.');
+        return true;
+    };
+
+    const submitComplaint = async (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+        const submitBtn = elements.form.querySelector('button[type="submit"]');
+        const original = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ الإرسال...';
+
+        const fd = new FormData(elements.form);
+        if (state.editingId) {
+            fd.append('action', 'edit_complaint');
+            fd.append('complaint_id', state.editingId);
+        } else {
+            fd.append('action', 'create_complaint');
+        }
+        const r = await apiCall(fd);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = original;
+        if (r.success) {
+            hideModal(elements.complaintModal);
+            toast(r.message || 'تم بنجاح.', 'success');
+            await loadStats();
+            if (state.editingId) {
+                if (r.data && r.data.complaint) updateComplaintData(state.editingId, r.data.complaint);
+            } else {
+                if (state.statusFilter !== 'pending') {
+                    const pendingTab = elements.tabs.querySelector('[data-status="pending"]');
+                    if (pendingTab) pendingTab.click();
+                } else {
+                    loadComplaints();
+                }
+            }
+            state.editingId = null;
+        } else {
+            elements.formError.textContent = r.message || 'حدث خطأ غير متوقع.';
+            elements.formError.classList.add('visible');
+        }
+    };
+
+    // ---------- Main action button ----------
+    const setupMainButton = () => {
+        if (state.currentUser) {
+            elements.mainBtn.innerHTML = '<i class="fas fa-plus-circle"></i> <span>شكوى جديدة</span>';
+            elements.mainBtn.onclick = () => openComplaintModal();
+            const perm = getPermLevel(state.currentUser.admin_rank);
+            if (perm >= 4) elements.adminControls.style.display = 'flex';
+        } else {
+            elements.mainBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> <span>تسجيل الدخول</span>';
+            elements.mainBtn.onclick = () => window.location.href = 'index.html';
+        }
+        elements.mainBtn.disabled = false;
+    };
+
+    // ---------- Event wiring ----------
+    const onDetailAction = (complaintId, act, targetEl, evt) => {
+        const complaint = state.complaints.find(c => c.id === complaintId);
+        if (!complaint) return;
+
+        if (act === 'share') {
+            const url = new URL(window.location.href);
+            url.search = `?id=${encodeURIComponent(complaintId)}`;
+            const text = url.toString();
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => toast('تم نسخ الرابط.', 'success')).catch(() => toast(text, 'info', 6000));
+            } else {
+                toast(text, 'info', 7000);
+            }
+            return;
+        }
+
+        if (act === 'like') {
+            // Show popover if already liked, else quick-like with heart
+            const wrap = targetEl.closest('.reactions-wrap');
+            const pop = wrap && wrap.querySelector('.reactions-popover');
+            if (evt && evt.shiftKey && pop) { pop.classList.toggle('open'); return; }
+            if (!state.currentUser) return toast('يجب تسجيل الدخول.', 'warn');
+            if (strcasecmp(complaint.complainant, state.currentUser.username) === 0) return toast('لا يمكنك التفاعل مع شكواك.', 'warn');
+            reactComplaint(complaintId, 'heart');
+            return;
+        }
+
+        if (act === 'edit') {
+            openComplaintModal(complaint);
+            return;
+        }
+
+        if (act === 'withdraw') {
+            showInfo('هل أنت متأكد من سحب شكواك؟ لا يمكن التراجع عن هذا الإجراء.', 'تأكيد سحب الشكوى', true, async () => {
+                const fd = new FormData();
+                fd.append('action', 'withdraw_complaint');
+                fd.append('complaint_id', complaintId);
+                const r = await apiCall(fd);
+                if (r.success) { toast(r.message, 'success'); loadStats(); showListView(); }
+                else toast(r.message || 'فشل السحب.', 'error');
+            });
+            return;
+        }
+
+        // Admin actions
+        const adminConfirm = {
+            accept:       { action: 'update_status',  value: 'accepted',  msg: 'هل أنت متأكد من قبول هذه الشكوى؟' },
+            reject:       { action: 'update_status',  value: 'rejected',  msg: 'هل أنت متأكد من رفض هذه الشكوى؟' },
+            hold:         { action: 'update_status',  value: 'on_hold',   msg: 'وضع هذه الشكوى في الحسبان؟' },
+            lock:         { action: 'lock_complaint', value: null,         msg: complaint.is_locked ? 'فتح قفل الشكوى؟' : 'قفل الشكوى؟' },
+            delete:       { action: 'delete_complaint', value: null,       msg: 'حذف هذه الشكوى نهائياً؟' },
+            toggle_public:{ action: 'toggle_public', value: null,          msg: complaint.is_public ? 'إغلاق الردود للجميع؟' : 'فتح الردود للجميع؟' }
+        }[act];
+        if (adminConfirm) {
+            showInfo(adminConfirm.msg, 'تأكيد الإجراء', true, async () => {
+                const fd = new FormData();
+                fd.append('action', adminConfirm.action);
+                fd.append('complaint_id', complaintId);
+                if (adminConfirm.value !== null) fd.append('status', adminConfirm.value);
+                const r = await apiCall(fd);
+                if (r.success) {
+                    toast(r.message || 'تم.', 'success');
+                    loadStats();
+                    if (act === 'delete') { showListView(); return; }
+                    if (r.data && r.data.complaint) updateComplaintData(complaintId, r.data.complaint);
+                } else toast(r.message || 'فشل.', 'error');
+            });
+            return;
+        }
+
+        if (act === 'allow_user') {
+            showPrompt('أدخل اسم المستخدم للسماح له بالرد:', 'السماح بالرد', 'FirstName_LastName', async (value) => {
+                const fd = new FormData();
+                fd.append('action', 'allow_user_reply');
+                fd.append('complaint_id', complaintId);
+                fd.append('username', value);
+                const r = await apiCall(fd);
+                if (r.success) {
+                    toast(r.message, 'success');
+                    if (r.data && r.data.complaint) updateComplaintData(complaintId, r.data.complaint);
+                } else toast(r.message || 'فشل.', 'error');
+            });
+            return;
+        }
+    };
+
+    const reactComplaint = async (complaintId, reactionType) => {
+        const fd = new FormData();
+        fd.append('action', 'like_complaint');
+        fd.append('complaint_id', complaintId);
+        fd.append('reaction_type', reactionType);
+        const r = await apiCall(fd);
+        if (!r.success) return toast(r.message || 'فشل التفاعل.', 'error');
+
+        // Update local state and DOM
+        const c = state.complaints.find(x => x.id === complaintId);
+        if (c) {
+            c.reactions = c.reactions || [];
+            const idx = c.reactions.findIndex(x => strcasecmp(x.username, state.currentUser.username) === 0);
+            if (r.data.action === 'removed' && idx >= 0) c.reactions.splice(idx, 1);
+            else if (idx >= 0) c.reactions[idx].type = r.data.user_reaction;
+            else c.reactions.push({ username: state.currentUser.username, type: r.data.user_reaction });
+        }
+        const btn = elements.singleView.querySelector('.like-btn');
+        if (btn) {
+            btn.classList.toggle('liked', r.data.action !== 'removed');
+            const emojiEl = btn.querySelector('.like-emoji');
+            if (emojiEl) {
+                if (r.data.user_reaction) {
+                    const ri = REACTIONS.find(x => x.id === r.data.user_reaction);
+                    emojiEl.textContent = ri ? ri.emoji : '❤️';
+                } else {
+                    emojiEl.innerHTML = '<i class="fas fa-thumbs-up"></i>';
+                }
+            }
+            const countEl = btn.querySelector('.like-count');
+            if (countEl) countEl.textContent = r.data.total ?? 0;
+        }
+        // Close popover if any
+        const pop = elements.singleView.querySelector('.reactions-popover');
+        if (pop) pop.classList.remove('open');
+    };
+
+    const attachEventListeners = () => {
+        // Modal close handlers
+        [elements.complaintModal, elements.infoModal, elements.promptModal].forEach(modal => {
+            modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(modal); });
+            modal.querySelector('.modal-close-btn')?.addEventListener('click', () => hideModal(modal));
+        });
+        elements.complaintModal.querySelector('.modal-cancel-btn')?.addEventListener('click', () => hideModal(elements.complaintModal));
+        elements.infoCancel.addEventListener('click', () => { hideModal(elements.infoModal); state.confirmCallback = null; });
+        elements.infoConfirm.addEventListener('click', () => {
+            if (typeof state.confirmCallback === 'function') { state.confirmCallback(); state.confirmCallback = null; }
+            hideModal(elements.infoModal);
+        });
+        elements.promptCancel.addEventListener('click', () => { hideModal(elements.promptModal); state.promptCallback = null; });
+        elements.promptConfirm.addEventListener('click', () => {
+            const val = elements.promptInput.value.trim();
+            if (!val) { toast('الحقل مطلوب.', 'warn'); return; }
+            if (typeof state.promptCallback === 'function') state.promptCallback(val);
+            state.promptCallback = null;
+            hideModal(elements.promptModal);
+        });
+        elements.promptInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); elements.promptConfirm.click(); }
+        });
+
+        // ESC key closes any open modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                [elements.complaintModal, elements.infoModal, elements.promptModal].forEach(m => {
+                    if (m.style.display === 'flex') hideModal(m);
+                });
+            }
+        });
+
+        // Form
+        elements.form.addEventListener('submit', submitComplaint);
+        elements.nextBtn.addEventListener('click', goToStep2);
+        elements.backBtn.addEventListener('click', goToStep1);
+        elements.addEvidenceBtn.addEventListener('click', addEvidenceLink);
+        elements.evidenceInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); addEvidenceLink(); }
+        });
+        elements.evidenceList.addEventListener('click', (e) => {
+            const rm = e.target.closest('.remove-evidence');
+            if (rm) {
+                state.evidenceLinks.splice(parseInt(rm.dataset.index, 10), 1);
+                refreshEvidenceList();
+            }
+        });
+        elements.reasonInput.addEventListener('input', () => updateCounter(elements.reasonInput));
+        elements.explanationInput.addEventListener('input', () => updateCounter(elements.explanationInput));
+
+        // Filters
+        let searchTimer = 0;
+        elements.searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                state.searchQuery = elements.searchInput.value.trim();
+                loadComplaints();
+            }, 300);
+        });
+        elements.categoryFilter.addEventListener('change', () => { state.categoryFilter = elements.categoryFilter.value; loadComplaints(); });
+        elements.sortSelect.addEventListener('change', () => { state.sort = elements.sortSelect.value; loadComplaints(); });
+        elements.clearFiltersBtn.addEventListener('click', () => {
+            elements.searchInput.value = '';
+            elements.categoryFilter.value = 'all';
+            elements.sortSelect.value = 'newest';
+            state.searchQuery = ''; state.categoryFilter = 'all'; state.sort = 'newest';
+            loadComplaints();
+        });
+
+        // Tabs
+        elements.tabs.addEventListener('click', (e) => {
+            const tab = e.target.closest('.xf-tab');
+            if (tab && !tab.classList.contains('active')) {
+                elements.tabs.querySelector('.active')?.classList.remove('active');
+                tab.classList.add('active');
+                state.statusFilter = tab.dataset.status;
+                showListView();
+            }
+        });
+
+        // Back to list
+        elements.backToListBtn.addEventListener('click', (e) => { e.preventDefault(); showListView(); });
+
+        // Thread item click (delegated)
+        const triggerItem = (item) => {
+            const id = item.dataset.id;
+            if (!id) return;
+            history.pushState({ complaintId: id }, '', `?id=${encodeURIComponent(id)}`);
+            showDetailView(id);
+        };
+        elements.listContainer.addEventListener('click', (e) => {
+            const item = e.target.closest('.xf-thread-item');
+            if (item) triggerItem(item);
+        });
+        elements.listContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const item = e.target.closest('.xf-thread-item');
+                if (item) { e.preventDefault(); triggerItem(item); }
+            }
+        });
+
+        // Detail view actions (delegated)
+        elements.singleView.addEventListener('click', async (e) => {
+            const post = e.target.closest('.xf-post');
+            if (!post) return;
+            const complaintId = post.dataset.id;
+
+            // Reactions popover item
+            const reactOpt = e.target.closest('.reaction-opt');
+            if (reactOpt) {
+                if (!state.currentUser) return toast('يجب تسجيل الدخول.', 'warn');
+                reactComplaint(complaintId, reactOpt.dataset.reaction);
+                return;
+            }
+
+            // Remove allowed user
+            const removePerm = e.target.closest('.remove-permission-btn');
+            if (removePerm) {
+                if (!state.currentUser) return toast('يجب تسجيل الدخول.', 'warn');
+                const u = removePerm.dataset.username;
+                showInfo(`إزالة صلاحية الرد من ${u}؟`, 'تأكيد', true, async () => {
+                    const fd = new FormData();
+                    fd.append('action', 'remove_allowed_user');
+                    fd.append('complaint_id', complaintId);
+                    fd.append('username', u);
+                    const r = await apiCall(fd);
+                    if (r.success) {
+                        toast(r.message, 'success');
+                        if (r.data?.complaint) updateComplaintData(complaintId, r.data.complaint);
+                    }
+                });
+                return;
+            }
+
+            // Action buttons (like, admin, owner)
+            const actionBtn = e.target.closest('.xf-action-btn');
+            if (actionBtn) {
+                const act = actionBtn.dataset.act;
+                if (!act) return;
+                if (!state.currentUser && act !== 'share') return toast('يجب تسجيل الدخول.', 'warn');
+                onDetailAction(complaintId, act, actionBtn, e);
+                return;
+            }
+        });
+
+        // Long-press on like-btn opens popover (mobile)
+        elements.singleView.addEventListener('contextmenu', (e) => {
+            const likeBtn = e.target.closest('.like-btn');
+            if (likeBtn) {
+                e.preventDefault();
+                const wrap = likeBtn.closest('.reactions-wrap');
+                wrap?.querySelector('.reactions-popover')?.classList.toggle('open');
+            }
+        });
+
+        // Reply form submit
+        elements.singleView.addEventListener('submit', async (e) => {
+            const f = e.target.closest('.reply-form-inner');
+            if (!f) return;
+            e.preventDefault();
+            if (!state.currentUser) return toast('يجب تسجيل الدخول.', 'warn');
+            const complaintId = f.dataset.id;
+            const content = (f.querySelector('textarea').value || '').trim();
+            if (content.length < 2) return toast('الرد قصير جداً.', 'warn');
+
+            const fd = new FormData(f);
+            fd.append('action', 'add_reply');
+            fd.append('complaint_id', complaintId);
+
+            const btn = f.querySelector('button[type="submit"]');
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جارٍ الإرسال...';
+            const r = await apiCall(fd);
+            btn.disabled = false; btn.innerHTML = original;
+            if (r.success && r.data?.complaint) {
+                updateComplaintData(complaintId, r.data.complaint);
+                toast('تم إرسال الرد.', 'success');
+            } else {
+                toast(r.message || 'فشل إرسال الرد.', 'error');
+            }
+        });
+
+        // Reply form counter (delegated)
+        elements.singleView.addEventListener('input', (e) => {
+            if (e.target.matches('.reply-form-inner textarea')) {
+                const counter = e.target.closest('form').querySelector('[data-reply-counter]');
+                if (counter) {
+                    const max = parseInt(e.target.maxLength, 10) || 0;
+                    counter.textContent = `${e.target.value.length}/${max}`;
+                }
+            }
+        });
+
+        // Clear complaints
+        elements.clearBtn.addEventListener('click', () => {
+            const status = state.statusFilter;
+            const label = { pending: 'الحالية', accepted: 'المقبولة', rejected: 'المرفوضة' }[status];
+            showInfo(`حذف جميع الشكاوي ${label}؟ لا يمكن التراجع.`, `تأكيد حذف جميع الشكاوي ${label}`, true, async () => {
+                const fd = new FormData();
+                fd.append('action', 'clear_complaints');
+                fd.append('status', status);
+                const r = await apiCall(fd);
+                if (r.success) { toast(r.message, 'success'); loadStats(); loadComplaints(); }
+                else toast(r.message || 'فشل.', 'error');
+            });
+        });
+
+        // Browser back
+        window.addEventListener('popstate', (e) => {
+            if (e.state && e.state.complaintId) showDetailView(e.state.complaintId);
+            else showListView();
+        });
+    };
+
+    // ---------- Init ----------
+    const init = async () => {
+        initCategories();
+        attachEventListeners();
+
+        let sessionData = { success: false };
+        try {
+            const res = await fetch('auth.php', { credentials: 'same-origin' });
+            sessionData = res.ok ? await res.json() : {};
+        } catch (err) {
+            elements.loader.style.display = 'none';
+            toast('لا يمكن الاتصال بالخادم.', 'error');
+            return;
+        }
+
+        state.currentUser = (sessionData.success && sessionData.data) ? sessionData.data : null;
+        setupMainButton();
+
+        const params = new URLSearchParams(window.location.search);
+        const idFromUrl = params.get('id');
+
+        // Always load stats & list first
+        await loadStats();
+
+        if (idFromUrl) {
+            elements.mainView.style.display = 'none';
+            const fd = new FormData();
+            fd.append('action', 'get_complaint_by_id');
+            fd.append('complaint_id', idFromUrl);
+            const r = await apiCall(fd);
+            if (r.success && r.data) {
+                const complaint = r.data;
+                const st = complaint.status || 'pending';
+                state.statusFilter = (st === 'on_hold') ? 'pending' : st;
+                elements.tabs.querySelector('.active')?.classList.remove('active');
+                elements.tabs.querySelector(`[data-status="${state.statusFilter}"]`)?.classList.add('active');
+                await loadComplaints();
+                updateComplaintData(complaint.id, complaint);
+            } else {
+                toast('لا يمكن العثور على الشكوى المطلوبة.', 'error');
+                showListView();
+            }
+        } else {
+            showListView();
+        }
+    };
+
+    init();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# ============================================================
+#  Havana Roleplay — حماية وأداء (Apache)
+# ============================================================
+
+# ----- رؤوس الأمان -----
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # منع تخزين الصفحات والـ JSON الديناميكي (لإظهار التحديثات فوراً)
+    <FilesMatch "\.(html|json)$">
+        Header set Cache-Control "no-cache, must-revalidate, max-age=0"
+    </FilesMatch>
+    # الأصول الثابتة المُرقَّمة (?v=) تُخزَّن طويلاً بأمان
+    <FilesMatch "\.(css|js|jpg|jpeg|png|gif|webp|svg|woff2?|ttf|eot|ico)$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+</IfModule>
+
+# ----- صفحة خطأ مخصّصة -----
+ErrorDocument 404 /404.html
+
+# ----- منع الوصول للملفات الحساسة -----
+# منع الوصول المباشر لمجلد البيانات
+RedirectMatch 403 ^/?data/.*$
+# منع الملفات المخفية (.git .htaccess .env ...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+# منع امتدادات حساسة (ملفات البيانات الحساسة محمية أصلاً داخل data/)
+<FilesMatch "\.(log|bak|old|tmp|ini|sql)$">
+    Require all denied
+</FilesMatch>
+# منع تنفيذ ملفات db_helpers/الإعدادات مباشرة كنقاط دخول
+<FilesMatch "^(db_helpers|security)\.php$">
+    Require all denied
+</FilesMatch>
+
+# ----- منع تنفيذ PHP داخل مجلد الرفع (حماية من رفع سكربتات خبيثة) -----
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php|phtml|php3|php4|php5|php7|pht|cgi|pl|py|sh)$ - [F,NC]
+</IfModule>
+
+# ----- ضغط المحتوى لتسريع التحميل -----
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# حد أقصى لحجم الرفع (نسخة احتياطية إن لم يُضبط في php.ini)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+</IfModule>

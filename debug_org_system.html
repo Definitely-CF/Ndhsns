@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصحيح أخطاء نظام المنظمات</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="debug_org_system.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="تصحيح أخطاء نظام المنظمات">
+    <meta property="og:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="تصحيح أخطاء نظام المنظمات">
+    <meta name="twitter:description" content="مجتمع هافانا رول بلاي — دردشة ومنتدى وتفاعل اجتماعي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            padding: 20px;
+        }
+        .box {
+            background: #16213e;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+        }
+        .success { color: #4caf50; }
+        .error { color: #ff5252; }
+        .info { color: #2196f3; }
+        .warning { color: #ff9800; }
+        button {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1976d2;
+        }
+        pre {
+            background: #0a0e27;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <h1>🔧 تصحيح أخطاء نظام المنظمات</h1>
+
+    <div class="box">
+        <h2>1️⃣ اختبار الاتصال بـ API</h2>
+        <button onclick="testAPI()">اختبار API</button>
+        <div id="api-result"></div>
+    </div>
+
+    <div class="box">
+        <h2>2️⃣ اختبار جلب الصفحات</h2>
+        <select id="org-select">
+            <option value="fbi">FBI - مكتب التحقيقات الفيدرالي</option>
+            <option value="lspd">LSPD - شرطة لوس سانتوس</option>
+            <option value="gangs">Gangs - إدارة العصابات</option>
+            <option value="orgs">Orgs - إدارة المنظمات</option>
+        </select>
+        <button onclick="testGetPages()">جلب الصفحات</button>
+        <div id="pages-result"></div>
+    </div>
+
+    <div class="box">
+        <h2>3️⃣ اختبار إنشاء صفحة</h2>
+        <p class="warning">⚠️ هذا سينشئ صفحة تجريبية</p>
+        <button onclick="testCreatePage()">إنشاء صفحة تجريبية</button>
+        <div id="create-result"></div>
+    </div>
+
+    <div class="box">
+        <h2>4️⃣ سجل الأخطاء</h2>
+        <button onclick="clearLog()">مسح السجل</button>
+        <pre id="error-log">لا توجد أخطاء حتى الآن...</pre>
+    </div>
+
+    <div class="box info">
+        <h2>💡 روابط مفيدة</h2>
+        <a href="test_permissions_org.php" style="color:#2196f3;">اختبار الصلاحيات (PHP)</a> |
+        <a href="organization_view.html?org=lspd" style="color:#2196f3;">صفحة LSPD</a> |
+        <a href="organization_view.html?org=fbi" style="color:#2196f3;">صفحة FBI</a>
+    </div>
+
+    <script>
+        let errorLog = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString('ar-SA');
+            const logEntry = `[${timestamp}] [${type.toUpperCase()}] ${message}`;
+            errorLog.push(logEntry);
+            updateLog();
+            console.log(logEntry);
+        }
+
+        function updateLog() {
+            document.getElementById('error-log').textContent = errorLog.join('\n') || 'لا توجد سجلات...';
+        }
+
+        function clearLog() {
+            errorLog = [];
+            updateLog();
+        }
+
+        // Test API connection
+        async function testAPI() {
+            const resultDiv = document.getElementById('api-result');
+            resultDiv.innerHTML = '<p class="info">جاري الاختبار...</p>';
+            log('بدء اختبار الاتصال بـ API');
+
+            try {
+                const response = await fetch('organization_pages_api.php?action=get_pages&organization_id=lspd');
+                log(`استجابة API: ${response.status} ${response.statusText}`);
+                
+                const text = await response.text();
+                log(`محتوى الاستجابة: ${text.substring(0, 200)}`);
+                
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    resultDiv.innerHTML = `<p class="error">❌ خطأ في تحليل JSON</p><pre>${text}</pre>`;
+                    log('خطأ في تحليل JSON: ' + e.message, 'error');
+                    return;
+                }
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ API يعمل بشكل صحيح</p>
+                        <p><strong>can_manage:</strong> ${data.data.can_manage}</p>
+                        <p><strong>عدد الصفحات:</strong> ${data.data.pages.length}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log('API يعمل بنجاح', 'success');
+                } else {
+                    resultDiv.innerHTML = `<p class="error">❌ ${data.message}</p>`;
+                    log('خطأ من API: ' + data.message, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ خطأ في الاتصال: ${error.message}</p>`;
+                log('خطأ في الاتصال: ' + error.message, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        // Test get pages
+        async function testGetPages() {
+            const orgId = document.getElementById('org-select').value;
+            const resultDiv = document.getElementById('pages-result');
+            resultDiv.innerHTML = '<p class="info">جاري جلب الصفحات...</p>';
+            log(`جلب صفحات المنظمة: ${orgId}`);
+
+            try {
+                const response = await fetch(`organization_pages_api.php?action=get_pages&organization_id=${orgId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const pages = data.data.pages;
+                    const canManage = data.data.can_manage;
+                    
+                    let html = `
+                        <p class="success">✅ تم جلب الصفحات بنجاح</p>
+                        <p><strong>صلاحية الإدارة:</strong> ${canManage ? '<span class="success">نعم ✅</span>' : '<span class="error">لا ❌</span>'}</p>
+                        <p><strong>عدد الصفحات:</strong> ${pages.length}</p>
+                    `;
+                    
+                    if (pages.length > 0) {
+                        html += '<h3>الصفحات:</h3><ul>';
+                        pages.forEach(page => {
+                            html += `<li>${page.title} (${page.category}) ${page.pinned ? '📌' : ''}</li>`;
+                        });
+                        html += '</ul>';
+                    }
+                    
+                    html += `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                    resultDiv.innerHTML = html;
+                    log(`تم جلب ${pages.length} صفحة، can_manage: ${canManage}`, 'success');
+                } else {
+                    resultDiv.innerHTML = `<p class="error">❌ ${data.message}</p>`;
+                    log('خطأ: ' + data.message, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ خطأ: ${error.message}</p>`;
+                log('خطأ في جلب الصفحات: ' + error.message, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        // Test create page
+        async function testCreatePage() {
+            const resultDiv = document.getElementById('create-result');
+            resultDiv.innerHTML = '<p class="info">جاري إنشاء صفحة تجريبية...</p>';
+            log('محاولة إنشاء صفحة تجريبية');
+
+            const formData = new FormData();
+            formData.append('action', 'create_page');
+            formData.append('organization_id', 'lspd');
+            formData.append('title', 'صفحة تجريبية - ' + new Date().toLocaleTimeString('ar-SA'));
+            formData.append('content', 'هذه صفحة تجريبية تم إنشاؤها من نظام التصحيح.');
+            formData.append('category', 'معلومات');
+            formData.append('pinned', 'false');
+
+            try {
+                const response = await fetch('organization_pages_api.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const text = await response.text();
+                log(`استجابة الإنشاء: ${text.substring(0, 200)}`);
+                
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (e) {
+                    resultDiv.innerHTML = `<p class="error">❌ خطأ في تحليل JSON</p><pre>${text}</pre>`;
+                    log('خطأ في تحليل JSON: ' + e.message, 'error');
+                    return;
+                }
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ تم إنشاء الصفحة بنجاح!</p>
+                        <p><strong>معرف الصفحة:</strong> ${data.data.page_id}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log('تم إنشاء الصفحة بنجاح: ' + data.data.page_id, 'success');
+                } else {
+                    resultDiv.innerHTML = `<p class="error">❌ ${data.message}</p>`;
+                    log('فشل إنشاء الصفحة: ' + data.message, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">❌ خطأ: ${error.message}</p>`;
+                log('خطأ في إنشاء الصفحة: ' + error.message, 'error');
+                console.error('Error:', error);
+            }
+        }
+
+        // Log initial load
+        log('تم تحميل صفحة التصحيح');
+        
+        // Capture console errors
+        window.addEventListener('error', (e) => {
+            log(`خطأ JavaScript: ${e.message} في ${e.filename}:${e.lineno}`, 'error');
+        });
+    </script>
+</body>
+</html>

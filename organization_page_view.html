@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#003d52">
+    <title>عرض الصفحة - منتدى Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="organization_page_view.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="عرض الصفحة - منتدى Havana Roleplay">
+    <meta property="og:description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="عرض الصفحة - منتدى Havana Roleplay">
+    <meta name="twitter:description" content="صفحة منظمة في مجتمع هافانا رول بلاي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #005674;
+            --primary-dark: #003d52;
+            --primary-light: #4080FF;
+            --primary-gradient: linear-gradient(135deg, #003d52 0%, #005674 100%);
+            --accent-gradient: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            --urgent-gradient: linear-gradient(135deg, #fc344f 0%, #b71c1c 100%);
+            --pin-gradient: linear-gradient(135deg, #4080FF 0%, #1a5fbf 100%);
+
+            --dark-bg: #0f1217;
+            --darker-bg: #0a0c10;
+            --card-bg: #1a1e27;
+            --card-bg-elevated: #222632;
+            --card-bg-hover: #262a36;
+            --input-bg: rgba(0, 0, 0, 0.35);
+
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-default: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-primary: #E4E8EF;
+            --text-secondary: #B0B6BF;
+            --text-muted: #7E8593;
+            --text-faint: #5B626E;
+
+            --like-color: #4080FF;
+            --highlight-bg: rgba(64, 128, 255, 0.18);
+            --pin-color: #4080FF;
+            --urgent-color: #fc344f;
+            --success-color: #3ecf8e;
+            --warning-color: #ffa726;
+            --danger-color: #ff5e6c;
+
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28);
+            --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.35);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 22px;
+
+            --transition-fast: 0.15s ease;
+            --transition-base: 0.22s cubic-bezier(.4, 0, .2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background-color: var(--dark-bg);
+            background-image:
+                radial-gradient(circle at 10% 0%, rgba(0, 86, 116, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 90% 10%, rgba(64, 128, 255, 0.10) 0%, transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(0, 86, 116, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::selection { background: rgba(64, 128, 255, 0.3); color: #fff; }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(64, 128, 255, 0.4); background-clip: content-box; }
+
+        /* ===== Topbar (compact + elegant) ===== */
+        .news-topbar {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01)),
+                linear-gradient(135deg, rgba(0, 61, 82, 0.85) 0%, rgba(0, 86, 116, 0.75) 100%);
+            padding: 10px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+        }
+        .news-topbar-title { display: flex; align-items: center; gap: 11px; color: #fff; font-size: 1.05rem; font-weight: 800; }
+        .news-topbar-title .topbar-icon-wrap {
+            width: 34px; height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+            border: 1px solid rgba(255,255,255,0.14);
+            display: grid; place-items: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        .news-topbar-title small { display: block; font-size: 0.78rem; font-weight: 500; opacity: 0.85; margin-top: 2px; }
+        .topbar-actions { display: flex; gap: 10px; }
+        .btn-tb {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: all var(--transition-base);
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-tb:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+        .btn-tb.btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-color: rgba(64,128,255,0.55);
+            box-shadow: 0 4px 14px rgba(64,128,255,0.3);
+        }
+        .btn-tb.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+        @media (max-width: 560px) {
+            .btn-tb span { display: none; }
+            .btn-tb { padding: 9px 11px; }
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 26px 22px; }
+
+        /* ===== Breadcrumb ===== */
+        .breadcrumb {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+        }
+        .breadcrumb a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+        .breadcrumb a:hover { color: var(--primary-light); }
+        .breadcrumb .sep { opacity: 0.45; }
+        .breadcrumb .current { color: var(--primary-light); font-weight: 700; }
+
+        /* ===== News Post card (shared with news forum style) ===== */
+        .news-post {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 22px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--transition-base), box-shadow var(--transition-base);
+        }
+        .news-post:hover { border-color: var(--border-default); box-shadow: var(--shadow-md); }
+        .news-post.pinned { border-color: rgba(64, 128, 255, 0.3); }
+        .news-post.pinned::before {
+            content: '';
+            position: absolute;
+            top: 0; inset-inline: 0;
+            height: 3px;
+            background: var(--pin-gradient);
+            z-index: 2;
+        }
+        .news-post.urgent { border-color: rgba(252, 52, 79, 0.3); }
+        .news-post.urgent::before {
+            content: '';
+            position: absolute;
+            top: 0; inset-inline: 0;
+            height: 3px;
+            background: var(--urgent-gradient);
+            z-index: 2;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.14);
+            position: relative;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+        .post-author-avatar {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--border-default);
+            flex-shrink: 0;
+            background: var(--darker-bg);
+            transition: all var(--transition-base);
+        }
+        .post-author-avatar:hover { transform: scale(1.06); border-color: var(--primary-light); }
+        .post-author-info { flex-grow: 1; min-width: 0; }
+        .post-author-name { font-weight: 800; font-size: 1rem; text-decoration: none; display: inline-block; }
+        .post-author-name:hover { opacity: 0.82; }
+        .post-author-rank {
+            font-size: 0.72rem;
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 9px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .header-badges { display: inline-flex; gap: 6px; margin-inline-start: auto; flex-shrink: 0; flex-wrap: wrap; max-width: 60%; justify-content: flex-end; }
+
+        /* User medals (matches news.html) */
+        .user-medals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+        .user-medal {
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 2px solid rgba(255,255,255,0.18);
+            background: var(--darker-bg);
+            transition: transform var(--transition-base);
+            cursor: pointer;
+        }
+        .user-medal:hover { transform: scale(1.35); border-color: var(--primary-light); }
+        .medal-tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.92);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            white-space: nowrap;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            border: 1px solid var(--border-subtle);
+        }
+        .medal-tooltip.show { opacity: 1; }
+        .comment-medals { display: inline-flex; gap: 4px; align-items: center; margin-inline-start: 4px; }
+        .comment-medals .user-medal { width: 18px; height: 18px; border-width: 1px; }
+        .post-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        .post-badge.pinned { background: rgba(64, 128, 255, 0.14); color: var(--pin-color); border: 1px solid rgba(64, 128, 255, 0.3); }
+        .post-badge.urgent { background: rgba(252, 52, 79, 0.14); color: var(--urgent-color); border: 1px solid rgba(252, 52, 79, 0.3); }
+        .post-badge.new-badge { background: rgba(62, 207, 142, 0.12); color: var(--success-color); border: 1px solid rgba(62, 207, 142, 0.3); }
+        .post-badge.category { background: rgba(64,128,255,0.12); color: #7fb3ff; border: 1px solid rgba(64,128,255,0.28); }
+        .post-badge.category.news { background: rgba(33,150,243,0.14); color: #7fb3ff; border-color: rgba(33,150,243,0.3); }
+        .post-badge.category.info { background: rgba(62,207,142,0.12); color: var(--success-color); border-color: rgba(62,207,142,0.28); }
+        .post-badge.category.announcement { background: rgba(255,167,38,0.12); color: var(--warning-color); border-color: rgba(255,167,38,0.28); }
+        .post-badge.category.important { background: rgba(252,52,79,0.12); color: var(--urgent-color); border-color: rgba(252,52,79,0.3); }
+
+        .post-body { padding: 22px 24px; }
+        .post-title {
+            font-size: 1.55rem;
+            margin-bottom: 14px;
+            font-weight: 800;
+            line-height: 1.4;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            word-break: break-word;
+        }
+        .post-content {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.85;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+        }
+        .post-content p { margin-bottom: 12px; }
+        .post-content p:last-child { margin-bottom: 0; }
+        .post-content a { color: var(--primary-light); text-decoration: none; border-bottom: 1px dashed rgba(64, 128, 255, 0.4); }
+        .post-content a:hover { border-bottom-style: solid; }
+
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 18px;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .post-actions { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+        .action-btn {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.88rem;
+            display: inline-flex; align-items: center; gap: 7px;
+            transition: all var(--transition-fast);
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .action-btn:hover { color: var(--text-primary); background: rgba(64, 128, 255, 0.08); border-color: var(--border-subtle); }
+        .action-btn.delete-btn:hover { color: var(--danger-color); background: rgba(255,94,108,0.08); border-color: rgba(255,94,108,0.2); }
+        .action-btn.edit-btn:hover { color: var(--primary-light); background: rgba(64,128,255,0.08); border-color: rgba(64,128,255,0.2); }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .post-timestamp { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+
+        /* ===== Comments / Messages ===== */
+        .post-comments-section {
+            padding: 18px 22px;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(0, 0, 0, 0.14);
+            display: none;
+        }
+        .post-comments-section.is-open { display: block; animation: comments-fade .2s ease-out; }
+        @keyframes comments-fade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .comments-toggle-btn {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            font: 600 0.88rem/1 inherit;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 12px;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-base);
+        }
+        .comments-toggle-btn:hover { color: var(--text-primary); background: rgba(64,128,255,0.08); border-color: var(--border-subtle); }
+        .comments-toggle-btn.is-active { color: var(--primary-light); background: rgba(64,128,255,0.12); border-color: rgba(64,128,255,0.25); }
+        .comments-toggle-btn .chev { transition: transform var(--transition-base); font-size: 0.72rem; }
+        .comments-toggle-btn.is-active .chev { transform: rotate(180deg); }
+        .comments-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .comments-title {
+            font-size: 1rem; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--text-primary);
+        }
+        .comments-title i { color: var(--primary-light); }
+        .comments-count-chip {
+            padding: 3px 11px;
+            background: rgba(64,128,255,0.15);
+            color: var(--primary-light);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .comments-container { margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .comment-item {
+            background: rgba(0, 0, 0, 0.22);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border-inline-start: 3px solid var(--primary);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            transition: all var(--transition-base);
+        }
+        .comment-item:hover { background: rgba(0, 0, 0, 0.3); }
+        .comment-avatar {
+            width: 34px; height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border-default);
+            background: var(--darker-bg);
+        }
+        .comment-main { flex-grow: 1; min-width: 0; }
+        .comment-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 6px; gap: 8px; flex-wrap: wrap;
+        }
+        .comment-author { text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+        .comment-author:hover { opacity: 0.82; }
+        .comment-date { font-size: 0.76rem; color: var(--text-muted); margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+        .comment-edited { font-size: 0.72rem; color: var(--text-muted); font-style: italic; }
+        .comment-actions { display: flex; gap: 4px; }
+        .ic-btn {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            font-family: inherit;
+        }
+        .ic-btn:hover { color: var(--primary-light); background: rgba(64,128,255,0.08); border-color: rgba(64,128,255,0.18); }
+        .ic-btn.del:hover { color: var(--danger-color); background: rgba(255,94,108,0.1); border-color: rgba(255,94,108,0.22); }
+        .comment-text { color: var(--text-secondary); line-height: 1.65; word-wrap: break-word; font-size: 0.93rem; white-space: pre-wrap; }
+
+        .add-comment-form { display: flex; flex-direction: column; gap: 8px; }
+        .comment-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 84px;
+            line-height: 1.6;
+        }
+        .comment-input:focus { outline: none; border-color: rgba(64,128,255,0.45); background: rgba(0,0,0,0.45); box-shadow: 0 0 0 3px rgba(64,128,255,0.08); }
+        .form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .char-counter { font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .char-counter.warning { color: var(--warning-color); }
+        .char-counter.danger { color: var(--danger-color); font-weight: 700; }
+        .btn-submit-comment {
+            background: var(--accent-gradient);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            border: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 3px 10px rgba(64,128,255,0.28);
+        }
+        .btn-submit-comment:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(64,128,255,0.4); }
+        .btn-submit-comment:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .no-comments { text-align: center; padding: 28px 14px; color: var(--text-faint); font-size: 0.92rem; }
+        .no-comments i { display: block; font-size: 2.2rem; margin-bottom: 10px; opacity: 0.55; }
+
+        .login-hint { padding: 14px; text-align: center; color: var(--text-muted); font-size: 0.92rem; background: rgba(0,0,0,0.22); border-radius: var(--radius-sm); }
+        .login-hint a { color: var(--primary-light); font-weight: 700; text-decoration: none; }
+
+        /* ===== Modal ===== */
+        .modal-backdrop {
+            display: none;
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .modal-backdrop.active { display: flex; animation: fadeIn .2s ease; }
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+        .modal {
+            background: var(--card-bg-elevated);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            animation: modalIn .24s ease;
+            box-shadow: var(--shadow-lg);
+        }
+        @keyframes modalIn { from { transform: translateY(10px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+        .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; }
+        .modal-header h2 { font-size: 1.05rem; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; }
+        .modal-header h2 i { color: var(--primary-light); }
+        .close-btn {
+            width: 34px; height: 34px;
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .close-btn:hover { background: rgba(255,94,108,0.12); color: var(--danger-color); }
+        .modal-body { padding: 20px; overflow-y: auto; }
+        .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border-subtle); display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+
+        /* ===== Skeleton & errors ===== */
+        .skeleton { background: linear-gradient(90deg, var(--card-bg), var(--card-bg-elevated), var(--card-bg)); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+        @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
+        .skeleton.big { height: 220px; margin-bottom: 18px; }
+        .skeleton.msg { height: 78px; margin-bottom: 10px; }
+
+        .error-panel {
+            background: rgba(252,52,79,0.08);
+            border: 1px solid rgba(252,52,79,0.3);
+            border-radius: var(--radius-lg);
+            padding: 44px 22px;
+            text-align: center;
+        }
+        .error-panel i { font-size: 2.8rem; color: var(--danger-color); margin-bottom: 12px; }
+        .error-panel h3 { color: var(--danger-color); font-size: 1.2rem; margin-bottom: 8px; }
+        .error-panel p { color: var(--text-secondary); margin-bottom: 14px; }
+
+        /* ===== Toast ===== */
+        .toast-container { position: fixed; top: 20px; left: 20px; z-index: 5000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+        .toast {
+            pointer-events: auto;
+            min-width: 260px; max-width: 360px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            background: var(--card-bg-elevated);
+            border: 1px solid var(--border-default);
+            box-shadow: var(--shadow-md);
+            display: flex; align-items: center; gap: 10px;
+            animation: toastIn .22s ease;
+            font-size: 0.9rem;
+        }
+        .toast.success { border-color: rgba(62,207,142,0.4); color: #b6f0cd; }
+        .toast.error   { border-color: rgba(255,94,108,0.4); color: #ffbcbc; }
+        .toast.info    { border-color: rgba(64,128,255,0.4); color: #bcd4ff; }
+        .toast.warn    { border-color: rgba(255,167,38,0.4); color: #ffd8a0; }
+        @keyframes toastIn { from { transform: translateY(-10px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+
+        @media (max-width: 640px) {
+            .container { padding: 18px 12px; }
+            .news-topbar { padding: 10px 14px; }
+            .post-header { padding: 14px 14px; }
+            .post-body { padding: 18px 16px; }
+            .post-footer { padding: 10px 12px; }
+            .post-comments-section { padding: 14px 12px; }
+            .post-title { font-size: 1.25rem; }
+            .comment-header { flex-direction: column; align-items: flex-start; }
+        }
+
+        /* ===== News-feed mode (category="أخبار") ===== */
+        .news-feed-header {
+            background: linear-gradient(135deg, rgba(0, 86, 116, 0.32) 0%, rgba(64, 128, 255, 0.18) 100%);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: 24px 26px;
+            margin-bottom: 22px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .news-feed-header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(64,128,255,0.18) 0%, transparent 55%),
+                radial-gradient(circle at 0% 100%, rgba(0,86,116,0.22) 0%, transparent 55%);
+            pointer-events: none;
+        }
+        .news-feed-header > * { position: relative; z-index: 1; }
+        .news-feed-title-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .news-feed-title-row .icon {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #4080FF, #005674);
+            display: grid; place-items: center;
+            color: #fff; font-size: 1.4rem;
+            box-shadow: 0 8px 22px rgba(64,128,255,0.35);
+            flex-shrink: 0;
+        }
+        .news-feed-title-row h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+        .news-feed-title-row .subtitle { color: var(--text-secondary); font-size: 0.92rem; margin-top: 4px; }
+        .news-feed-intro {
+            margin-top: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.96rem;
+            white-space: pre-wrap;
+        }
+        .news-feed-toolbar {
+            display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+            margin-top: 18px;
+        }
+        .news-feed-toolbar .stat-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .news-feed-toolbar .stat-chip i { color: var(--primary-light); }
+        .news-feed-toolbar .composer-toggle {
+            margin-inline-start: auto;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 0.95rem;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(64,128,255,0.32);
+            transition: filter var(--transition-base), transform var(--transition-base);
+        }
+        .news-feed-toolbar .composer-toggle:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .news-feed-toolbar .composer-toggle.active { background: rgba(252,52,79,0.18); color: var(--danger-color); box-shadow: none; }
+
+        /* Composer */
+        .news-composer {
+            background: var(--card-bg-elevated);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            padding: 20px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            display: none;
+            animation: composerIn .25s ease;
+        }
+        .news-composer.open { display: block; }
+        @keyframes composerIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: translateY(0) } }
+        .news-composer h3 { font-size: 1.05rem; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 10px; }
+        .news-composer h3 i { color: var(--primary-light); }
+        .news-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .news-field label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .news-field input[type="text"],
+        .news-field textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.96rem;
+            resize: vertical;
+            transition: border-color var(--transition-base), background var(--transition-base);
+        }
+        .news-field input[type="text"]:focus,
+        .news-field textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(0,0,0,0.5);
+        }
+        .news-field textarea { min-height: 130px; line-height: 1.7; }
+        .news-counter { font-size: 0.78rem; color: var(--text-muted); }
+        .news-counter.warn { color: var(--warning-color); }
+        .news-counter.danger { color: var(--danger-color); }
+        .news-options {
+            display: flex; gap: 18px; flex-wrap: wrap;
+            margin: 4px 0 14px;
+        }
+        .news-options label {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            user-select: none;
+        }
+        .news-options input[type="checkbox"] {
+            width: 18px; height: 18px;
+            accent-color: var(--primary-light);
+            cursor: pointer;
+        }
+        .news-composer-actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+        .news-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 0.93rem;
+            cursor: pointer;
+            border: 1px solid var(--border-default);
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            transition: filter var(--transition-base), transform var(--transition-base), background var(--transition-base);
+        }
+        .news-btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+        .news-btn.primary {
+            background: linear-gradient(135deg, #4080FF 0%, #005674 100%);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 6px 18px rgba(64,128,255,0.32);
+        }
+        .news-btn.primary:hover { filter: brightness(1.1); }
+        .news-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Feed container & cards */
+        .news-feed-list { display: flex; flex-direction: column; gap: 18px; contain: content; }
+        .news-feed-empty {
+            text-align: center;
+            padding: 60px 24px;
+            background: var(--card-bg);
+            border: 1px dashed var(--border-default);
+            border-radius: var(--radius-xl);
+            color: var(--text-secondary);
+        }
+        .news-feed-empty i { font-size: 2.6rem; color: var(--primary-light); margin-bottom: 12px; opacity: 0.85; }
+        .news-feed-empty h3 { color: var(--text-primary); font-size: 1.15rem; margin-bottom: 6px; }
+
+        .news-item-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+            position: relative;
+            content-visibility: auto;
+            contain-intrinsic-size: 320px;
+        }
+        .news-item-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+        .news-item-card.urgent { border-color: rgba(252,52,79,0.45); box-shadow: 0 0 0 1px rgba(252,52,79,0.18) inset, var(--shadow-sm); }
+        .news-item-card.pinned { border-color: rgba(64,128,255,0.45); }
+        .news-item-card.urgent::before {
+            content: "";
+            position: absolute; inset: 0 auto 0 0; width: 4px;
+            background: linear-gradient(180deg, #fc344f, #b71c1c);
+        }
+        .news-item-card.pinned::before {
+            content: "";
+            position: absolute; inset: 0 auto 0 0; width: 4px;
+            background: linear-gradient(180deg, #4080FF, #1a5fbf);
+        }
+
+        .news-item-header {
+            display: flex; align-items: center; gap: 14px;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .news-item-avatar {
+            width: 44px; height: 44px; border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-strong);
+            flex-shrink: 0;
+        }
+        .news-item-meta { flex: 1; min-width: 0; }
+        .news-item-author { font-weight: 800; text-decoration: none; }
+        .news-item-author:hover { opacity: 0.82; }
+        .news-item-time { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .news-item-time .edited { color: var(--text-faint); font-style: italic; }
+
+        .news-item-badges { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+        .news-item-body { padding: 18px 20px; }
+        .news-item-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.45;
+            letter-spacing: -0.01em;
+            word-break: break-word;
+        }
+        .news-item-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.96rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .news-item-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(0,0,0,0.12);
+            gap: 10px; flex-wrap: wrap;
+        }
+        .news-item-actions { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+        .ni-action {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+        }
+        .ni-action:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+        .ni-action.like.active { color: var(--like-color); background: rgba(64,128,255,0.12); }
+        .ni-action.pin.active  { color: var(--pin-color);  background: rgba(64,128,255,0.10); }
+        .ni-action.delete:hover { color: var(--danger-color); background: rgba(252,52,79,0.10); }
+        .ni-action.edit:hover   { color: var(--success-color); background: rgba(62,207,142,0.10); }
+        .ni-action:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        @media (max-width: 640px) {
+            .news-feed-header { padding: 18px 16px; border-radius: var(--radius-lg); }
+            .news-feed-title-row h1 { font-size: 1.25rem; }
+            .news-feed-toolbar .composer-toggle { width: 100%; justify-content: center; }
+            .news-item-header { padding: 14px 14px; gap: 10px; }
+            .news-item-body { padding: 14px 14px; }
+            .news-item-title { font-size: 1.08rem; }
+            .news-item-footer { padding: 8px 10px; }
+            .ni-action { padding: 5px 9px; font-size: 0.82rem; }
+            .ni-action .label { display: none; }
+        }
+    </style>
+    <link href="finline_theme.css?v=20260531.4" rel="stylesheet">
+</head>
+<body>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="news-topbar">
+        <div class="news-topbar-title">
+            <div class="topbar-icon-wrap"><i class="fas fa-newspaper"></i></div>
+            <div>
+                <div id="topbar-title">أخبار المنظمة</div>
+                <small id="topbar-subtitle">جاري التحميل...</small>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <button type="button" id="new-post-btn" class="btn-tb btn-primary" style="display:none"><i class="fas fa-circle-plus"></i> <span>خبر جديد</span></button>
+            <a href="organizations.html" class="btn-tb"><i class="fas fa-building"></i> <span>المنظمات</span></a>
+            <a href="#" id="back-btn" class="btn-tb"><i class="fas fa-arrow-right"></i> <span>العودة</span></a>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="breadcrumb" id="breadcrumb" aria-label="فتات الخبز">
+            <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+            <span class="sep">/</span>
+            <a href="organizations.html">المنظمات</a>
+            <span class="sep">/</span>
+            <span class="current">جاري التحميل...</span>
+        </nav>
+
+        <main id="main-content">
+            <div class="skeleton big"></div>
+            <div class="skeleton msg"></div>
+            <div class="skeleton msg"></div>
+        </main>
+    </div>
+
+    <!-- Edit message modal -->
+    <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-pen"></i> تعديل التعليق</h2>
+                <button type="button" class="close-btn" id="edit-close" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="edit-form" novalidate>
+                <input type="hidden" id="edit-message-id">
+                <div class="modal-body">
+                    <textarea class="comment-input" id="edit-message-content" required maxlength="2000" placeholder="محتوى التعليق..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <span class="char-counter"><span id="edit-count">0</span>/2000</span>
+                    <div style="display:flex;gap:10px">
+                        <button type="button" class="btn-tb" id="edit-cancel">إلغاء</button>
+                        <button type="submit" class="btn-submit-comment" id="edit-submit"><i class="fas fa-floppy-disk"></i> حفظ</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="rank_glow_system.js"></script>
+    <script>
+    (() => {
+        'use strict';
+
+        // ---------- Helpers ----------
+        const $ = (s, r = document) => r.querySelector(s);
+        const escapeHTML = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+        const decodeEntities = (s) => { const t = document.createElement('textarea'); t.innerHTML = String(s ?? ''); return t.value; };
+        const formatContent = (content) => {
+            const safe = escapeHTML(content || '');
+            const paragraphs = safe.split(/\n\n+/).filter(p => p.trim());
+            if (paragraphs.length === 0) return '';
+            return paragraphs.map(p => '<p>' + p.split('\n').join('<br>') + '</p>').join('');
+        };
+        const fmtDate = (ts) => ts ? new Date(ts * 1000).toLocaleString('ar-EG', {
+            year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+        }) : '';
+        const fmtTimeAgo = (ts) => {
+            if (!ts) return '';
+            const diff = Date.now() - new Date(ts * 1000).getTime();
+            if (diff < 60_000) return 'الآن';
+            if (diff < 3_600_000) return `منذ ${Math.floor(diff / 60_000)} دقيقة`;
+            if (diff < 86_400_000) return `منذ ${Math.floor(diff / 3_600_000)} ساعة`;
+            if (diff < 604_800_000) return `منذ ${Math.floor(diff / 86_400_000)} يوم`;
+            return fmtDate(ts);
+        };
+        const catBadgeClass = (c) => ({
+            'معلومات': 'info',
+            'أخبار':   'news',
+            'إعلان':   'announcement',
+            'مهم':     'important',
+        }[c] || 'info');
+
+        const toast = (msg, type = 'info') => {
+            const c = $('#toast-container'); if (!c) return;
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', error:'circle-xmark', info:'circle-info', warn:'triangle-exclamation' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 3200);
+            setTimeout(() => el.remove(), 3600);
+        };
+
+        // ---------- State ----------
+        const state = {
+            pageId: (new URLSearchParams(location.search)).get('page_id') || '',
+            orgId: '',
+            orgMeta: null,
+            page: null,
+            canManage: false,
+            currentUser: null,
+            commentsOpen: false,
+        };
+
+        // ---------- Data ----------
+        const checkSession = async () => {
+            try {
+                const res = await fetch('auth.php?action=check_session');
+                const data = await res.json();
+                if (data.success) state.currentUser = data.data;
+            } catch (err) { /* guest */ }
+        };
+
+        const loadPage = async () => {
+            try {
+                const res = await fetch(`organization_pages_api.php?action=get_page&page_id=${encodeURIComponent(state.pageId)}`);
+                const data = await res.json();
+                if (!data.success) { renderError(data.message || 'تعذّر تحميل الصفحة'); return; }
+                state.page      = data.data.page;
+                state.canManage = !!data.data.can_manage;
+                state.orgMeta   = data.data.organization;
+                state.orgId     = state.page.organization_id;
+                renderAll();
+            } catch (err) {
+                console.error(err);
+                renderError('حدث خطأ في الاتصال');
+            }
+        };
+
+        const apiPost = async (payload) => {
+            const fd = new FormData();
+            Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+            const res = await fetch('organization_pages_api.php', { method: 'POST', body: fd });
+            return res.json();
+        };
+
+        // ---------- Rendering ----------
+        const renderError = (msg) => {
+            $('#main-content').innerHTML = `
+                <div class="error-panel">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <h3>حدث خطأ</h3>
+                    <p>${escapeHTML(msg)}</p>
+                    <a href="organizations.html" class="btn-tb" style="background:var(--accent-gradient);border-color:transparent;"><i class="fas fa-arrow-right"></i> العودة للمنظمات</a>
+                </div>`;
+        };
+
+        const renderBreadcrumb = () => {
+            const p = state.page;
+            const m = state.orgMeta || {};
+            const isGang = (m.category === 'gangs');
+            const orgName = (isGang ? (m.nameEn || m.name) : (m.name || m.nameEn)) || state.orgId;
+            $('#breadcrumb').innerHTML = `
+                <a href="forum.html"><i class="fas fa-house-chimney"></i> المنتدى</a>
+                <span class="sep">/</span>
+                <a href="organizations.html">المنظمات</a>
+                <span class="sep">/</span>
+                <a href="organization_view.html?org=${encodeURIComponent(state.orgId)}">${escapeHTML(orgName)}</a>
+                <span class="sep">/</span>
+                <span class="current">${escapeHTML(decodeEntities(p.title))}</span>
+            `;
+            $('#back-btn').href = `organization_view.html?org=${encodeURIComponent(state.orgId)}`;
+            $('#topbar-title').textContent = decodeEntities(p.title);
+            $('#topbar-subtitle').textContent = orgName;
+            document.title = decodeEntities(p.title) + ' - منتدى Havana Roleplay';
+        };
+
+        const renderMessage = (m) => {
+            const canEdit = !!state.currentUser
+                && (state.currentUser.username?.toLowerCase() === (m.author || '').toLowerCase()
+                    || state.canManage);
+            const rank = Number(m.author_rank) || 0;
+            const avatar = escapeHTML(m.author_avatar || 'uploads/avatars/default.png');
+            const edited = m.updated_at && m.updated_at !== m.created_at;
+            const author = String(m.author || '');
+            return `
+                <div class="comment-item" data-message-id="${escapeHTML(m.id)}">
+                    <img src="${avatar}" alt="" class="comment-avatar" loading="lazy" onerror="this.src='uploads/avatars/default.png'">
+                    <div class="comment-main">
+                        <div class="comment-header">
+                            <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                                <a href="profile.html?user=${encodeURIComponent(author)}" class="comment-author glow-rank-${rank}">${escapeHTML(author)}</a>
+                                <span class="user-medals comment-medals" data-username="${escapeHTML(author)}"></span>
+                            </div>
+                            <span class="comment-date">
+                                <i class="far fa-clock"></i> ${escapeHTML(fmtTimeAgo(m.created_at))}
+                                ${edited ? `<span class="comment-edited">(تم التعديل)</span>` : ''}
+                            </span>
+                            ${canEdit ? `
+                                <div class="comment-actions">
+                                    <button type="button" class="ic-btn" data-action="edit" aria-label="تعديل"><i class="fas fa-edit"></i></button>
+                                    <button type="button" class="ic-btn del" data-action="delete" aria-label="حذف"><i class="fas fa-trash"></i></button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="comment-text">${escapeHTML(m.content || '')}</div>
+                    </div>
+                </div>
+            `;
+        };
+
+        const renderMessages = (messages = []) => {
+            if (!messages.length) {
+                return `<div class="no-comments">
+                    <i class="fas fa-comments"></i>
+                    لا توجد تعليقات بعد. كن أول من يعلّق!
+                </div>`;
+            }
+            return messages.map(renderMessage).join('');
+        };
+
+        const renderAddForm = () => {
+            if (!state.currentUser) {
+                return `<div class="login-hint">يجب <a href="index.html">تسجيل الدخول</a> لإضافة تعليق.</div>`;
+            }
+            return `
+                <form id="add-form" class="add-comment-form" novalidate>
+                    <textarea class="comment-input" id="new-message-content" required maxlength="2000" placeholder="اكتب تعليقك هنا..."></textarea>
+                    <div class="form-bottom">
+                        <span class="char-counter"><span id="add-count">0</span>/2000</span>
+                        <button type="submit" class="btn-submit-comment" id="add-submit">
+                            <i class="fas fa-paper-plane"></i> إضافة تعليق
+                        </button>
+                    </div>
+                </form>
+            `;
+        };
+
+        // ---------- News-feed mode (category="أخبار") ----------
+        const renderNewsItemCard = (item) => {
+            const rank   = Number(item.author_rank) || 0;
+            const author = String(item.author || '');
+            const avatar = escapeHTML(item.author_avatar || 'uploads/avatars/default_new.jpeg');
+            const reactions = Array.isArray(item.reactions) ? item.reactions : [];
+            const myName = state.currentUser ? String(state.currentUser.username || '').toLowerCase() : '';
+            const iLiked = !!myName && reactions.some(r => String(r.username || '').toLowerCase() === myName);
+            const likesCount = reactions.length;
+            const edited = item.updated_at && item.updated_at !== item.created_at;
+            const canEditOrDelete = !!state.currentUser
+                && ((state.currentUser.username || '').toLowerCase() === author.toLowerCase()
+                    || state.canManage);
+            const canPin = !!state.canManage;
+
+            const badges = [];
+            if (item.pinned) badges.push('<span class="post-badge pinned"><i class="fas fa-thumbtack"></i> مثبت</span>');
+            if (item.urgent) badges.push('<span class="post-badge urgent"><i class="fas fa-exclamation-triangle"></i> عاجل</span>');
+
+            return `
+                <article class="news-item-card${item.urgent ? ' urgent' : ''}${item.pinned ? ' pinned' : ''}" data-news-id="${escapeHTML(item.id)}">
+                    <header class="news-item-header">
+                        <a href="profile.html?user=${encodeURIComponent(author)}" aria-label="ملف ${escapeHTML(author)}">
+                            <img src="${avatar}" class="news-item-avatar" alt="" loading="lazy" onerror="this.src='uploads/avatars/default_new.jpeg'">
+                        </a>
+                        <div class="news-item-meta">
+                            <a href="profile.html?user=${encodeURIComponent(author)}" class="news-item-author glow-rank-${rank}">${escapeHTML(author)}</a>
+                            <div class="news-item-time">
+                                <i class="far fa-clock"></i> <span title="${escapeHTML(fmtDate(item.created_at))}">${escapeHTML(fmtTimeAgo(item.created_at))}</span>
+                                ${edited ? `<span class="edited"><i class="fas fa-pen-to-square"></i> تم التعديل</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="news-item-badges">${badges.join('')}</div>
+                    </header>
+                    <div class="news-item-body">
+                        <h2 class="news-item-title">${escapeHTML(decodeEntities(item.title))}</h2>
+                        <div class="news-item-content">${formatContent(item.content)}</div>
+                    </div>
+                    <footer class="news-item-footer">
+                        <div class="news-item-actions">
+                            <button type="button" class="ni-action like ${iLiked ? 'active' : ''}" data-action="like" aria-pressed="${iLiked ? 'true' : 'false'}">
+                                <i class="${iLiked ? 'fas' : 'far'} fa-heart"></i>
+                                <span class="like-count">${likesCount}</span>
+                                <span class="label">إعجاب</span>
+                            </button>
+                            ${canPin ? `
+                                <button type="button" class="ni-action pin ${item.pinned ? 'active' : ''}" data-action="pin" aria-pressed="${item.pinned ? 'true' : 'false'}">
+                                    <i class="fas fa-thumbtack"></i>
+                                    <span class="label">${item.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</span>
+                                </button>
+                            ` : ''}
+                            ${canEditOrDelete ? `
+                                <button type="button" class="ni-action edit" data-action="edit">
+                                    <i class="fas fa-edit"></i>
+                                    <span class="label">تعديل</span>
+                                </button>
+                                <button type="button" class="ni-action delete" data-action="delete">
+                                    <i class="fas fa-trash"></i>
+                                    <span class="label">حذف</span>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <span class="news-item-time" title="${escapeHTML(fmtDate(item.created_at))}">
+                            <i class="far fa-calendar"></i> ${escapeHTML(fmtDate(item.created_at))}
+                        </span>
+                    </footer>
+                </article>
+            `;
+        };
+
+        const renderNewsComposer = (mode = 'create', editing = null) => {
+            // mode = 'create' | 'edit'
+            const isEdit = mode === 'edit' && editing;
+            return `
+                <section class="news-composer ${isEdit ? 'open' : ''}" id="news-composer" data-mode="${mode}" ${isEdit ? `data-editing-id="${escapeHTML(editing.id)}"` : ''}>
+                    <h3>
+                        <i class="fas ${isEdit ? 'fa-pen-to-square' : 'fa-plus-circle'}"></i>
+                        ${isEdit ? 'تعديل خبر' : 'نشر خبر جديد'}
+                    </h3>
+                    <form id="news-form" autocomplete="off" novalidate>
+                        <div class="news-field">
+                            <label for="ni-title">
+                                <span>عنوان الخبر <span style="color:var(--danger-color)">*</span></span>
+                                <span class="news-counter" id="ni-title-counter">0/140</span>
+                            </label>
+                            <input type="text" id="ni-title" maxlength="140" placeholder="اكتب عنواناً واضحاً ومختصراً..." value="${isEdit ? escapeHTML(decodeEntities(editing.title)) : ''}">
+                        </div>
+                        <div class="news-field">
+                            <label for="ni-content">
+                                <span>محتوى الخبر <span style="color:var(--danger-color)">*</span></span>
+                                <span class="news-counter" id="ni-content-counter">0/8000</span>
+                            </label>
+                            <textarea id="ni-content" maxlength="8000" placeholder="اكتب محتوى الخبر بتفصيل أكبر هنا...">${isEdit ? escapeHTML(editing.content || '') : ''}</textarea>
+                        </div>
+                        <div class="news-options">
+                            <label>
+                                <input type="checkbox" id="ni-urgent" ${isEdit && editing.urgent ? 'checked' : ''}>
+                                <i class="fas fa-exclamation-triangle" style="color:var(--urgent-color)"></i>
+                                خبر عاجل
+                            </label>
+                            ${!isEdit ? `
+                                <label>
+                                    <input type="checkbox" id="ni-pinned">
+                                    <i class="fas fa-thumbtack" style="color:var(--pin-color)"></i>
+                                    تثبيت بعد النشر
+                                </label>
+                            ` : ''}
+                        </div>
+                        <div class="news-composer-actions">
+                            <button type="button" class="news-btn" id="ni-cancel">
+                                <i class="fas fa-xmark"></i> إلغاء
+                            </button>
+                            <button type="submit" class="news-btn primary" id="ni-submit">
+                                <i class="fas ${isEdit ? 'fa-floppy-disk' : 'fa-paper-plane'}"></i>
+                                ${isEdit ? 'حفظ التعديلات' : 'نشر الخبر'}
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            `;
+        };
+
+        const renderNewsFeed = () => {
+            const p = state.page;
+            const m = state.orgMeta || {};
+            const isGang = (m.category === 'gangs');
+            const orgName = (isGang ? (m.nameEn || m.name) : (m.name || m.nameEn)) || state.orgId;
+            const items = Array.isArray(p.news_items) ? p.news_items : [];
+            const introContent = formatContent(p.content || '');
+
+            const headerHtml = `
+                <section class="news-feed-header">
+                    <div class="news-feed-title-row">
+                        <div class="icon"><i class="fas fa-newspaper"></i></div>
+                        <div style="min-width:0;flex:1;">
+                            <h1>${escapeHTML(decodeEntities(p.title))}</h1>
+                            <div class="subtitle"><i class="fas fa-building"></i> ${escapeHTML(orgName)} · <i class="fas fa-tag"></i> أخبار رسمية</div>
+                        </div>
+                    </div>
+                    ${introContent ? `<div class="news-feed-intro">${introContent}</div>` : ''}
+                    <div class="news-feed-toolbar">
+                        <div class="stat-chip"><i class="fas fa-newspaper"></i> ${items.length} خبر</div>
+                        <div class="stat-chip"><i class="fas fa-thumbtack"></i> ${items.filter(i => i.pinned).length} مثبت</div>
+                        <div class="stat-chip"><i class="fas fa-eye"></i> ${Number(p.views) || 0} مشاهدة</div>
+                        ${state.canManage ? `
+                            <button type="button" class="composer-toggle" id="composer-toggle">
+                                <i class="fas fa-plus"></i> نشر خبر جديد
+                            </button>
+                        ` : ''}
+                    </div>
+                </section>
+            `;
+
+            const feedHtml = items.length === 0
+                ? `<div class="news-feed-empty">
+                       <i class="fas fa-newspaper"></i>
+                       <h3>لم يُنشر أي خبر بعد</h3>
+                       <p>${state.canManage ? 'انقر على "نشر خبر جديد" لإضافة أول خبر للمنظمة.' : 'سيتم عرض الأخبار هنا بمجرد نشرها من قِبل قائد المنظمة.'}</p>
+                   </div>`
+                : `<div class="news-feed-list">${items.map(renderNewsItemCard).join('')}</div>`;
+
+            const composerHtml = state.canManage ? renderNewsComposer('create') : '';
+
+            $('#main-content').innerHTML = headerHtml + composerHtml + feedHtml;
+
+            bindNewsFeedEvents();
+            loadAllVisibleMedals();
+        };
+
+        // News-feed event delegation/handlers
+        const updateNiCounters = () => {
+            const t = $('#ni-title');
+            const c = $('#ni-content');
+            const tc = $('#ni-title-counter');
+            const cc = $('#ni-content-counter');
+            if (!t || !c) return;
+            tc.textContent = `${t.value.length}/140`;
+            cc.textContent = `${c.value.length}/8000`;
+            tc.classList.toggle('warn',  t.value.length > 110);
+            tc.classList.toggle('danger', t.value.length > 130);
+            cc.classList.toggle('warn',   c.value.length > 6500);
+            cc.classList.toggle('danger', c.value.length > 7500);
+        };
+
+        const submitNewsItem = async (ev) => {
+            ev.preventDefault();
+            const composer = $('#news-composer');
+            const mode = composer?.dataset.mode || 'create';
+            const editingId = composer?.dataset.editingId || '';
+            const title = ($('#ni-title')?.value || '').trim();
+            const content = ($('#ni-content')?.value || '').trim();
+            const urgent = $('#ni-urgent')?.checked ? '1' : '';
+            const pinned = $('#ni-pinned')?.checked ? '1' : '';
+
+            if (title.length < 3) { toast('العنوان قصير جداً', 'warn'); return; }
+            if (content.length < 5) { toast('المحتوى قصير جداً', 'warn'); return; }
+
+            const submitBtn = $('#ni-submit');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            }
+
+            try {
+                const payload = mode === 'edit'
+                    ? { action: 'update_news_item', page_id: state.pageId, news_item_id: editingId, title, content, urgent }
+                    : { action: 'add_news_item', page_id: state.pageId, title, content, urgent, pinned };
+                const data = await apiPost(payload);
+                if (data.success) {
+                    toast(data.message || (mode === 'edit' ? 'تم التعديل' : 'تم النشر'), 'success');
+                    await loadPage();
+                } else {
+                    toast(data.message || 'تعذّر الحفظ', 'error');
+                    if (submitBtn) submitBtn.disabled = false;
+                }
+            } catch (err) {
+                toast('خطأ في الاتصال', 'error');
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        };
+
+        const closeNewsComposer = () => {
+            const composer = $('#news-composer');
+            if (!composer) return;
+            // If we're editing, reset back to create mode
+            if (composer.dataset.mode === 'edit') {
+                composer.outerHTML = renderNewsComposer('create');
+                bindNewsFeedEvents();
+            } else {
+                composer.classList.remove('open');
+                const t = $('#ni-title'); const c = $('#ni-content');
+                if (t) t.value = '';
+                if (c) c.value = '';
+                const u = $('#ni-urgent'); if (u) u.checked = false;
+                const p = $('#ni-pinned'); if (p) p.checked = false;
+                updateNiCounters();
+                const tg = $('#composer-toggle');
+                if (tg) {
+                    tg.classList.remove('active');
+                    tg.innerHTML = '<i class="fas fa-plus"></i> نشر خبر جديد';
+                }
+            }
+        };
+
+        const openNewsComposerForEdit = (item) => {
+            const composer = $('#news-composer');
+            if (!composer) return;
+            composer.outerHTML = renderNewsComposer('edit', item);
+            bindNewsFeedEvents();
+            requestAnimationFrame(() => {
+                const newComposer = $('#news-composer');
+                if (newComposer) {
+                    newComposer.classList.add('open');
+                    newComposer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                updateNiCounters();
+                const t = $('#ni-title'); if (t) t.focus();
+            });
+        };
+
+        const handleNewsItemAction = async (ev) => {
+            const btn = ev.target.closest('[data-action]');
+            if (!btn) return;
+            const card = btn.closest('.news-item-card');
+            if (!card) return;
+            const newsId = card.getAttribute('data-news-id');
+            const items = state.page?.news_items || [];
+            const item = items.find(i => i.id === newsId);
+            if (!item) return;
+            const action = btn.getAttribute('data-action');
+
+            if (action === 'like') {
+                if (!state.currentUser) { toast('يرجى تسجيل الدخول أولاً', 'warn'); return; }
+                btn.disabled = true;
+                try {
+                    const data = await apiPost({ action: 'like_news_item', page_id: state.pageId, news_item_id: newsId });
+                    if (data.success) {
+                        const liked = !!(data.data?.i_liked);
+                        const count = Number(data.data?.likes_count ?? 0);
+                        btn.classList.toggle('active', liked);
+                        btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+                        const icon = btn.querySelector('i');
+                        if (icon) { icon.classList.toggle('fas', liked); icon.classList.toggle('far', !liked); }
+                        const cnt = btn.querySelector('.like-count');
+                        if (cnt) cnt.textContent = String(count);
+                        // Sync local state so re-renders are correct
+                        if (Array.isArray(state.page.news_items)) {
+                            const local = state.page.news_items.find(i => i.id === newsId);
+                            if (local) {
+                                local.reactions = local.reactions || [];
+                                const me = String(state.currentUser.username || '').toLowerCase();
+                                const idx = local.reactions.findIndex(r => String(r.username || '').toLowerCase() === me);
+                                if (liked && idx === -1) local.reactions.push({ username: state.currentUser.username, type: 'like' });
+                                if (!liked && idx >= 0) local.reactions.splice(idx, 1);
+                            }
+                        }
+                    } else {
+                        toast(data.message || 'تعذّر تنفيذ العملية', 'error');
+                    }
+                } catch (e) {
+                    toast('خطأ في الاتصال', 'error');
+                } finally {
+                    btn.disabled = false;
+                }
+                return;
+            }
+
+            if (action === 'pin') {
+                btn.disabled = true;
+                try {
+                    const data = await apiPost({ action: 'pin_news_item', page_id: state.pageId, news_item_id: newsId });
+                    if (data.success) { toast(data.message || 'تم', 'success'); await loadPage(); }
+                    else { toast(data.message || 'تعذّر التثبيت', 'error'); btn.disabled = false; }
+                } catch (e) { toast('خطأ في الاتصال', 'error'); btn.disabled = false; }
+                return;
+            }
+
+            if (action === 'edit') {
+                openNewsComposerForEdit(item);
+                return;
+            }
+
+            if (action === 'delete') {
+                if (!confirm('هل أنت متأكد من حذف هذا الخبر؟')) return;
+                btn.disabled = true;
+                try {
+                    const data = await apiPost({ action: 'delete_news_item', page_id: state.pageId, news_item_id: newsId });
+                    if (data.success) { toast(data.message || 'تم الحذف', 'success'); await loadPage(); }
+                    else { toast(data.message || 'تعذّر الحذف', 'error'); btn.disabled = false; }
+                } catch (e) { toast('خطأ في الاتصال', 'error'); btn.disabled = false; }
+                return;
+            }
+        };
+
+        const bindNewsFeedEvents = () => {
+            const tg = $('#composer-toggle');
+            const composer = $('#news-composer');
+            if (tg && composer) {
+                tg.addEventListener('click', () => {
+                    const opening = !composer.classList.contains('open');
+                    composer.classList.toggle('open', opening);
+                    tg.classList.toggle('active', opening);
+                    tg.innerHTML = opening
+                        ? '<i class="fas fa-xmark"></i> إغلاق'
+                        : '<i class="fas fa-plus"></i> نشر خبر جديد';
+                    if (opening) {
+                        requestAnimationFrame(() => $('#ni-title')?.focus());
+                    }
+                });
+            }
+            const cancelBtn = $('#ni-cancel');
+            if (cancelBtn) cancelBtn.addEventListener('click', closeNewsComposer);
+
+            const form = $('#news-form');
+            if (form) form.addEventListener('submit', submitNewsItem);
+
+            const t = $('#ni-title'); const c = $('#ni-content');
+            if (t) t.addEventListener('input', updateNiCounters);
+            if (c) c.addEventListener('input', updateNiCounters);
+
+            const main = $('#main-content');
+            if (main && !main.dataset.newsListenerBound) {
+                main.addEventListener('click', handleNewsItemAction);
+                main.dataset.newsListenerBound = 'true';
+            }
+        };
+
+        const renderAll = () => {
+            const p = state.page;
+            renderBreadcrumb();
+
+            // Multi-post news feed mode for "أخبار" pages.
+            if ((p.category || '') === 'أخبار') {
+                renderNewsFeed();
+                updateNewPostButton();
+                return;
+            }
+
+            const rank = Number(p.author_rank) || 0;
+            const messages = Array.isArray(p.messages) ? p.messages : [];
+            const edited = p.updated_at && p.updated_at !== p.created_at;
+            const isNew = (Math.floor(Date.now() / 1000) - (p.created_at || 0)) < 86400;
+            const isImportant = p.category === 'مهم';
+            const avatar = escapeHTML(p.author_avatar || 'uploads/avatars/default.png');
+
+            const badges = [];
+            badges.push(`<span class="post-badge category ${catBadgeClass(p.category)}"><i class="fas fa-tag"></i> ${escapeHTML(p.category || 'معلومات')}</span>`);
+            if (p.pinned) badges.push('<span class="post-badge pinned"><i class="fas fa-thumbtack"></i> مثبت</span>');
+            if (isImportant) badges.push('<span class="post-badge urgent"><i class="fas fa-exclamation-triangle"></i> مهم</span>');
+            if (isNew && !p.pinned && !isImportant) badges.push('<span class="post-badge new-badge"><i class="fas fa-bolt"></i> جديد</span>');
+
+            const pinnedCls  = p.pinned ? ' pinned' : '';
+            const urgentCls  = isImportant ? ' urgent' : '';
+
+            $('#main-content').innerHTML = `
+                <article class="news-post${pinnedCls}${urgentCls}">
+                    <header class="post-header">
+                        <a href="profile.html?user=${encodeURIComponent(p.author)}" aria-label="الملف الشخصي للمؤلف">
+                            <img src="${avatar}" alt="${escapeHTML(p.author)}" class="post-author-avatar" loading="lazy" onerror="this.src='uploads/avatars/default.png'">
+                        </a>
+                        <div class="post-author-info">
+                            <div>
+                                <a href="profile.html?user=${encodeURIComponent(p.author)}" class="post-author-name glow-rank-${rank}">${escapeHTML(p.author)}</a>
+                            </div>
+                            <div style="font-size:.78rem;color:var(--text-muted);margin-top:3px">
+                                <i class="far fa-clock"></i> ${escapeHTML(fmtTimeAgo(p.created_at))}
+                                ${edited ? ` · تم التعديل: ${escapeHTML(fmtTimeAgo(p.updated_at))}` : ''}
+                            </div>
+                            <div class="user-medals" data-username="${escapeHTML(p.author)}"></div>
+                        </div>
+                        <div class="header-badges">${badges.join('')}</div>
+                    </header>
+                    <div class="post-body">
+                        <h1 class="post-title">${escapeHTML(decodeEntities(p.title))}</h1>
+                        <div class="post-content">${formatContent(p.content)}</div>
+                    </div>
+                    <footer class="post-footer">
+                        <div class="post-actions">
+                            <span class="action-btn" title="المشاهدات"><i class="fas fa-eye"></i> ${Number(p.views) || 0}</span>
+                            <button type="button" class="comments-toggle-btn" id="comments-toggle" aria-expanded="false" aria-controls="post-comments-${escapeHTML(p.id)}">
+                                <i class="fas fa-comments"></i>
+                                <span>التعليقات</span>
+                                <span class="comments-count-chip" id="comments-count-chip">${messages.length}</span>
+                                <i class="fas fa-chevron-down chev"></i>
+                            </button>
+                        </div>
+                        <div class="post-actions">
+                            <span class="post-timestamp" title="${escapeHTML(fmtDate(p.created_at))}">
+                                <i class="far fa-calendar"></i> ${escapeHTML(fmtDate(p.created_at))}
+                            </span>
+                        </div>
+                    </footer>
+                    <section class="post-comments-section" id="post-comments-${escapeHTML(p.id)}" aria-label="التعليقات">
+                        <div class="comments-header">
+                            <div class="comments-title"><i class="fas fa-comments"></i> التعليقات</div>
+                            <span class="comments-count-chip">${messages.length}</span>
+                        </div>
+                        <div class="comments-container" id="messages-list">${renderMessages(messages)}</div>
+                        <div id="add-wrap">${renderAddForm()}</div>
+                    </section>
+                </article>
+            `;
+
+            bindDynamic();
+            loadAllVisibleMedals();
+            updateNewPostButton();
+        };
+
+        // ---------- Message actions ----------
+        const submitAdd = async (ev) => {
+            ev.preventDefault();
+            const ta = $('#new-message-content');
+            const content = ta.value.trim();
+            if (content.length < 2) { toast('التعليق قصير جداً', 'warn'); return; }
+            const btn = $('#add-submit');
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            try {
+                const data = await apiPost({ action: 'add_message', page_id: state.pageId, content });
+                if (data.success) {
+                    ta.value = '';
+                    toast(data.message || 'تم إضافة التعليق بنجاح', 'success');
+                    await loadPage();
+                } else {
+                    toast(data.message || 'تعذّر الإرسال', 'error');
+                }
+            } catch (err) {
+                toast('خطأ في الاتصال', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> إضافة تعليق';
+            }
+        };
+
+        const openEdit = (messageId, content) => {
+            $('#edit-message-id').value = messageId;
+            $('#edit-message-content').value = content;
+            $('#edit-count').textContent = content.length;
+            $('#edit-modal').classList.add('active');
+            setTimeout(() => $('#edit-message-content').focus(), 80);
+        };
+
+        const closeEdit = () => $('#edit-modal').classList.remove('active');
+
+        const submitEdit = async (ev) => {
+            ev.preventDefault();
+            const messageId = $('#edit-message-id').value;
+            const content = $('#edit-message-content').value.trim();
+            if (content.length < 2) { toast('التعليق قصير جداً', 'warn'); return; }
+            const btn = $('#edit-submit');
+            btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+            try {
+                const data = await apiPost({
+                    action: 'update_message',
+                    page_id: state.pageId,
+                    message_id: messageId,
+                    content,
+                });
+                if (data.success) {
+                    closeEdit();
+                    toast(data.message || 'تم تعديل التعليق', 'success');
+                    await loadPage();
+                } else toast(data.message || 'تعذّر الحفظ', 'error');
+            } catch (err) {
+                toast('خطأ في الاتصال', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-floppy-disk"></i> حفظ';
+            }
+        };
+
+        const deleteMessage = async (messageId) => {
+            if (!confirm('هل أنت متأكد من حذف هذا التعليق؟')) return;
+            try {
+                const data = await apiPost({
+                    action: 'delete_message',
+                    page_id: state.pageId,
+                    message_id: messageId,
+                });
+                if (data.success) { toast(data.message || 'تم الحذف', 'success'); await loadPage(); }
+                else toast(data.message || 'تعذّر الحذف', 'error');
+            } catch (err) { toast('خطأ في الاتصال', 'error'); }
+        };
+
+        // ---------- Medals (match news.html pattern) ----------
+        const medalCache = { all: null, ids: {} };
+        const getAllMedals = async () => {
+            if (medalCache.all) return medalCache.all;
+            try {
+                const res = await fetch('medals_api.php?action=get_medals');
+                if (!res.ok) return [];
+                const data = await res.json();
+                medalCache.all = Array.isArray(data) ? data : [];
+                return medalCache.all;
+            } catch (e) { return []; }
+        };
+        let medalTooltipEl = null;
+        const showMedalTip = (ev, name) => {
+            hideMedalTip();
+            medalTooltipEl = document.createElement('div');
+            medalTooltipEl.className = 'medal-tooltip';
+            medalTooltipEl.textContent = name;
+            document.body.appendChild(medalTooltipEl);
+            const r = ev.target.getBoundingClientRect();
+            medalTooltipEl.style.left = (r.left + r.width / 2 - medalTooltipEl.offsetWidth / 2) + 'px';
+            medalTooltipEl.style.top  = (r.top - medalTooltipEl.offsetHeight - 8) + 'px';
+            setTimeout(() => medalTooltipEl && medalTooltipEl.classList.add('show'), 10);
+        };
+        const hideMedalTip = () => {
+            if (medalTooltipEl) { medalTooltipEl.remove(); medalTooltipEl = null; }
+        };
+        const loadMedalsFor = async (username) => {
+            if (!username) return;
+            try {
+                const key = username.toLowerCase();
+                if (!medalCache.ids[key]) {
+                    const res = await fetch(`medals_api.php?action=get_user_medals&username=${encodeURIComponent(username)}`);
+                    if (!res.ok) return;
+                    const ids = await res.json();
+                    medalCache.ids[key] = Array.isArray(ids) ? ids : [];
+                }
+                const ids = medalCache.ids[key];
+                if (!ids.length) return;
+                const all = await getAllMedals();
+                const userMedals = all.filter(m => ids.includes(m.id));
+                document.querySelectorAll(`.user-medals[data-username="${CSS.escape(username)}"]`).forEach(container => {
+                    if (container.dataset.loaded === 'true') return;
+                    container.innerHTML = '';
+                    userMedals.forEach(m => {
+                        const img = document.createElement('img');
+                        img.src = m.path;
+                        img.alt = m.name;
+                        img.className = 'user-medal';
+                        img.title = m.name;
+                        img.loading = 'lazy';
+                        img.addEventListener('mouseenter', (e) => showMedalTip(e, m.name));
+                        img.addEventListener('mouseleave', hideMedalTip);
+                        container.appendChild(img);
+                    });
+                    container.dataset.loaded = 'true';
+                });
+            } catch (e) { /* silent */ }
+        };
+        const loadAllVisibleMedals = () => {
+            const users = new Set();
+            document.querySelectorAll('.user-medals[data-username]').forEach(el => {
+                if (el.dataset.loaded !== 'true') users.add(el.dataset.username);
+            });
+            users.forEach(u => loadMedalsFor(u));
+        };
+
+        // ---------- New post button ----------
+        const updateNewPostButton = () => {
+            const btn = document.getElementById('new-post-btn');
+            if (!btn) return;
+            if (state.canManage && state.orgId) {
+                btn.style.display = 'inline-flex';
+                btn.onclick = () => {
+                    // On a news-feed page, just scroll to the composer instead of leaving.
+                    if (state.page && (state.page.category || '') === 'أخبار') {
+                        const tg = document.getElementById('composer-toggle');
+                        const composer = document.getElementById('news-composer');
+                        if (composer && !composer.classList.contains('open') && tg) tg.click();
+                        composer?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        setTimeout(() => document.getElementById('ni-title')?.focus(), 250);
+                        return;
+                    }
+                    const target = `organization_view.html?org=${encodeURIComponent(state.orgId)}&create=1`;
+                    window.location.href = target;
+                };
+            } else {
+                btn.style.display = 'none';
+                btn.onclick = null;
+            }
+        };
+
+        // ---------- Dynamic binding (post-render) ----------
+        const bindDynamic = () => {
+            const toggleBtn = $('#comments-toggle');
+            const section   = document.querySelector('.post-comments-section');
+            if (toggleBtn && section) {
+                // Preserve open state on re-renders (after add/edit/delete)
+                if (state.commentsOpen) {
+                    section.classList.add('is-open');
+                    toggleBtn.classList.add('is-active');
+                    toggleBtn.setAttribute('aria-expanded', 'true');
+                }
+                toggleBtn.addEventListener('click', () => {
+                    const open = !section.classList.contains('is-open');
+                    section.classList.toggle('is-open', open);
+                    toggleBtn.classList.toggle('is-active', open);
+                    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    state.commentsOpen = open;
+                    if (open) {
+                        setTimeout(() => {
+                            const ta = document.getElementById('new-message-content');
+                            if (ta) ta.focus();
+                        }, 120);
+                    }
+                });
+            }
+            const addForm = $('#add-form');
+            if (addForm) {
+                addForm.addEventListener('submit', submitAdd);
+                const ta = $('#new-message-content');
+                ta.addEventListener('input', () => $('#add-count').textContent = ta.value.length);
+            }
+            const list = $('#messages-list');
+            list.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-action]');
+                if (!btn) return;
+                const item = btn.closest('.comment-item');
+                if (!item) return;
+                const messageId = item.getAttribute('data-message-id');
+                const msg = (state.page.messages || []).find(m => m.id === messageId);
+                if (!msg) return;
+                const action = btn.getAttribute('data-action');
+                if (action === 'edit')   openEdit(messageId, msg.content || '');
+                if (action === 'delete') deleteMessage(messageId);
+            });
+        };
+
+        const bindStatic = () => {
+            $('#edit-close').addEventListener('click', closeEdit);
+            $('#edit-cancel').addEventListener('click', closeEdit);
+            $('#edit-modal').addEventListener('click', e => { if (e.target.id === 'edit-modal') closeEdit(); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#edit-modal').classList.contains('active')) closeEdit(); });
+            $('#edit-form').addEventListener('submit', submitEdit);
+            $('#edit-message-content').addEventListener('input', e => $('#edit-count').textContent = e.target.value.length);
+        };
+
+        const init = async () => {
+            if (!state.pageId) { renderError('معرف الصفحة غير موجود'); return; }
+            bindStatic();
+            await checkSession();
+            await loadPage();
+        };
+
+        document.addEventListener('DOMContentLoaded', init);
+    })();
+    </script>
+</body>
+</html>

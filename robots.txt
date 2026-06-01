@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+# مناطق خاصة/إدارية لا يجب فهرستها
+Disallow: /data/
+Disallow: /uploads/
+Disallow: /admin.html
+Disallow: /debug_org_system.html
+Disallow: /settings.html
+Disallow: /complaints.html
+Disallow: /complaints_viewer.html
+Disallow: /private_messages.html
+Disallow: /user_messages.html
+Disallow: /pending_approval.html
+Disallow: /*.php$
+
+Sitemap: sitemap.php

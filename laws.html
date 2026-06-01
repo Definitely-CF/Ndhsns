@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوانين السيرفر - منتدى Havana Roleplay</title>
+    <!-- HAVANA-SEO -->
+    <meta name="description" content="قوانين ولوائح مجتمع هافانا رول بلاي.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Havana Roleplay">
+    <link rel="canonical" href="laws.html">
+    <!-- Icons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Havana Roleplay">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:title" content="قوانين السيرفر - منتدى Havana Roleplay">
+    <meta property="og:description" content="قوانين ولوائح مجتمع هافانا رول بلاي.">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="قوانين السيرفر - منتدى Havana Roleplay">
+    <meta name="twitter:description" content="قوانين ولوائح مجتمع هافانا رول بلاي.">
+    <meta name="twitter:image" content="og-image.png">
+    <!-- Performance: connect early to external origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <!-- HAVANA-SEO -->
+    <link rel="stylesheet" href="polish.css?v=20260601.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="rank_glow_styles.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep:        #14171f;
+            --bg-soft:        #1b1e29;
+            --paper-bg:       #1f2230;
+            --paper-bg-hover: #232636;
+            --paper-line:     rgba(214, 177, 92, 0.16);
+            --paper-line-hi:  rgba(214, 177, 92, 0.32);
+            --gold:           #d6b15c;
+            --gold-soft:      #b6913f;
+            --text-primary:   #ECE7DA;
+            --text-secondary: #B5B0A1;
+            --text-muted:     #8A8676;
+            --danger:         #e57373;
+            --success:        #6dbf6d;
+            --warning:        #e8a64a;
+            --shadow:         0 10px 30px rgba(0,0,0,0.32);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-deep);
+            background-image:
+                radial-gradient(circle at 14% 18%, rgba(214,177,92,0.06) 0%, transparent 50%),
+                radial-gradient(circle at 86% 82%, rgba(214,177,92,0.04) 0%, transparent 55%);
+            color: var(--text-primary);
+            padding: 24px 20px;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* ---------- Topbar ---------- */
+        .topbar {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015)),
+                linear-gradient(135deg, rgba(214,177,92,0.18) 0%, rgba(64,128,255,0.06) 100%);
+            border: 1px solid var(--paper-line);
+            border-radius: 18px;
+            padding: 18px 22px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 18px; flex-wrap: wrap;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow);
+        }
+        .topbar h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            color: var(--gold);
+            display: flex; align-items: center; gap: 12px;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 22px rgba(214,177,92,0.18);
+        }
+        .topbar h1 i { font-size: 1.1em; }
+        .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 9px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--paper-line);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-weight: 700; font-size: 0.92rem; cursor: pointer;
+            transition: 160ms ease;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background: rgba(214,177,92,0.10);
+            border-color: var(--paper-line-hi);
+            color: var(--gold);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+            border-color: var(--gold);
+            color: #1a1306;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.06);
+            color: #1a1306;
+        }
+        .btn-danger {
+            background: rgba(229,115,115,0.12);
+            border-color: rgba(229,115,115,0.4);
+            color: var(--danger);
+        }
+        .btn-danger:hover { background: rgba(229,115,115,0.18); border-color: rgba(229,115,115,0.6); }
+        .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+        /* ---------- Filters ---------- */
+        .filter-bar {
+            display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .search-wrap {
+            position: relative; flex: 1; min-width: 220px;
+        }
+        .search-wrap i {
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); pointer-events: none;
+        }
+        .search-wrap input {
+            width: 100%;
+            padding: 10px 40px 10px 14px;
+            background: var(--paper-bg);
+            border: 1px solid var(--paper-line);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.92rem; font-family: inherit;
+        }
+        .search-wrap input:focus { outline: none; border-color: var(--paper-line-hi); }
+
+        .filter-bar select {
+            padding: 10px 14px;
+            background: var(--paper-bg);
+            border: 1px solid var(--paper-line);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.9rem; font-family: inherit;
+            cursor: pointer; min-width: 160px;
+        }
+        .filter-bar select:focus { outline: none; border-color: var(--paper-line-hi); }
+
+        /* ---------- Document ---------- */
+        .doc {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.008)),
+                var(--paper-bg);
+            border: 1px solid var(--paper-line);
+            border-radius: 16px;
+            padding: 26px 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .doc::before {
+            /* Decorative left/right borders */
+            content: ""; position: absolute; inset: 8px;
+            border: 1px dashed rgba(214,177,92,0.10);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        .doc-head {
+            text-align: center; margin-bottom: 26px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--paper-line);
+            position: relative;
+        }
+        .doc-head h2 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .doc-head p {
+            color: var(--text-secondary); font-size: 0.95rem;
+            max-width: 620px; margin: 0 auto;
+        }
+        .doc-head .seal {
+            display: inline-block;
+            width: 56px; height: 56px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            line-height: 52px;
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            position: relative;
+        }
+        .doc-head .seal::after {
+            content: ""; position: absolute; inset: 4px;
+            border: 1px solid rgba(214,177,92,0.4);
+            border-radius: 50%;
+        }
+
+        /* ---------- Category section ---------- */
+        .cat-section { margin-bottom: 28px; }
+        .cat-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem; font-weight: 800;
+            color: var(--gold);
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--paper-line);
+        }
+        .cat-title i { font-size: 1em; color: var(--gold-soft); }
+        .cat-title .count {
+            margin-inline-start: auto;
+            font-size: 0.78rem; font-weight: 700;
+            background: rgba(214,177,92,0.12);
+            color: var(--gold);
+            padding: 4px 10px; border-radius: 999px;
+        }
+
+        /* ---------- Law card ---------- */
+        .law {
+            background: rgba(0,0,0,0.18);
+            border: 1px solid var(--paper-line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            transition: 160ms ease;
+            position: relative;
+        }
+        .law:hover { background: rgba(0,0,0,0.26); border-color: var(--paper-line-hi); }
+        .law-head {
+            display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px;
+        }
+        .law-num {
+            flex: none;
+            min-width: 56px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem; font-weight: 800;
+            color: var(--gold);
+            background: rgba(214,177,92,0.10);
+            border: 1px solid var(--paper-line-hi);
+            border-radius: 10px;
+            padding: 6px 10px;
+        }
+        .law-title-box { flex: 1; min-width: 0; }
+        .law-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem; font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+        .law-meta {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            margin-top: 4px;
+            font-size: 0.78rem; color: var(--text-muted);
+        }
+        .severity {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+        }
+        .severity.low    { background: rgba(109,191,109,0.12); color: var(--success); }
+        .severity.medium { background: rgba(232,166,74,0.14);  color: var(--warning); }
+        .severity.high   { background: rgba(229,115,115,0.16); color: var(--danger);  font-weight: 800; }
+        .law-actions {
+            display: flex; gap: 6px; flex-wrap: wrap;
+        }
+        .law-body {
+            color: var(--text-secondary); font-size: 0.95rem;
+            line-height: 1.85;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* ---------- Empty / loading ---------- */
+        .empty-state {
+            text-align: center; padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        .empty-state i { font-size: 3rem; color: var(--gold-soft); margin-bottom: 14px; opacity: 0.5; }
+        .empty-state h3 { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--gold); margin-bottom: 6px; }
+        .empty-state p { font-size: 0.92rem; }
+
+        .skeleton {
+            height: 80px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.6s infinite;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ---------- Modal ---------- */
+        .modal-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center; justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal {
+            background: var(--paper-bg);
+            border: 1px solid var(--paper-line-hi);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 640px; width: 100%; max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-head {
+            padding: 18px 22px; border-bottom: 1px solid var(--paper-line);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .modal-head h3 { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--gold); }
+        .modal-close {
+            width: 32px; height: 32px; border-radius: 8px;
+            border: 1px solid var(--paper-line);
+            background: transparent; color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .modal-close:hover { background: rgba(229,115,115,0.12); border-color: rgba(229,115,115,0.4); color: var(--danger); }
+        .modal-body { padding: 22px; }
+        .form-row { margin-bottom: 14px; }
+        .form-row label {
+            display: block; margin-bottom: 6px;
+            font-size: 0.86rem; font-weight: 700; color: var(--text-secondary);
+        }
+        .form-row input, .form-row textarea, .form-row select {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--paper-line);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 0.94rem; font-family: inherit;
+        }
+        .form-row textarea { resize: vertical; min-height: 140px; line-height: 1.7; }
+        .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
+            outline: none; border-color: var(--paper-line-hi);
+        }
+        .form-row .help {
+            margin-top: 4px;
+            font-size: 0.78rem; color: var(--text-muted);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 540px) { .form-grid { grid-template-columns: 1fr; } }
+        .modal-foot {
+            padding: 16px 22px; border-top: 1px solid var(--paper-line);
+            display: flex; gap: 10px; justify-content: flex-end;
+        }
+
+        /* ---------- Toast ---------- */
+        #toast-container {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; gap: 10px;
+            z-index: 200; pointer-events: none;
+        }
+        .toast {
+            background: var(--paper-bg);
+            border: 1px solid var(--paper-line-hi);
+            border-radius: 10px;
+            padding: 10px 16px;
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem; font-weight: 600;
+            transition: opacity 360ms ease, transform 360ms ease;
+            pointer-events: auto;
+        }
+        .toast.success { border-color: rgba(109,191,109,0.4); color: var(--success); }
+        .toast.error   { border-color: rgba(229,115,115,0.4); color: var(--danger);  }
+        .toast.info    { color: var(--gold); }
+
+        /* ---------- Mobile ---------- */
+        @media (max-width: 720px) {
+            body { padding: 14px 10px; }
+            .doc { padding: 18px; }
+            .law-head { flex-wrap: wrap; }
+            .law-num { min-width: 48px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <div class="container">
+        <header class="topbar">
+            <h1><i class="fas fa-scroll"></i> قوانين السيرفر</h1>
+            <div class="topbar-actions">
+                <a class="btn" href="forum.html"><i class="fas fa-house-chimney"></i> العودة للمنتدى</a>
+                <button type="button" class="btn btn-primary" id="add-law-btn" style="display:none">
+                    <i class="fas fa-plus"></i> إضافة قانون جديد
+                </button>
+            </div>
+        </header>
+
+        <div class="filter-bar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="ابحث في القوانين..." aria-label="بحث">
+            </div>
+            <select id="cat-filter" aria-label="فلترة بالفئة">
+                <option value="all">كل الفئات</option>
+            </select>
+            <select id="severity-filter" aria-label="فلترة بالشدة">
+                <option value="all">كل الدرجات</option>
+                <option value="low">منخفضة</option>
+                <option value="medium">متوسطة</option>
+                <option value="high">عالية</option>
+            </select>
+        </div>
+
+        <main class="doc">
+            <div class="doc-head">
+                <span class="seal"><i class="fas fa-scroll"></i></span>
+                <h2>قوانين سيرفر هافانا للروليبلاي</h2>
+                <p>الالتزام بهذه القوانين شرط أساسي للعب داخل السيرفر. يرجى القراءة بعناية والرجوع إليها عند أي شك.</p>
+            </div>
+
+            <div id="laws-host">
+                <div class="skeleton"></div><div class="skeleton"></div>
+                <div class="skeleton"></div><div class="skeleton"></div>
+            </div>
+
+            <div id="empty-state" class="empty-state" style="display:none">
+                <i class="fas fa-scroll"></i>
+                <h3>لا توجد قوانين بعد</h3>
+                <p>سيقوم فريق الإدارة بإضافة القوانين قريبًا.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit modal -->
+    <div class="modal-overlay" id="law-modal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-head">
+                <h3 id="modal-title">إضافة قانون</h3>
+                <button class="modal-close" id="modal-close" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="law-form" onsubmit="return false;">
+                <div class="modal-body">
+                    <input type="hidden" id="law-id">
+
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <label for="law-number">الرقم <span style="color:var(--text-muted)">(اختياري)</span></label>
+                            <input type="text" id="law-number" maxlength="20" placeholder="مثال: 1.1">
+                        </div>
+                        <div class="form-row">
+                            <label for="law-severity">الشدة</label>
+                            <select id="law-severity">
+                                <option value="low">منخفضة</option>
+                                <option value="medium" selected>متوسطة</option>
+                                <option value="high">عالية</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="law-category">الفئة</label>
+                        <input type="text" id="law-category" maxlength="60" placeholder="مثال: قوانين عامة، قوانين العصابات، قوانين الشرطة..." value="عام">
+                        <p class="help">يمكن استخدام أي اسم فئة. القوانين بنفس الفئة تظهر مجموعة معًا.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="law-title">العنوان <span style="color:var(--danger)">*</span></label>
+                        <input type="text" id="law-title" maxlength="200" required placeholder="عنوان القانون">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="law-body">المحتوى <span style="color:var(--danger)">*</span></label>
+                        <textarea id="law-body" maxlength="8000" required placeholder="اكتب محتوى القانون بالتفصيل..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-foot">
+                    <button type="button" class="btn" id="modal-cancel">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="modal-save">
+                        <i class="fas fa-check"></i> حفظ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        const $  = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+        const escapeHTML = (s) => String(s ?? '')
+            .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+            .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+        const SEVERITY_LABEL = { low: 'منخفضة', medium: 'متوسطة', high: 'عالية' };
+
+        const state = {
+            laws: [],
+            isAdmin: false,
+            search: '',
+            cat: 'all',
+            sev: 'all',
+        };
+
+        const toast = (msg, type = 'info') => {
+            const c = $('#toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            const icon = { success:'circle-check', error:'circle-xmark', info:'circle-info' }[type] || 'circle-info';
+            el.innerHTML = `<i class="fas fa-${icon}"></i> <span>${escapeHTML(msg)}</span>`;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(-6px)'; }, 2800);
+            setTimeout(() => el.remove(), 3200);
+        };
+
+        const fmtTime = (ts) => {
+            if (!ts) return '';
+            const d = new Date(ts * 1000);
+            return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric' });
+        };
+
+        const fetchLaws = async () => {
+            try {
+                const res = await fetch('laws_api.php?action=list', { credentials: 'same-origin' });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'تعذّر التحميل');
+                state.laws   = data.data.laws || [];
+                state.isAdmin = !!data.data.is_admin;
+                $('#add-law-btn').style.display = state.isAdmin ? '' : 'none';
+            } catch (err) {
+                toast(err.message || 'خطأ في الاتصال', 'error');
+            }
+        };
+
+        const renderCatFilter = () => {
+            const sel = $('#cat-filter');
+            const cats = Array.from(new Set(state.laws.map(l => l.category || 'عام').filter(Boolean)));
+            cats.sort((a, b) => a.localeCompare(b, 'ar'));
+            const cur = sel.value || 'all';
+            sel.innerHTML = '<option value="all">كل الفئات</option>' + cats.map(c =>
+                `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+            ).join('');
+            sel.value = cats.includes(cur) ? cur : 'all';
+        };
+
+        const renderLaws = () => {
+            const host = $('#laws-host');
+            const empty = $('#empty-state');
+            const q = state.search.trim().toLowerCase();
+            const filtered = state.laws.filter(l => {
+                if (state.cat !== 'all' && (l.category || 'عام') !== state.cat) return false;
+                if (state.sev !== 'all' && (l.severity || 'medium') !== state.sev) return false;
+                if (q) {
+                    const hay = `${l.number || ''} ${l.title || ''} ${l.body || ''} ${l.category || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                host.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+
+            // Group by category
+            const groups = {};
+            for (const law of filtered) {
+                const c = law.category || 'عام';
+                if (!groups[c]) groups[c] = [];
+                groups[c].push(law);
+            }
+
+            // Sort each group: by sort_order, then created_at
+            for (const c in groups) {
+                groups[c].sort((a, b) =>
+                    ((a.sort_order|0) - (b.sort_order|0)) || ((a.created_at|0) - (b.created_at|0))
+                );
+            }
+
+            const cats = Object.keys(groups).sort((a, b) => a.localeCompare(b, 'ar'));
+            host.innerHTML = cats.map(cat => `
+                <section class="cat-section">
+                    <h3 class="cat-title">
+                        <i class="fas fa-bookmark"></i>
+                        <span>${escapeHTML(cat)}</span>
+                        <span class="count">${groups[cat].length}</span>
+                    </h3>
+                    ${groups[cat].map(renderLaw).join('')}
+                </section>
+            `).join('');
+        };
+
+        const renderLaw = (law) => {
+            const num = (law.number || '').trim() || '—';
+            const sev = ['low','medium','high'].includes(law.severity) ? law.severity : 'medium';
+            const adminActions = state.isAdmin ? `
+                <div class="law-actions">
+                    <button class="btn btn-sm" data-action="edit" data-id="${escapeHTML(law.id)}"><i class="fas fa-pen"></i> تعديل</button>
+                    <button class="btn btn-sm btn-danger" data-action="delete" data-id="${escapeHTML(law.id)}"><i class="fas fa-trash"></i> حذف</button>
+                </div>
+            ` : '';
+            return `
+                <article class="law" data-id="${escapeHTML(law.id)}">
+                    <div class="law-head">
+                        <div class="law-num">${escapeHTML(num)}</div>
+                        <div class="law-title-box">
+                            <div class="law-title">${escapeHTML(law.title || '')}</div>
+                            <div class="law-meta">
+                                <span class="severity ${sev}"><i class="fas fa-circle-exclamation"></i> ${SEVERITY_LABEL[sev]}</span>
+                                ${law.updated_at ? `<span><i class="fas fa-clock"></i> آخر تحديث ${escapeHTML(fmtTime(law.updated_at))}</span>` : ''}
+                            </div>
+                        </div>
+                        ${adminActions}
+                    </div>
+                    <div class="law-body">${escapeHTML(law.body || '')}</div>
+                </article>
+            `;
+        };
+
+        const openModal = (law) => {
+            $('#modal-title').textContent = law ? 'تعديل القانون' : 'إضافة قانون';
+            $('#law-id').value       = law ? (law.id || '') : '';
+            $('#law-number').value   = law ? (law.number || '') : '';
+            $('#law-category').value = law ? (law.category || 'عام') : 'عام';
+            $('#law-severity').value = law ? (law.severity || 'medium') : 'medium';
+            $('#law-title').value    = law ? (law.title || '') : '';
+            $('#law-body').value     = law ? (law.body || '') : '';
+            $('#law-modal').classList.add('show');
+            setTimeout(() => $('#law-title').focus(), 50);
+        };
+        const closeModal = () => $('#law-modal').classList.remove('show');
+
+        const saveLaw = async () => {
+            const id       = $('#law-id').value.trim();
+            const title    = $('#law-title').value.trim();
+            const body     = $('#law-body').value.trim();
+            const number   = $('#law-number').value.trim();
+            const category = $('#law-category').value.trim() || 'عام';
+            const severity = $('#law-severity').value;
+
+            if (!title || !body) {
+                toast('العنوان والمحتوى مطلوبان', 'error');
+                return;
+            }
+
+            const fd = new FormData();
+            fd.append('action', id ? 'update' : 'create');
+            if (id) fd.append('id', id);
+            fd.append('title', title);
+            fd.append('body', body);
+            fd.append('number', number);
+            fd.append('category', category);
+            fd.append('severity', severity);
+
+            $('#modal-save').disabled = true;
+            try {
+                const res = await fetch('laws_api.php', { method: 'POST', body: fd, credentials: 'same-origin' });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'فشل الحفظ');
+                toast(data.message || 'تم الحفظ', 'success');
+                closeModal();
+                await fetchLaws();
+                renderCatFilter();
+                renderLaws();
+            } catch (err) {
+                toast(err.message || 'خطأ في الحفظ', 'error');
+            } finally {
+                $('#modal-save').disabled = false;
+            }
+        };
+
+        const deleteLaw = async (id) => {
+            if (!confirm('هل أنت متأكد من حذف هذا القانون؟')) return;
+            const fd = new FormData();
+            fd.append('action', 'delete');
+            fd.append('id', id);
+            try {
+                const res = await fetch('laws_api.php', { method: 'POST', body: fd, credentials: 'same-origin' });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.message || 'فشل الحذف');
+                toast(data.message || 'تم الحذف', 'success');
+                await fetchLaws();
+                renderCatFilter();
+                renderLaws();
+            } catch (err) {
+                toast(err.message || 'خطأ في الحذف', 'error');
+            }
+        };
+
+        const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+
+        const bind = () => {
+            $('#search-input').addEventListener('input', debounce(e => {
+                state.search = e.target.value;
+                renderLaws();
+            }, 180));
+            $('#cat-filter').addEventListener('change', e => { state.cat = e.target.value; renderLaws(); });
+            $('#severity-filter').addEventListener('change', e => { state.sev = e.target.value; renderLaws(); });
+
+            $('#add-law-btn').addEventListener('click', () => openModal(null));
+            $('#modal-close').addEventListener('click', closeModal);
+            $('#modal-cancel').addEventListener('click', closeModal);
+            $('#law-modal').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) closeModal();
+            });
+            $('#law-form').addEventListener('submit', (e) => { e.preventDefault(); saveLaw(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            $('#laws-host').addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-action]');
+                if (!btn) return;
+                const id = btn.getAttribute('data-id');
+                const action = btn.getAttribute('data-action');
+                if (action === 'edit') {
+                    const law = state.laws.find(l => l.id === id);
+                    if (law) openModal(law);
+                } else if (action === 'delete') {
+                    deleteLaw(id);
+                }
+            });
+        };
+
+        const init = async () => {
+            bind();
+            await fetchLaws();
+            renderCatFilter();
+            renderLaws();
+        };
+        document.addEventListener('DOMContentLoaded', init);
+    })();
+    </script>
+</body>
+</html>
